@@ -318,7 +318,7 @@ export const solutions: Solution[] = [
     products: ['automation', 'whatsapp-broadcast', 'whatsapp-payments', 'email-api'],
     faqs: [
       { q: 'Does it work with my store?', a: 'See the integrations page for supported platforms. You can also connect any store through the API and webhooks.' },
-      { q: 'Are order updates charged?', a: 'Order and delivery updates are utility messages, charged per message at Meta’s rate, and free inside an open customer service window.' },
+      { q: 'Are order updates charged?', a: 'Order and delivery updates are utility messages, charged per message at Meta’s rate.' },
       { q: 'Can I send receipts by email too?', a: 'Yes. Every account gets 300 free transactional emails a day.' },
     ],
   },

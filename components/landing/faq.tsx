@@ -11,7 +11,7 @@ export const faqs = [
   },
   {
     q: 'How much does BigBrosAI cost?',
-    a: 'The Starter plan is free, with a ₹50 signup bonus. Basic is ₹999 a month and Pro is ₹2,199 a month, with 10% off yearly. WhatsApp message charges are billed separately at Meta’s rates, for example ₹0.9999 per marketing message in India, and service conversations are free.',
+    a: 'The Starter plan is free, with a ₹50 signup bonus. Basic is ₹999 a month and Pro is ₹2,199 a month, with 10% off yearly. WhatsApp message charges are billed separately at Meta’s rates, for example ₹0.9999 per marketing message in India, and the first 1,000 replies a month are free per number.',
   },
   {
     q: 'Is BigBrosAI built on the official WhatsApp Business API?',

@@ -41,7 +41,7 @@ Doctors run late. A quick message when the queue is behind keeps patients from s
 Let patients know when lab results or scan reports are ready to collect or view. It cuts follow-up calls and gets patients back in for the next step sooner.
 
 :::tip
-Messages 1 to 4 are **utility** messages: updates about something the patient booked. On BigBrosAI they cost ₹0.145 each in India, and they're free when sent inside an open 24-hour conversation window.
+Messages 1 to 4 are **utility** messages: updates about something the patient booked. On BigBrosAI they cost ₹0.145 each in India.
 :::
 
 ## 5. Follow-up check-in

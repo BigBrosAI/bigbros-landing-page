@@ -69,7 +69,7 @@ export const integrationPages: IntegrationPage[] = [
     faqs: [
       { q: 'Do I need a developer to connect Shopify?', a: 'No. The setup is a few copy-and-paste steps in your Shopify admin, and the dashboard shows exactly where to find each value.' },
       { q: 'Which messages can I send?', a: 'Order confirmation, COD confirmation, order shipped with tracking, and abandoned cart reminders. Each one can be switched on or off separately.' },
-      { q: 'Are these messages charged?', a: 'Order and shipping updates are usually utility messages, charged per message at Meta’s rate, and free inside an open customer service window. Cart reminders are usually marketing messages.' },
+      { q: 'Are these messages charged?', a: 'Order and shipping updates are usually utility messages, charged per message at Meta’s rate. Cart reminders are usually marketing messages.' },
     ],
     solutions: ['ecommerce'],
     products: ['automation', 'whatsapp-broadcast'],
@@ -278,7 +278,7 @@ export const integrationPages: IntegrationPage[] = [
       { title: 'Attach a flow', body: 'Choose the chatbot flow that qualifies each lead and tags them by ad and answers.' },
       { title: 'Convert in chat', body: 'Hot leads go to the right agent in the shared inbox.' },
     ],
-    goodToKnow: ['Click-to-WhatsApp ads are available on Basic and above.', 'Conversations that start from these ads open a customer service window, so your replies are free inside it.'],
+    goodToKnow: ['Click-to-WhatsApp ads are available on Basic and above.', 'When a customer messages you from one of these ads, Meta doesn’t charge for your messages to them while the free entry point window is open.'],
     faqs: [
       { q: 'Do I pay Meta separately for the ads?', a: 'Yes. Ad spend is billed by Meta to your ad account. BigBrosAI handles the chat, flows and tracking.' },
       { q: 'Can I see which ad a lead came from?', a: 'Yes. Leads are tagged by ad and campaign, so you can segment and report on them.' },

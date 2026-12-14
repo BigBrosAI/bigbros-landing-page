@@ -66,7 +66,7 @@ export function PricingCalculator() {
               ))}
           </select>
         </label>
-        <p className="text-[13px] text-muted-foreground">Replies inside the 24-hour customer service window are free and aren’t included here.</p>
+        <p className="text-[13px] text-muted-foreground">Replies to customers aren’t included here. The first 1,000 a month are free for each number, then Meta charges per reply.</p>
       </div>
       <div className="rounded-[2rem] bg-forest p-6 text-white shadow-lift sm:p-8">
         <p className="font-mono text-[11.5px] uppercase tracking-[0.2em] text-lime-300">Estimated monthly cost</p>

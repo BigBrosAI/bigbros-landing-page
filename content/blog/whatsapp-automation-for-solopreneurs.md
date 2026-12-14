@@ -10,7 +10,7 @@ coverAlt: "A solo business owner surrounded by automated WhatsApp notifications 
 takeaways:
   - "Solopreneurs can automate first replies, FAQs, bookings, payments and follow-ups on WhatsApp."
   - "Start with an instant welcome flow and an AI chatbot trained on your FAQs."
-  - "Replies inside the 24-hour window are free, and BigBrosAI has a free Starter plan."
+  - "The first 1,000 replies a month are free, and BigBrosAI has a free Starter plan."
 cta:
   title: "Your always-on assistant on WhatsApp"
   body: "Auto-replies, booking flows, payment links and reminders, all from one number. Start on the free plan."
@@ -63,7 +63,7 @@ Send reminders before appointments, check in after a delivery and invite happy c
 
 ## What it costs a solo business
 
-You can start on BigBrosAI's free Starter plan with the official WhatsApp Business API and live chat. Replies inside the 24-hour customer service window are free, which covers most of a solopreneur's conversations. When you want automated flows and campaigns, Basic is ₹999 a month, with chatbot flows as an add-on. See [pricing](pricing) for details.
+You can start on BigBrosAI's free Starter plan with the official WhatsApp Business API and live chat. The first 1,000 replies a month are free per number, which covers most of a solopreneur's conversations. When you want automated flows and campaigns, Basic is ₹999 a month, with chatbot flows as an add-on. See [pricing](pricing) for details.
 
 ## Keep the personal touch
 

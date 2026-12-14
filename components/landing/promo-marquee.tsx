@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, BadgeCheck, BadgeIndianRupee, Code2, Gauge, Gift, Infinity as InfinityIcon, Mail, Sparkles, Timer, Webhook, Zap } from 'lucide-react';
+import { ArrowUpRight, BadgeCheck, BadgeIndianRupee, Code2, Gauge, Gift, Mail, MessageCircle, Sparkles, Timer, Webhook, Zap } from 'lucide-react';
 import { BrandTile, type BrandSlug } from '@/components/landing/brand-icon';
 import { cn } from '@/lib/utils';
 
@@ -22,7 +22,7 @@ const lane: Lane[] = [
 const perks = [
   { icon: Zap, text: 'Zero setup fees' },
   { icon: BadgeIndianRupee, text: 'No per-message markup' },
-  { icon: InfinityIcon, text: 'Unlimited free service conversations' },
+  { icon: MessageCircle, text: '1,000 free replies a month' },
   { icon: Mail, text: '300 free emails every day' },
   { icon: Gift, text: '₹50 signup bonus' },
   { icon: Gauge, text: 'Up to 5,000 messages / minute' },

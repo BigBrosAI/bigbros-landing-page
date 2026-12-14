@@ -30,7 +30,7 @@ function facts() {
     `- What it is: official WhatsApp Business API platform (Meta's WhatsApp Business Platform) with campaigns, shared inbox, AI chatbots, payments and email`,
     `- Plans: ${paid}, Enterprise custom. 10% off yearly. Prices exclude GST.`,
     `- WhatsApp message rates in India: ${metaRates.map((r) => `${r.label} ${r.value}`).join(', ')}`,
-    `- Free extras: ₹50 signup bonus, unlimited free service conversations, 300 free transactional emails a day`,
+    `- Free extras: ₹50 signup bonus, 1,000 free replies a month per number, 300 free transactional emails a day`,
     `- Integrations: ${integrations.map((i) => i.name).join(', ')}`,
     `- Program: member of NVIDIA Inception`,
     `- Contact: ${siteConfig.email}, ${siteConfig.phones.join(' / ')}, WhatsApp ${siteConfig.whatsapp.display}`,

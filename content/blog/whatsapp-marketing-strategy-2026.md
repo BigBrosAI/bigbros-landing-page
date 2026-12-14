@@ -52,7 +52,7 @@ When someone messages you, the clock starts. Reply fast and you win the sale; re
 1. **A chatbot flow** that greets every customer, answers common questions and collects details, day or night.
 2. **A shared team inbox** so several people can answer from one number, with the bot handing over when a human is needed.
 
-Bonus: replies inside the 24-hour customer service window are free, so fast answers also save money.
+Bonus: your first 1,000 replies a month inside the 24-hour customer service window are free, so fast answers also save money.
 
 ## Stage 3: Convert — sell inside the chat
 
@@ -81,7 +81,7 @@ The rules for broadcasts are simple:
 
 ## What it costs
 
-WhatsApp Business API costs have two parts: Meta's per-message charge and your platform fee. On BigBrosAI, marketing messages to Indian numbers are ₹0.9999 each, utility messages like order updates are ₹0.145, and service conversations are free. The Starter plan has no platform fee; Basic is ₹999 a month. Our [pricing guide](/guides/whatsapp-business-api-pricing-india) walks through a full monthly example.
+WhatsApp Business API costs have two parts: Meta's per-message charge and your platform fee. On BigBrosAI, marketing messages to Indian numbers are ₹0.9999 each, utility messages like order updates are ₹0.145, and the first 1,000 replies a month are free per number. The Starter plan has no platform fee; Basic is ₹999 a month. Our [pricing guide](/guides/whatsapp-business-api-pricing-india) walks through a full monthly example.
 
 ## Your 30-day plan
 

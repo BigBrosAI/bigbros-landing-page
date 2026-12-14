@@ -29,7 +29,7 @@ export const guides: Guide[] = [
     slug: 'whatsapp-business-api-pricing-india',
     title: 'WhatsApp Business API pricing in India (2026): what you actually pay',
     description:
-      'How WhatsApp Business API pricing works in India: Meta’s per-message charges for marketing, utility and authentication, free service conversations, platform fees and how to estimate your monthly bill.',
+      'How WhatsApp Business API pricing works in India: Meta’s per-message charges for marketing, utility and authentication, the 1,000 free monthly replies, platform fees and how to estimate your monthly bill.',
     category: 'Pricing',
     readMins: 7,
     updated: UPDATED,
@@ -37,8 +37,8 @@ export const guides: Guide[] = [
       'WhatsApp Business API pricing confuses a lot of businesses because there are two separate costs: what Meta charges for messages, and what your provider charges for the platform. Once you separate the two, estimating your monthly bill is simple.',
     takeaways: [
       'Your bill has two parts: Meta’s per-message charge and your provider’s platform fee.',
-      'In India on BigBrosAI, marketing messages cost ₹0.9999, utility and authentication ₹0.145, and service replies are free.',
-      'Replying inside the 24-hour customer service window keeps conversations free, so fast replies save money.',
+      'In India on BigBrosAI, marketing messages cost ₹0.9999, utility and authentication ₹0.145, and the first 1,000 replies a month are free per number.',
+      'Replying inside the 24-hour customer service window lets you use your free replies instead of a paid template, so fast replies save money.',
     ],
     sections: [
       {
@@ -57,32 +57,32 @@ export const guides: Guide[] = [
           'Marketing: ₹0.9999 per message. Promotions, offers, product launches and re-engagement.',
           'Utility: ₹0.145 per message. Order confirmations, delivery updates, receipts and reminders.',
           'Authentication: ₹0.145 per message. One-time passwords for sign-up and login.',
-          'Service: free. Replies to customers who message you, inside the 24-hour window.',
+          'Service: the first 1,000 a month are free per number, then charged at Meta’s rate. These are replies without a template, inside the 24-hour window.',
         ],
       },
       {
         heading: 'The 24-hour customer service window',
         paragraphs: [
-          'When a customer messages your business, a 24-hour customer service window opens, and it resets every time they send another message. Inside that window you can reply with any kind of message, including free-form text, media and buttons, and those service replies are free.',
-          'Utility templates sent inside an open window are also free. This is why chatbots and fast human replies save money: if you answer while the window is open, you don’t pay for the conversation at all. Once the window closes, you can only start a new conversation with an approved template, which is charged by category.',
+          'When a customer messages your business, a 24-hour customer service window opens, and it resets every time they send another message. Inside that window you can reply with any kind of message, including free-form text, media and buttons. Since 1 October 2026, the first 1,000 of those replies each month are free for each WhatsApp number, and Meta charges per message after that.',
+          'Utility templates are charged even inside an open window. Answering while the window is open still saves money, because a normal reply uses your free monthly allowance instead of a paid template. Once the window closes, you can only start a new conversation with an approved template, which is charged by category.',
         ],
       },
       {
         heading: 'Platform fees',
         paragraphs: [
           'Platform fees vary widely between providers in India, from free plans to plans costing several thousand rupees a month. Look at what each plan includes: how many team members, whether chatbots are included or an add-on, how many campaigns you can send and which integrations are available.',
-          'BigBrosAI has a free Starter plan with the WhatsApp Business API, live chat, templates and unlimited free service conversations, plus a ₹50 signup bonus. Basic is ₹999 a month and Pro is ₹2,199 a month, with 10% off when billed yearly. Prices exclude GST.',
+          'BigBrosAI has a free Starter plan with the WhatsApp Business API, live chat, templates and 1,000 free replies a month per number, plus a ₹50 signup bonus. Basic is ₹999 a month and Pro is ₹2,199 a month, with 10% off when billed yearly. Prices exclude GST.',
         ],
       },
       {
         heading: 'A worked example',
         paragraphs: [
-          'Say a clinic sends 2,000 appointment reminders (utility) and 1,000 promotional messages (marketing) in a month, and handles all patient questions inside the service window.',
+          'Say a clinic sends 2,000 appointment reminders (utility) and 1,000 promotional messages (marketing) in a month, and sends 800 replies to patient questions inside the service window.',
         ],
         bullets: [
           'Utility: 2,000 × ₹0.145 = ₹290',
           'Marketing: 1,000 × ₹0.9999 = about ₹1,000',
-          'Service replies: free',
+          'Service replies: 800, within the 1,000 free each month',
           'Platform: ₹999 on Basic',
           'Total: about ₹2,289 a month before GST',
         ],
@@ -91,7 +91,7 @@ export const guides: Guide[] = [
         heading: 'How to keep costs down',
         paragraphs: ['A few habits make a big difference to your monthly bill:'],
         bullets: [
-          'Reply quickly. Answering inside the 24-hour window keeps conversations free.',
+          'Reply quickly. Answering inside the 24-hour window means you don’t need a paid template.',
           'Use the right category. Order and delivery updates belong in utility, which costs far less than marketing.',
           'Segment your broadcasts. Sending offers only to interested customers costs less and gets fewer blocks.',
           'Let a chatbot handle routine questions so customers get answers inside the window, any time of day.',
@@ -99,8 +99,8 @@ export const guides: Guide[] = [
       },
     ],
     faqs: [
-      { q: 'Is the WhatsApp Business API free?', a: 'Access can be free: BigBrosAI’s Starter plan has no platform fee, and service conversations are free. You pay Meta’s per-message charges when you send template messages like marketing or utility messages.' },
-      { q: 'Do I pay for messages customers send me?', a: 'No. Incoming messages and your replies inside the 24-hour service window are free.' },
+      { q: 'Is the WhatsApp Business API free?', a: 'Access can be free: BigBrosAI’s Starter plan has no platform fee, and the first 1,000 replies a month are free per number. You pay Meta’s per-message charges for template messages, like marketing or utility messages, and for replies beyond the free 1,000.' },
+      { q: 'Do I pay for messages customers send me?', a: 'No. Incoming messages are always free. Your replies inside the 24-hour service window are free for the first 1,000 a month per number, then charged at Meta’s rate.' },
       { q: 'Is GST charged on top?', a: 'Yes. BigBrosAI prices exclude GST, which is added to your invoice.' },
     ],
     related: [
@@ -149,7 +149,7 @@ export const guides: Guide[] = [
       {
         heading: 'Cost',
         paragraphs: [
-          'The app is free. The API has per-message charges from Meta for template messages, and usually a platform fee from your provider. Replies inside the 24-hour customer service window are free on the API, and on BigBrosAI you can start without a platform fee on the Starter plan.',
+          'The app is free. The API has per-message charges from Meta, and usually a platform fee from your provider. The first 1,000 replies a month inside the 24-hour customer service window are free for each number, and on BigBrosAI you can start without a platform fee on the Starter plan.',
         ],
       },
       {
@@ -260,7 +260,7 @@ export const guides: Guide[] = [
       },
     ],
     faqs: [
-      { q: 'Do chatbot replies cost money?', a: 'Replies inside the 24-hour customer service window are free. Chatbots usually reply inside that window, because the customer has just messaged you.' },
+      { q: 'Do chatbot replies cost money?', a: 'The first 1,000 replies a month are free for each number, counting chatbot and team replies together. After that, Meta charges per reply.' },
       { q: 'Can the bot answer in Hindi?', a: 'You can write your flow messages in any language, including Hindi, and add Hindi content to your knowledge bank.' },
       { q: 'What happens when the bot can’t answer?', a: 'Add a human handoff block. The chat moves to your team in the shared inbox with the full conversation so far.' },
     ],
@@ -335,7 +335,7 @@ export const guides: Guide[] = [
     faqs: [
       { q: 'How long does template approval take?', a: 'Many templates are reviewed within minutes, though some take longer. Your dashboard shows the status as it changes.' },
       { q: 'Can I edit an approved template?', a: 'Editing is limited and an edited template goes back for review. Often it’s easier to create a new version.' },
-      { q: 'Do I need a template to reply to a customer?', a: 'Not inside the 24-hour customer service window. There you can reply freely. Templates are needed to start a conversation or message after the window closes.' },
+      { q: 'Do I need a template to reply to a customer?', a: 'Not inside the 24-hour customer service window. There you can send any message. Templates are needed to start a conversation or message after the window closes.' },
     ],
     related: [
       ['Free template builder & checker', '/tools/whatsapp-template-builder'],

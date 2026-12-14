@@ -72,7 +72,7 @@ Read our full [broadcast best practices guide](/guides/whatsapp-broadcast-best-p
 
 ## What this costs
 
-You can start on BigBrosAI's free Starter plan with the official WhatsApp Business API, live chat and templates. Replies inside the 24-hour customer service window are free. When you're ready for campaigns and automation, Basic is ₹999 a month. See the [pricing guide](/guides/whatsapp-business-api-pricing-india) for a worked example of a monthly bill.
+You can start on BigBrosAI's free Starter plan with the official WhatsApp Business API, live chat and templates. The first 1,000 replies a month are free per number. When you're ready for campaigns and automation, Basic is ₹999 a month. See the [pricing guide](/guides/whatsapp-business-api-pricing-india) for a worked example of a monthly bill.
 
 ---
 

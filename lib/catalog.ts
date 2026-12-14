@@ -79,14 +79,14 @@ export const products: Product[] = [
     seo: {
       title: 'Free WhatsApp Business API Provider in India',
       description:
-        'Get the official WhatsApp Business API free with BigBrosAI. Unlimited free service conversations, template messages, webhooks, green tick verification and a developer-friendly REST API.',
+        'Get the official WhatsApp Business API free with BigBrosAI. 1,000 free replies a month per number, template messages, webhooks, green tick verification and a developer-friendly REST API.',
     },
     hero: {
       eyebrow: 'WhatsApp Business API',
       title: 'The official WhatsApp Business API — free to start.',
       subtitle:
-        'Connect your number, get templates approved and start conversations from the dashboard or the REST API. Customer-initiated service conversations are always free.',
-      chips: ['Unlimited free service conversations', '₹50 signup bonus', 'Green tick verification'],
+        'Connect your number, get templates approved and start conversations from the dashboard or the REST API. Your first 1,000 replies to customers each month are free.',
+      chips: ['1,000 free replies a month', '₹50 signup bonus', 'Green tick verification'],
     },
     visual: 'api',
     features: [
@@ -109,7 +109,7 @@ export const products: Product[] = [
     ],
     plans: 'Free on every plan',
     faqs: [
-      { q: 'Is the WhatsApp Business API really free?', a: 'Yes. Access to the API is free on the Starter plan, and service conversations started by your customers are always free. Template messages you send are charged at Meta’s per-message rates.' },
+      { q: 'Is the WhatsApp Business API really free?', a: 'Yes. Access to the API is free on the Starter plan, and the first 1,000 replies to customers each month are free per number. Template messages, and replies beyond that, are charged at Meta’s per-message rates.' },
       { q: 'Can I use my existing number?', a: 'Yes, as long as it is not active on the WhatsApp or WhatsApp Business app. You may need to delete it from the app first.' },
       { q: 'Do I need a Facebook Business Manager?', a: 'Yes, Meta requires one. Our onboarding walks you through creating or connecting it.' },
     ],

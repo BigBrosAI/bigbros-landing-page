@@ -13,7 +13,7 @@ takeaways:
   - "BigBrosAI sends up to 2,400 messages a minute on Basic and 5,000 on Pro."
 cta:
   title: "Get the WhatsApp Business API free"
-  body: "Connect your number on BigBrosAI’s free Starter plan, with live chat, templates and unlimited free service conversations."
+  body: "Connect your number on BigBrosAI’s free Starter plan, with live chat, templates and 1,000 free replies a month per number."
   button: "Start for free"
   href: signup
 ---
@@ -41,7 +41,7 @@ Buttons, list menus, images, documents and product catalogues make it easy for c
 Connect your store, sheet or system, and confirmations, reminders and shipping updates go out on their own. BigBrosAI integrates with [Shopify](/integrations/shopify), [WooCommerce](/integrations/woocommerce) and [Google Sheets](/integrations/google-sheets), plus a REST API and webhooks for anything else.
 
 :::note
-Order updates and reminders are **utility** messages: ₹0.145 each on BigBrosAI in India, and free when sent inside an open 24-hour conversation.
+Order updates and reminders are **utility** messages: ₹0.145 each on BigBrosAI in India.
 :::
 
 ## 6. Payments inside the chat

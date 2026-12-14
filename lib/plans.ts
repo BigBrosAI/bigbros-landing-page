@@ -36,7 +36,7 @@ export const plans: Plan[] = [
     features: [
       'Free WhatsApp Business API',
       { inr: '₹50 free signup bonus', usd: 'Free signup bonus credit' },
-      'Unlimited free service conversations',
+      '1,000 free replies a month per number',
       '300 free emails / day (forever)',
       'Upload & manage contacts',
       'Tags & attributes',
@@ -109,7 +109,7 @@ export const metaRates = [
   { label: 'Marketing', value: '₹0.9999', note: 'Promotions, offers, product updates' },
   { label: 'Utility', value: '₹0.145', note: 'Delivery updates, receipts, reminders' },
   { label: 'Authentication', value: '₹0.145', note: 'OTPs and account verification' },
-  { label: 'Service', value: 'Free', note: 'Replies within the 24-hour window' },
+  { label: 'Service', value: '1,000 free', note: 'Replies per number each month, then Meta’s rate' },
 ];
 
 type Cell = boolean | string | { inr: string; usd: string };
@@ -119,7 +119,7 @@ export const comparison: { group: string; rows: CompareRow[] }[] = [
     group: 'WhatsApp messaging',
     rows: [
       { label: 'WhatsApp Business API', values: [true, true, true, true] },
-      { label: 'Unlimited free service conversations', hint: 'Customer-initiated support conversations are always free.', values: [true, true, true, true] },
+      { label: 'Free replies to customers', hint: 'Per WhatsApp number each month. After that, replies are charged at Meta’s rate.', values: ['1,000 / month', '1,000 / month', '1,000 / month', '1,000 / month'] },
       { label: 'Marketing messages', hint: 'Per message, India', values: ['—', '₹0.9999', '₹0.9999', 'Custom'] },
       { label: 'Utility messages', hint: 'Per message, India', values: ['—', '₹0.145', '₹0.145', 'Custom'] },
       { label: 'Authentication messages', hint: 'Per message, India', values: ['—', '₹0.145', '₹0.145', 'Custom'] },
@@ -219,10 +219,10 @@ export const countryRates: { market: string; code: string; marketing: string; ut
 ];
 
 export const terminology = [
-  { title: 'Customer service window', body: 'When a customer messages you, a 24-hour window opens and resets with each new message. Inside it you can reply freely with any message, and utility templates sent in the window aren’t charged.' },
-  { title: 'Service messages', body: 'All customer-initiated messages — support, chatbot replies and questions. Service conversations are free for every business on BigBrosAI.' },
+  { title: 'Customer service window', body: 'When a customer messages you, a 24-hour window opens and resets with each new message. Inside it you can reply with any kind of message, without a template.' },
+  { title: 'Service messages', body: 'Your replies without a template, from your team or a chatbot, inside the customer service window. The first 1,000 delivered each month are free per WhatsApp number; after that Meta charges per message. Messages customers send you are always free.' },
   { title: 'Marketing messages', body: 'Promotions, offers and product updates. Charged per delivered message at Meta’s rate for the customer’s country.' },
-  { title: 'Utility messages', body: 'Transactional updates like delivery status, receipts and reminders. Charged per delivered message, and free inside a service window.' },
+  { title: 'Utility messages', body: 'Transactional updates like delivery status, receipts and reminders. Charged per delivered message, including inside a service window.' },
   { title: 'Authentication messages', body: 'One-time passwords for sign-up, login and account recovery. Charged per delivered message.' },
 ];
 

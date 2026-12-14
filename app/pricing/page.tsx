@@ -158,7 +158,7 @@ export default function PricingPage() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-5 text-lg leading-relaxed text-ink-600">
-                  Meta charges per delivered template message based on the recipient’s country. Service conversations are always free.
+                  Meta charges per delivered message based on the recipient’s country. Your first 1,000 replies a month are free for each number.
                 </p>
               </Reveal>
             </div>

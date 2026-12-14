@@ -44,7 +44,7 @@ export const us = {
   seats: '1 owner + 4 agents on Basic',
   extraSeats: '₹99 per user per month',
   marketing: '₹0.9999 per message',
-  service: 'Free, unlimited',
+  service: 'First 1,000 a month free per number, then Meta’s rate',
   email: '300 free emails a day, built in',
 };
 

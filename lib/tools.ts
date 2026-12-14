@@ -81,11 +81,11 @@ export const tools: Tool[] = [
     intro: 'See what your WhatsApp campaigns will cost before you send them — using Meta’s per-message rates by country.',
     how: ['Choose the country your customers are in.', 'Enter how many marketing, utility and authentication messages you send a month.', 'Add a plan to see your total monthly estimate.'],
     faqs: [
-      { q: 'Are customer-service replies charged?', a: 'No. Replies inside the 24-hour customer service window are free, and so are utility templates sent inside that window.' },
+      { q: 'Are customer-service replies charged?', a: 'The first 1,000 replies each month are free per WhatsApp number. After that, Meta charges per delivered reply. Utility templates are charged even inside the 24-hour customer service window.' },
       { q: 'Which rates does this use?', a: 'The same per-message rates shown on our pricing page. Final charges follow Meta’s rates at the time of sending.' },
       { q: 'Is there a markup?', a: 'No. BigBrosAI passes Meta’s message charges through without markup; you pay your plan separately.' },
     ],
-    upsell: { title: 'Start on the free plan.', body: 'BigBrosAI\'s Starter plan is free, with unlimited free service conversations and a ₹50 signup bonus. Pay Meta\'s message rates only when you send campaigns.', product: 'whatsapp-business-api' },
+    upsell: { title: 'Start on the free plan.', body: 'BigBrosAI\'s Starter plan is free, with 1,000 free replies a month per number and a ₹50 signup bonus. Beyond that, you pay Meta\'s message rates.', product: 'whatsapp-business-api' },
   },
   {
     slug: 'whatsapp-chat-button',
