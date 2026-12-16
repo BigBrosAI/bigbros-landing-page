@@ -8,6 +8,7 @@ import { JsonLd } from '@/components/site/primitives';
 import { RevealObserver } from '@/components/site/reveal-observer';
 import { WhatsAppFab } from '@/components/site/whatsapp-fab';
 import { UtmTracker } from '@/components/site/utm-tracker';
+import { MetaPixel } from '@/components/site/meta-pixel';
 import { absoluteUrl, activeAffiliations, siteConfig } from '@/lib/site';
 import { ogImage, organizationDescription } from '@/lib/seo';
 
@@ -144,6 +145,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <RevealObserver />
           <WhatsAppFab />
           <UtmTracker />
+          <MetaPixel />
           <Toaster />
         </ThemeProvider>
       </body>

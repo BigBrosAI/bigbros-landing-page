@@ -29,7 +29,8 @@ export const siteConfig = {
     /** Existing SaaS application. The marketing site never handles auth itself. */
     dashboard: DASHBOARD_URL,
     login: process.env.NEXT_PUBLIC_DASHBOARD_LOGIN_URL || DASHBOARD_URL,
-    signup: process.env.NEXT_PUBLIC_DASHBOARD_SIGNUP_URL || DASHBOARD_URL,
+    // The dashboard's own address opens the sign-in page for new visitors.
+    signup: process.env.NEXT_PUBLIC_DASHBOARD_SIGNUP_URL || `${DASHBOARD_URL}/signup`,
     /** Lead-capture destination for "Talk to Sales" / "Book a Demo". Switch to /book-demo once that page ships. */
     bookDemo: '/contact?topic=demo',
     contactSales: '/contact?topic=sales',

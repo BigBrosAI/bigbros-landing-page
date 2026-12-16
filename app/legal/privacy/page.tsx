@@ -2,7 +2,7 @@ import { LegalShell } from '@/components/site/legal-shell';
 
 export default function PrivacyPage() {
   return (
-    <LegalShell title="Privacy Policy" path="/legal/privacy" updated="2025-12-19">
+    <LegalShell title="Privacy Policy" path="/legal/privacy" updated="2026-12-17">
 
           <section>
             <h2>
@@ -100,6 +100,26 @@ export default function PrivacyPage() {
             <p>
               We may update this Privacy Policy from time to time. Any material
               changes will be communicated as required under applicable laws.
+            </p>
+          </section>
+
+          <section>
+            <h2>
+              9. Cookies and Advertising
+            </h2>
+            <p>
+              We use the Meta Pixel on this website and on our sign-up page. It
+              uses cookies to tell Meta which pages you visit and whether you
+              create an account, so that we can measure our ads on Facebook and
+              Instagram and show them to people who may be interested. We do not
+              use it to send Meta your name, email ID or phone number. Meta may
+              link this information to your Meta account and handles it under
+              its own privacy policy.
+            </p>
+            <p className="mt-3">
+              You can block these cookies in your browser, and control how Meta
+              uses this information for ads in your Facebook or Instagram
+              account settings.
             </p>
           </section>
     </LegalShell>
