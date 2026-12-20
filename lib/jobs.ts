@@ -1,5 +1,7 @@
 export type Job = {
   slug: string;
+  /** Set to false to close the role: it leaves /careers and the sitemap, and its page redirects to /careers. */
+  open: boolean;
   title: string;
   team: string;
   type: 'Internship' | 'Full-time';
@@ -42,6 +44,7 @@ const goodToHave = [
 export const jobs: Job[] = [
   {
     slug: 'sales-marketing-onboarding-associate',
+    open: false,
     title: 'Sales, Marketing & Onboarding Associate',
     team: 'Sales & Marketing',
     type: 'Full-time',
@@ -72,6 +75,7 @@ export const jobs: Job[] = [
   },
   {
     slug: 'sales-marketing-onboarding-intern',
+    open: false,
     title: 'Sales, Marketing & Onboarding Intern',
     team: 'Sales & Marketing',
     type: 'Internship',
@@ -97,6 +101,8 @@ export const jobs: Job[] = [
     ],
   },
 ];
+
+export const openJobs = jobs.filter((j) => j.open);
 
 export const jobAbout = about;
 export const applyHref = (j: Job) =>

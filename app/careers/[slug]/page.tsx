@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { ArrowLeft, Check, Clock, Mail, MapPin } from 'lucide-react';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
@@ -28,6 +28,8 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
   const { slug } = await params;
   const j = getJob(slug);
   if (!j) notFound();
+  // Closed roles send old links and search results to the careers page.
+  if (!j.open) redirect('/careers');
   const apply = applyHref(j);
 
   return (

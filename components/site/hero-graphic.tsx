@@ -39,9 +39,9 @@ type Chip = {
 /** Four floating cards per page: two on each side of the hero title. */
 export const heroScenes = {
   careers: [
-    { title: 'Hiring now', sub: 'Sales & Marketing', icon: Briefcase, dark: true, live: true },
+    { title: 'Real ownership', sub: 'Your work ships fast', icon: Briefcase, dark: true },
     { title: 'Remote-first', sub: 'Work from anywhere', icon: Home },
-    { title: 'Ship every week', sub: 'Small team, real ownership', icon: Rocket },
+    { title: 'Ship every week', sub: 'Small, focused team', icon: Rocket },
     { title: 'Team sync', sub: 'Weekly, all remote', icon: Users },
   ],
   changelog: [

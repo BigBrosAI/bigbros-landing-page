@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { products } from '@/lib/catalog';
 import { tools } from '@/lib/tools';
-import { jobs } from '@/lib/jobs';
+import { openJobs } from '@/lib/jobs';
 import { competitors } from '@/lib/compare';
 import { solutions } from '@/lib/solutions';
 import { guides } from '@/lib/guides';
@@ -41,7 +41,7 @@ function meta(route: string): Pick<MetadataRoute.Sitemap[number], 'priority' | '
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-  const routes = ['', ...staticRoutes(APP_DIR), ...products.map((p) => `/products/${p.slug}`), ...tools.map((t) => `/tools/${t.slug}`), ...jobs.map((j) => `/careers/${j.slug}`), ...solutions.map((x) => `/solutions/${x.slug}`), ...competitors.map((c) => `/compare/${c.slug}`), ...guides.map((g) => `/guides/${g.slug}`), ...integrationPages.map((i) => `/integrations/${i.slug}`), ...getAllPosts().map((p) => `/blog/${p.slug}`)];
+  const routes = ['', ...staticRoutes(APP_DIR), ...products.map((p) => `/products/${p.slug}`), ...tools.map((t) => `/tools/${t.slug}`), ...openJobs.map((j) => `/careers/${j.slug}`), ...solutions.map((x) => `/solutions/${x.slug}`), ...competitors.map((c) => `/compare/${c.slug}`), ...guides.map((g) => `/guides/${g.slug}`), ...integrationPages.map((i) => `/integrations/${i.slug}`), ...getAllPosts().map((p) => `/blog/${p.slug}`)];
   // Real content dates where we have them, so crawlers can tell what changed.
   const dated = new Map<string, Date>(getAllPosts().map((p) => [`/blog/${p.slug}`, new Date(`${p.updated ?? p.date}T00:00:00Z`)]));
   guides.forEach((g) => {

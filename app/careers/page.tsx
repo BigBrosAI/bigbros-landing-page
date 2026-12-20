@@ -8,7 +8,7 @@ import { Reveal } from '@/components/site/reveal';
 import { Kicker } from '@/components/landing/kicker';
 import { BrandIcon } from '@/components/landing/brand-icon';
 import { absoluteUrl, siteConfig } from '@/lib/site';
-import { applyHref, jobs } from '@/lib/jobs';
+import { applyHref, openJobs } from '@/lib/jobs';
 
 const why = [
   { icon: Home, title: 'Remote-first', body: 'Work from wherever you do your best work, with flexible hours.' },
@@ -27,12 +27,13 @@ const linkedin = siteConfig.social.find((s) => s.slug === 'linkedin')?.href;
 
 export default function CareersPage() {
   const resumeHref = `mailto:${siteConfig.helloEmail}?subject=${encodeURIComponent('Application — general')}&body=${encodeURIComponent('Hi BigBrosAI team,\n\nI’d love to join BigBrosAI. My resume is attached.\n\nName:\nRole I’m interested in:\nCity:\n')}`;
+  const hiring = openJobs.length > 0;
   return (
     <>
       <Navbar />
       <main className="overflow-x-clip">
-        <JsonLd
-          data={jobs.map((j) => ({
+        {hiring && <JsonLd
+          data={openJobs.map((j) => ({
             '@context': 'https://schema.org',
             '@type': 'JobPosting',
             title: j.title,
@@ -44,26 +45,26 @@ export default function CareersPage() {
             hiringOrganization: { '@type': 'Organization', name: siteConfig.name, sameAs: siteConfig.url, logo: absoluteUrl('/favicon.png') },
             url: absoluteUrl(`/careers/${j.slug}`),
           }))}
-        />
-        <PageHero scene="careers" kicker="We’re hiring" title="Build the future of business conversations." subtitle="We’re a small, remote-first team helping Indian businesses grow on WhatsApp — and we’re growing. Come sell, market and onboard with us." tight />
+        />}
+        <PageHero scene="careers" kicker={hiring ? 'We’re hiring' : 'Careers'} title="Build the future of business conversations." subtitle={hiring ? 'We’re a small, remote-first team helping Indian businesses grow on WhatsApp — and we’re growing. Come sell, market and onboard with us.' : 'We’re a small, remote-first team helping Indian businesses grow on WhatsApp. We have no open roles right now.'} tight />
 
         <section className="pb-20">
           <Container className="max-w-4xl">
             <Reveal className="flex items-end justify-between gap-4">
               <div>
                 <Kicker>Open positions</Kicker>
-                <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">Join the Sales & Marketing team</h2>
+                <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">{hiring ? 'Join the Sales & Marketing team' : 'No open roles right now'}</h2>
               </div>
-              <span className="hidden items-center gap-2 text-sm font-medium text-brand-800 sm:inline-flex">
+              {hiring && <span className="hidden items-center gap-2 text-sm font-medium text-brand-800 sm:inline-flex">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-500 opacity-60" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-600" />
                 </span>
-                {jobs.length} roles open
-              </span>
+                {openJobs.length} {openJobs.length === 1 ? 'role' : 'roles'} open
+              </span>}
             </Reveal>
-            <ul className="mt-8 space-y-3">
-              {jobs.map((j, i) => (
+            {hiring && <ul className="mt-8 space-y-3">
+              {openJobs.map((j, i) => (
                 <Reveal as="li" key={j.slug} delay={i * 0.06} className="shine shine-soft shine-hover group relative rounded-3xl border border-border bg-card p-6 transition-[transform,box-shadow] duration-500 hover:-translate-y-0.5 hover:shadow-lift">
                   <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                     <div className="min-w-0">
@@ -93,9 +94,9 @@ export default function CareersPage() {
                   </div>
                 </Reveal>
               ))}
-            </ul>
+            </ul>}
             <Reveal className="mt-6 flex flex-col items-start justify-between gap-3 rounded-2xl border border-dashed border-border p-5 sm:flex-row sm:items-center">
-              <p className="text-[15px] text-ink-600">Don’t see the right role? We’d still love to hear from you.</p>
+              <p className="text-[15px] text-ink-600">{hiring ? 'Don’t see the right role? We’d still love to hear from you.' : 'Hiring for our recent roles has closed. You can still send us your resume for future openings.'}</p>
               <div className="flex gap-2">
                 <a href={resumeHref} className="inline-flex h-10 items-center gap-1.5 rounded-full border border-input bg-card px-4 text-sm font-semibold">
                   <Mail className="h-4 w-4" /> Send your resume
@@ -110,7 +111,7 @@ export default function CareersPage() {
           </Container>
         </section>
 
-        <section className="forest relative overflow-hidden py-20">
+        {hiring && <section className="forest relative overflow-hidden py-20">
           <div aria-hidden className="bg-grain-light absolute inset-0" />
           <Container className="relative">
             <Reveal>
@@ -132,7 +133,7 @@ export default function CareersPage() {
               ))}
             </ol>
           </Container>
-        </section>
+        </section>}
 
         <section className="py-20">
           <Container>
