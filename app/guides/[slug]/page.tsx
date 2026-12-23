@@ -145,12 +145,12 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 </section>
               ))}
 
-              <div className="my-4 flex flex-col items-start justify-between gap-4 rounded-3xl bg-forest p-7 text-white sm:flex-row sm:items-center">
+              <div className="my-4 flex flex-col items-start justify-between gap-4 rounded-3xl mint-panel p-7 text-foreground sm:flex-row sm:items-center">
                 <div>
                   <p className="text-xl font-bold">Try it on BigBrosAI, free</p>
-                  <p className="mt-1 text-white/70">Official WhatsApp Business API, a ₹50 signup bonus and 300 free emails a day.</p>
+                  <p className="mt-1 text-ink-600">Official WhatsApp Business API, a ₹50 signup bonus and 300 free emails a day.</p>
                 </div>
-                <ButtonLink href={siteConfig.links.signup} size="lg" arrow className="shrink-0 rounded-full bg-lime-300 text-forest hover:bg-lime-200">
+                <ButtonLink href={siteConfig.links.signup} size="lg" arrow className="shrink-0 rounded-full">
                   Start for free
                 </ButtonLink>
               </div>

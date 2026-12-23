@@ -111,24 +111,24 @@ export default function CareersPage() {
           </Container>
         </section>
 
-        {hiring && <section className="forest relative overflow-hidden py-20">
-          <div aria-hidden className="bg-grain-light absolute inset-0" />
+        {hiring && <section className="mint-band relative overflow-hidden py-20">
+          <div aria-hidden className="bg-lines absolute inset-0" />
           <Container className="relative">
             <Reveal>
-              <Kicker light>How hiring works</Kicker>
+              <Kicker>How hiring works</Kicker>
             </Reveal>
             <Reveal delay={0.05}>
-              <h2 className="mt-5 text-3xl font-bold tracking-tight text-white sm:text-[2.4rem]">Three quick steps.</h2>
+              <h2 className="mt-5 text-3xl font-bold tracking-tight text-foreground sm:text-[2.4rem]">Three quick steps.</h2>
             </Reveal>
             <ol className="mt-10 grid gap-4 md:grid-cols-3">
               {process.map((p, i) => (
-                <Reveal as="li" key={p.title} delay={i * 0.08} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+                <Reveal as="li" key={p.title} delay={i * 0.08} className="rounded-2xl border border-brand-100 bg-card p-6">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-lime-300 font-display text-sm font-bold text-forest">{i + 1}</span>
-                    <p.icon className="h-5 w-5 text-white/70" />
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-50 font-display text-sm font-bold text-brand-700">{i + 1}</span>
+                    <p.icon className="h-5 w-5 text-ink-600" />
                   </div>
-                  <h3 className="mt-4 font-semibold text-white">{p.title}</h3>
-                  <p className="mt-1 text-[15px] leading-relaxed text-white/65">{p.body}</p>
+                  <h3 className="mt-4 font-semibold text-foreground">{p.title}</h3>
+                  <p className="mt-1 text-[15px] leading-relaxed text-ink-600">{p.body}</p>
                 </Reveal>
               ))}
             </ol>

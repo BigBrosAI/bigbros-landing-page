@@ -201,23 +201,23 @@ export default function BlogIndex() {
         {/* whatsapp banner */}
         <section className="pb-24">
           <Container>
-            <div className="relative overflow-hidden rounded-[2rem] bg-[#0B2E23] p-8 text-white sm:p-12">
-              <div aria-hidden className="bg-grain-light absolute inset-0 opacity-60" />
-              <BrandIcon slug="whatsapp" color="rgba(190,242,100,0.10)" className="absolute -right-10 -top-10 h-72 w-72" />
+            <div className="relative overflow-hidden rounded-[2rem] mint-panel p-8 text-foreground sm:p-12">
+              <div aria-hidden className="bg-lines absolute inset-0 opacity-60" />
+              <BrandIcon slug="whatsapp" color="rgba(22,163,74,0.10)" className="absolute -right-10 -top-10 h-72 w-72" />
               <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
                 <div className="max-w-xl">
                   <p className="font-display text-3xl font-bold leading-tight tracking-tight">Try what you just read about.</p>
-                  <p className="mt-2 text-white/75">Every idea on this blog runs on BigBrosAI. Start free with the official WhatsApp Business API and a ₹50 signup bonus.</p>
+                  <p className="mt-2 text-ink-600">Every idea on this blog runs on BigBrosAI. Start free with the official WhatsApp Business API and a ₹50 signup bonus.</p>
                 </div>
                 <div className="flex flex-wrap gap-3">
-                  <ButtonLink href={resolveHref('signup', 'blog-index', 'banner')} size="lg" arrow className="rounded-full bg-lime-300 text-forest hover:bg-lime-200">
+                  <ButtonLink href={resolveHref('signup', 'blog-index', 'banner')} size="lg" arrow className="rounded-full">
                     Start for free
                   </ButtonLink>
                   <a
                     href={waUpdates}
                     target="_blank"
                     rel="noopener"
-                    className="inline-flex h-11 items-center gap-2 rounded-full border border-white/20 px-5 text-sm font-semibold transition-colors hover:bg-white/10"
+                    className="inline-flex h-11 items-center gap-2 rounded-full border border-input bg-card px-5 text-sm font-semibold transition-colors hover:bg-muted"
                   >
                     <BrandIcon slug="whatsapp" className="h-4 w-4" /> Chat on WhatsApp
                   </a>

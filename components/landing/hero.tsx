@@ -3,6 +3,7 @@ import { Reveal } from '@/components/site/reveal';
 import { BrandIcon, BrandTile } from '@/components/landing/brand-icon';
 import { HeroStage } from '@/components/landing/hero-stage';
 import { ClientLogos } from '@/components/landing/client-logos';
+import { ChristmasPanel, Sleigh } from '@/components/site/christmas';
 import { activeAffiliations, siteConfig } from '@/lib/site';
 
 export function Hero() {
@@ -14,6 +15,9 @@ export function Hero() {
         aria-hidden
         className="bg-lines absolute inset-0 [mask-image:radial-gradient(ellipse_70%_55%_at_50%_30%,#000_30%,transparent_75%)]"
       />
+
+      <ChristmasPanel count={36} lights={false} drift={false} />
+      <Sleigh />
 
       <Container className="relative pb-16 pt-16 text-center sm:pt-24 lg:pb-24">
         <Reveal className="flex flex-wrap items-center justify-center gap-2">

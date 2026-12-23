@@ -1,0 +1,56 @@
+/* Christmas theme. Everything here stays hidden until the script in the christmas component marks <html>:
+   data-xmas = the season is on ("christmas" or "newyear"), data-xmas-on = and the visitor has not turned it off. */
+html:not([data-xmas-on]) .xmas, html:not([data-xmas]) .xmas-toggle { display: none !important; }
+html:not([data-xmas='christmas']) .xmas-is-christmas, html:not([data-xmas='newyear']) .xmas-is-newyear { display: none; }
+
+.xmas-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.mint-panel { isolation: isolate; }
+.mint-panel > .xmas-layer { z-index: -1; border-radius: inherit; }
+
+/* Each flake's box is as tall as its panel, so the fall is a plain transform and never triggers layout. */
+.xmas-flake { position: absolute; top: 0; height: 100%; width: var(--s); opacity: var(--o); animation: xmas-fall var(--d) linear var(--w) infinite; }
+.xmas-flake::before {
+  content: ''; display: block; width: var(--s); height: var(--s); background: var(--xmas-snow, #7fbfa6);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'%3E%3Cg transform='rotate(0 12 12)'%3E%3Cpath d='M12 12V2M12 5.5 9.4 3.4M12 5.5l2.6-2.1M12 8.6 10 7M12 8.6 14 7'/%3E%3C/g%3E%3Cg transform='rotate(60 12 12)'%3E%3Cpath d='M12 12V2M12 5.5 9.4 3.4M12 5.5l2.6-2.1M12 8.6 10 7M12 8.6 14 7'/%3E%3C/g%3E%3Cg transform='rotate(120 12 12)'%3E%3Cpath d='M12 12V2M12 5.5 9.4 3.4M12 5.5l2.6-2.1M12 8.6 10 7M12 8.6 14 7'/%3E%3C/g%3E%3Cg transform='rotate(180 12 12)'%3E%3Cpath d='M12 12V2M12 5.5 9.4 3.4M12 5.5l2.6-2.1M12 8.6 10 7M12 8.6 14 7'/%3E%3C/g%3E%3Cg transform='rotate(240 12 12)'%3E%3Cpath d='M12 12V2M12 5.5 9.4 3.4M12 5.5l2.6-2.1M12 8.6 10 7M12 8.6 14 7'/%3E%3C/g%3E%3Cg transform='rotate(300 12 12)'%3E%3Cpath d='M12 12V2M12 5.5 9.4 3.4M12 5.5l2.6-2.1M12 8.6 10 7M12 8.6 14 7'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'%3E%3Cg transform='rotate(0 12 12)'%3E%3Cpath d='M12 12V2M12 5.5 9.4 3.4M12 5.5l2.6-2.1M12 8.6 10 7M12 8.6 14 7'/%3E%3C/g%3E%3Cg transform='rotate(60 12 12)'%3E%3Cpath d='M12 12V2M12 5.5 9.4 3.4M12 5.5l2.6-2.1M12 8.6 10 7M12 8.6 14 7'/%3E%3C/g%3E%3Cg transform='rotate(120 12 12)'%3E%3Cpath d='M12 12V2M12 5.5 9.4 3.4M12 5.5l2.6-2.1M12 8.6 10 7M12 8.6 14 7'/%3E%3C/g%3E%3Cg transform='rotate(180 12 12)'%3E%3Cpath d='M12 12V2M12 5.5 9.4 3.4M12 5.5l2.6-2.1M12 8.6 10 7M12 8.6 14 7'/%3E%3C/g%3E%3Cg transform='rotate(240 12 12)'%3E%3Cpath d='M12 12V2M12 5.5 9.4 3.4M12 5.5l2.6-2.1M12 8.6 10 7M12 8.6 14 7'/%3E%3C/g%3E%3Cg transform='rotate(300 12 12)'%3E%3Cpath d='M12 12V2M12 5.5 9.4 3.4M12 5.5l2.6-2.1M12 8.6 10 7M12 8.6 14 7'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  animation: xmas-spin calc(var(--d) * 0.9) linear infinite;
+}
+.dark .xmas-flake::before { background: #fff; }
+@keyframes xmas-fall { from { transform: translate3d(0, -24px, 0); } to { transform: translate3d(var(--x), 100%, 0); } }
+@keyframes xmas-spin { to { transform: rotate(360deg); } }
+
+.xmas-lights { position: absolute; inset: 0 0 auto; height: 36px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='36' viewBox='0 0 240 36'%3E%3Cpath d='M0 4Q60 22 120 4Q180 22 240 4' fill='none' stroke='%230b2e23' stroke-width='1.6'/%3E%3Cg opacity='.5'%3E%3Crect x='17.8' y='8.5' width='4.4' height='4' rx='1' fill='%230b2e23'/%3E%3Cellipse cx='20' cy='18' rx='4.2' ry='6' fill='%23d6323c'/%3E%3Cellipse cx='18.6' cy='16' rx='1' ry='1.8' fill='%23fff' opacity='.75'/%3E%3Crect x='57.8' y='12.5' width='4.4' height='4' rx='1' fill='%230b2e23'/%3E%3Cellipse cx='60' cy='22' rx='4.2' ry='6' fill='%23eab044'/%3E%3Cellipse cx='58.6' cy='20' rx='1' ry='1.8' fill='%23fff' opacity='.75'/%3E%3Crect x='97.8' y='8.5' width='4.4' height='4' rx='1' fill='%230b2e23'/%3E%3Cellipse cx='100' cy='18' rx='4.2' ry='6' fill='%231f9d55'/%3E%3Cellipse cx='98.6' cy='16' rx='1' ry='1.8' fill='%23fff' opacity='.75'/%3E%3Crect x='137.8' y='8.5' width='4.4' height='4' rx='1' fill='%230b2e23'/%3E%3Cellipse cx='140' cy='18' rx='4.2' ry='6' fill='%23d6323c'/%3E%3Cellipse cx='138.6' cy='16' rx='1' ry='1.8' fill='%23fff' opacity='.75'/%3E%3Crect x='177.8' y='12.5' width='4.4' height='4' rx='1' fill='%230b2e23'/%3E%3Cellipse cx='180' cy='22' rx='4.2' ry='6' fill='%23eab044'/%3E%3Cellipse cx='178.6' cy='20' rx='1' ry='1.8' fill='%23fff' opacity='.75'/%3E%3Crect x='217.8' y='8.5' width='4.4' height='4' rx='1' fill='%230b2e23'/%3E%3Cellipse cx='220' cy='18' rx='4.2' ry='6' fill='%231f9d55'/%3E%3Cellipse cx='218.6' cy='16' rx='1' ry='1.8' fill='%23fff' opacity='.75'/%3E%3C/g%3E%3C/svg%3E") center top repeat-x; }
+.xmas-lights::before, .xmas-lights::after { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='36' viewBox='0 0 240 36'%3E%3Ccircle cx='20' cy='18' r='11' fill='%23d6323c' opacity='.22'/%3E%3Crect x='17.8' y='8.5' width='4.4' height='4' rx='1' fill='%230b2e23'/%3E%3Cellipse cx='20' cy='18' rx='4.2' ry='6' fill='%23d6323c'/%3E%3Cellipse cx='18.6' cy='16' rx='1' ry='1.8' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='100' cy='18' r='11' fill='%231f9d55' opacity='.22'/%3E%3Crect x='97.8' y='8.5' width='4.4' height='4' rx='1' fill='%230b2e23'/%3E%3Cellipse cx='100' cy='18' rx='4.2' ry='6' fill='%231f9d55'/%3E%3Cellipse cx='98.6' cy='16' rx='1' ry='1.8' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='180' cy='22' r='11' fill='%23eab044' opacity='.22'/%3E%3Crect x='177.8' y='12.5' width='4.4' height='4' rx='1' fill='%230b2e23'/%3E%3Cellipse cx='180' cy='22' rx='4.2' ry='6' fill='%23eab044'/%3E%3Cellipse cx='178.6' cy='20' rx='1' ry='1.8' fill='%23fff' opacity='.75'/%3E%3C/svg%3E") center top repeat-x; animation: xmas-twinkle 2.8s ease-in-out infinite; }
+.xmas-lights::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='36' viewBox='0 0 240 36'%3E%3Ccircle cx='60' cy='22' r='11' fill='%23eab044' opacity='.22'/%3E%3Crect x='57.8' y='12.5' width='4.4' height='4' rx='1' fill='%230b2e23'/%3E%3Cellipse cx='60' cy='22' rx='4.2' ry='6' fill='%23eab044'/%3E%3Cellipse cx='58.6' cy='20' rx='1' ry='1.8' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='140' cy='18' r='11' fill='%23d6323c' opacity='.22'/%3E%3Crect x='137.8' y='8.5' width='4.4' height='4' rx='1' fill='%230b2e23'/%3E%3Cellipse cx='140' cy='18' rx='4.2' ry='6' fill='%23d6323c'/%3E%3Cellipse cx='138.6' cy='16' rx='1' ry='1.8' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='220' cy='18' r='11' fill='%231f9d55' opacity='.22'/%3E%3Crect x='217.8' y='8.5' width='4.4' height='4' rx='1' fill='%230b2e23'/%3E%3Cellipse cx='220' cy='18' rx='4.2' ry='6' fill='%231f9d55'/%3E%3Cellipse cx='218.6' cy='16' rx='1' ry='1.8' fill='%23fff' opacity='.75'/%3E%3C/svg%3E"); animation-delay: -1.4s; }
+@media (max-width: 639px) { .mint-panel .xmas-lights, .mint-panel .xmas-lights::before, .mint-panel .xmas-lights::after { background-size: 170px auto; } }
+@keyframes xmas-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.12; } }
+.xmas-glow { animation: xmas-twinkle 2.8s ease-in-out infinite; }
+.xmas-glow-b { animation-delay: -1.4s; }
+
+.xmas-drift { position: absolute; inset: auto 0 -1px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='30' viewBox='0 0 1200 30'%3E%3Cpath d='M0 30V16C100 4 200 4 300 14S500 28 600 16 800 4 900 14 1100 28 1200 16V30Z' fill='%23fff'/%3E%3C/svg%3E") center bottom / 800px 20px repeat-x; }
+.dark .xmas-drift { opacity: 0.18; }
+
+.xmas-hat { position: absolute; left: -8px; top: -9px; width: 28px; height: auto; transform: rotate(-18deg); pointer-events: none; }
+
+.xmas-greeting { color: #b4232c; }
+.dark .xmas-greeting { color: #fca5a5; }
+
+/* The sleigh crosses once, then stays out of sight for a while. */
+.xmas-sleigh { position: absolute; left: 0; top: 98px; width: 190px; animation: xmas-fly 32s linear 1.5s infinite both; }
+.xmas-sleigh svg { display: block; width: 100%; height: auto; animation: xmas-bob 2.6s ease-in-out infinite; }
+@media (max-width: 639px) { .xmas-sleigh { top: 92px; width: 118px; animation-duration: 24s; } }
+@keyframes xmas-fly { from { transform: translate3d(-200px, 14px, 0); } 45%, 100% { transform: translate3d(calc(100vw + 20px), -14px, 0); } }
+@keyframes xmas-bob { 0%, 100% { transform: translateY(-4px) rotate(-1.5deg); } 50% { transform: translateY(4px) rotate(1.5deg); } }
+
+.xmas-toggle {
+  display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex-shrink: 0; cursor: pointer;
+  border-radius: 999px; border: 1px solid #e3ebe6; background: #fff; color: #15803d; transition: background-color 0.2s, color 0.2s;
+}
+.xmas-toggle:hover { background: #ecf9f0; }
+.xmas-toggle[aria-pressed='false'] { color: #5f7268; }
+.dark .xmas-toggle { background: transparent; border-color: rgb(255 255 255 / 0.16); color: #86efac; }
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-flake, .xmas-sleigh { display: none !important; }
+  .xmas-lights::before, .xmas-lights::after, .xmas-glow { animation: none !important; opacity: 1; }
+}

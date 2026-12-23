@@ -50,11 +50,11 @@ export default function SecurityPage() {
 
         <section className="border-t border-border py-20">
           <Container className="grid grid-cols-1 gap-4 md:grid-cols-2 [&>*]:min-w-0">
-            <Reveal className="rounded-[2rem] bg-forest p-8 text-white">
-              <ShieldCheck className="h-7 w-7 text-lime-300" />
+            <Reveal className="rounded-[2rem] mint-panel p-8 text-foreground">
+              <ShieldCheck className="h-7 w-7 text-brand-700" />
               <h2 className="mt-4 text-2xl font-bold">Report a security issue</h2>
-              <p className="mt-2 text-white/70">Found a vulnerability? Email us with the details and steps to reproduce. Please give us reasonable time to fix it before sharing it publicly.</p>
-              <a href={`mailto:${siteConfig.email}?subject=${encodeURIComponent('Security report')}`} className="mt-5 inline-flex items-center gap-2 rounded-full bg-lime-300 px-5 py-2.5 text-sm font-semibold text-forest">
+              <p className="mt-2 text-ink-600">Found a vulnerability? Email us with the details and steps to reproduce. Please give us reasonable time to fix it before sharing it publicly.</p>
+              <a href={`mailto:${siteConfig.email}?subject=${encodeURIComponent('Security report')}`} className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-800">
                 <Mail className="h-4 w-4" /> {siteConfig.email}
               </a>
             </Reveal>

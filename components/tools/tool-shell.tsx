@@ -157,12 +157,12 @@ export function ToolShell({ tool, children }: { tool: Tool; children: React.Reac
                 </li>
               ))}
             </ul>
-            <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-3xl bg-forest p-7 text-white sm:flex-row sm:items-center">
+            <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-3xl mint-panel p-7 text-foreground sm:flex-row sm:items-center">
               <div>
                 <p className="text-xl font-bold">Ready for more than a link?</p>
-                <p className="mt-1 text-white/70">Broadcasts, chatbots, a shared inbox and payments — on the official WhatsApp API. Free to start.</p>
+                <p className="mt-1 text-ink-600">Broadcasts, chatbots, a shared inbox and payments — on the official WhatsApp API. Free to start.</p>
               </div>
-              <ButtonLink href={siteConfig.links.signup} size="lg" arrow className="shrink-0 rounded-full bg-lime-300 text-forest hover:bg-lime-200">
+              <ButtonLink href={siteConfig.links.signup} size="lg" arrow className="shrink-0 rounded-full">
                 Start for free
               </ButtonLink>
             </div>

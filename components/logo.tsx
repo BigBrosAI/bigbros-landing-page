@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { SantaHat } from '@/components/site/christmas';
 import { cn } from '@/lib/utils';
 
 /** Full-colour wordmark. `tone="light"` uses the white-wordmark PNG for dark backgrounds. */
@@ -23,6 +24,7 @@ export function Logo({
         height={height}
         priority={priority}
       />
+      {tone === 'dark' && <SantaHat />}
     </span>
   );
 }

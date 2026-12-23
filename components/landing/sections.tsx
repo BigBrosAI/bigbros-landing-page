@@ -16,6 +16,8 @@ import {
 } from 'lucide-react';
 import { ButtonLink, Container, SmartLink } from '@/components/site/primitives';
 import { Reveal } from '@/components/site/reveal';
+import { ChristmasPanel } from '@/components/site/christmas';
+import { Scene } from '@/components/site/scene';
 import { InboxDemo } from '@/components/landing/inbox-demo';
 import { CampaignDemo } from '@/components/landing/campaign-demo';
 import { IntegrationHub } from '@/components/landing/integrations-demo';
@@ -215,29 +217,24 @@ export function ProductChapters() {
   );
 }
 
-/* ---------- integrations (dark band) ---------- */
+/* ---------- integrations ---------- */
 
 export function IntegrationsSection() {
   return (
-    <section id="integrations" className="forest relative scroll-mt-16 overflow-hidden py-24 sm:py-32">
-      <div aria-hidden className="rule-shine absolute inset-x-0 top-0" />
-      <div aria-hidden className="bg-grain-light absolute inset-0" />
-      <div
-        aria-hidden
-        className="absolute -left-40 top-0 h-[40rem] w-[40rem] rounded-full bg-brand-500/10 blur-3xl"
-      />
+    <section id="integrations" className="mint-band relative scroll-mt-16 overflow-hidden py-24 sm:py-32">
+      <div aria-hidden className="bg-lines absolute inset-0" />
       <Container className="relative">
         <div className="max-w-2xl">
           <Reveal>
-            <Kicker light>Integrations &amp; payments</Kicker>
+            <Kicker>Integrations &amp; payments</Kicker>
           </Reveal>
           <Reveal delay={0.05}>
-            <Heading light>
-              Plugged into your store, your sheets <span className="text-white/45">and your ads.</span>
+            <Heading>
+              Plugged into your store, your sheets <span className="text-brand-700">and your ads.</span>
             </Heading>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="mt-5 text-lg leading-relaxed text-white/70">
+            <p className="mt-5 text-lg leading-relaxed text-ink-600">
               Connect Shopify, WooCommerce and Google Sheets in a few clicks, capture leads from Meta click-to-WhatsApp
               ads, follow up by email and collect payments with WhatsApp Pay — without leaving the chat.
             </p>
@@ -396,45 +393,22 @@ export function ClosingCta() {
     <section className="py-24 sm:py-32">
       <Container>
         <Reveal y={30}>
-          <div className="shine shine-soft relative overflow-hidden rounded-[2rem] bg-brand-800 px-6 py-16 text-center text-white sm:px-12 sm:py-24">
-            <div aria-hidden className="bg-grain-light absolute inset-0" />
-            <svg aria-hidden viewBox="0 0 400 400" className="absolute -bottom-40 -right-24 h-[30rem] w-[30rem] opacity-30">
-              {[0, 1, 2, 3, 4].map((i) => (
-                <circle
-                  key={i}
-                  cx="200"
-                  cy="200"
-                  r={60 + i * 34}
-                  fill="none"
-                  stroke="#86efac"
-                  strokeWidth="1"
-                  className="animate-dash"
-                  style={{ animationDuration: `${3 + i}s` }}
-                />
-              ))}
-            </svg>
+          <div className="mint-panel relative overflow-hidden rounded-[2rem] px-6 pb-16 pt-8 text-center sm:px-12 sm:pb-20 sm:pt-10">
+            <div aria-hidden className="bg-lines absolute inset-0 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_30%,#000_10%,transparent_100%)]" />
+            <ChristmasPanel />
             <div className="relative mx-auto max-w-2xl">
-              <h2 className="text-[2.1rem] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-5xl">
-                Your customers are already on WhatsApp. Meet them there.
+              <Scene name="welcome" className="mx-auto max-w-[36rem]" />
+              <h2 className="mt-6 text-[2.1rem] font-bold leading-[1.05] tracking-[-0.04em] sm:text-5xl">
+                Your customers are already on WhatsApp. <span className="text-brand-700">Meet them there.</span>
               </h2>
-              <p className="mx-auto mt-5 max-w-lg text-lg leading-relaxed text-white/75">
+              <p className="mx-auto mt-5 max-w-lg text-lg leading-relaxed text-ink-600">
                 Create a free workspace, connect your number and send your first approved campaign today.
               </p>
-              <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <ButtonLink
-                  href={siteConfig.links.signup}
-                  size="xl"
-                  arrow
-                  className="w-full rounded-full bg-white text-brand-900 hover:bg-brand-50 sm:w-auto"
-                >
+              <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <ButtonLink href={siteConfig.links.signup} size="xl" arrow className="w-full rounded-full px-8 sm:w-auto">
                   Start free
                 </ButtonLink>
-                <ButtonLink
-                  href={siteConfig.links.bookDemo}
-                  size="xl"
-                  variant="outline"
-                  className="w-full rounded-full border-white/25 bg-transparent text-white hover:bg-white/10 sm:w-auto"
-                >
+                <ButtonLink href={siteConfig.links.bookDemo} size="xl" variant="outline" className="w-full rounded-full px-8 sm:w-auto">
                   Talk to us
                 </ButtonLink>
               </div>

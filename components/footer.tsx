@@ -2,12 +2,15 @@ import Link from 'next/link';
 import { Logo } from '@/components/logo';
 import { BrandIcon } from '@/components/landing/brand-icon';
 import { Container, SmartLink } from '@/components/site/primitives';
+import { ChristmasBand } from '@/components/site/christmas';
 import { footerNav } from '@/lib/navigation';
 import { activeAffiliations, siteConfig } from '@/lib/site';
 
 export function Footer() {
   const year = new Date().getFullYear();
   return (
+    <>
+    <ChristmasBand />
     <footer className="forest relative overflow-hidden">
       <div aria-hidden className="rule-shine absolute inset-x-0 top-0" />
       <div aria-hidden className="bg-grain-light absolute inset-0 opacity-60" />
@@ -96,5 +99,6 @@ export function Footer() {
         </div>
       </Container>
     </footer>
+    </>
   );
 }

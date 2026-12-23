@@ -136,23 +136,23 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </section>
 
         {/* how it works + use cases */}
-        <section className="forest relative overflow-hidden py-20 sm:py-28">
-          <div aria-hidden className="bg-grain-light absolute inset-0" />
+        <section className="mint-band relative overflow-hidden py-20 sm:py-28">
+          <div aria-hidden className="bg-lines absolute inset-0" />
           <Container className="relative grid gap-14 lg:grid-cols-2 lg:gap-20">
             <div>
               <Reveal>
-                <Kicker light>How it works</Kicker>
+                <Kicker>How it works</Kicker>
               </Reveal>
               <Reveal delay={0.05}>
-                <h2 className="mt-5 text-3xl font-bold tracking-tight text-white sm:text-[2.6rem] sm:leading-[1.08]">Up and running in three steps.</h2>
+                <h2 className="mt-5 text-3xl font-bold tracking-tight text-foreground sm:text-[2.6rem] sm:leading-[1.08]">Up and running in three steps.</h2>
               </Reveal>
               <ol className="mt-10 space-y-4">
                 {p.steps.map((s, i) => (
-                  <Reveal as="li" key={s.title} delay={i * 0.08} className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lime-300 font-display text-sm font-bold text-forest">{i + 1}</span>
+                  <Reveal as="li" key={s.title} delay={i * 0.08} className="flex gap-4 rounded-2xl border border-brand-100 bg-card p-5">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-50 font-display text-sm font-bold text-brand-700">{i + 1}</span>
                     <span>
-                      <span className="block font-semibold text-white">{s.title}</span>
-                      <span className="mt-1 block text-[15px] leading-relaxed text-white/65">{s.body}</span>
+                      <span className="block font-semibold text-foreground">{s.title}</span>
+                      <span className="mt-1 block text-[15px] leading-relaxed text-ink-600">{s.body}</span>
                     </span>
                   </Reveal>
                 ))}
@@ -160,21 +160,21 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </div>
             <div>
               <Reveal>
-                <Kicker light>Use cases</Kicker>
+                <Kicker>Use cases</Kicker>
               </Reveal>
               <Reveal delay={0.05}>
-                <h2 className="mt-5 text-3xl font-bold tracking-tight text-white sm:text-[2.6rem] sm:leading-[1.08]">Built for real workflows.</h2>
+                <h2 className="mt-5 text-3xl font-bold tracking-tight text-foreground sm:text-[2.6rem] sm:leading-[1.08]">Built for real workflows.</h2>
               </Reveal>
               <ul className="mt-10 grid gap-4">
                 {p.useCases.map((u, i) => (
-                  <Reveal as="li" key={u.title} delay={i * 0.08} className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-                    <span className="block font-semibold text-white">{u.title}</span>
-                    <span className="mt-1 block text-[15px] leading-relaxed text-white/65">{u.body}</span>
+                  <Reveal as="li" key={u.title} delay={i * 0.08} className="rounded-2xl border border-brand-100 bg-card p-5">
+                    <span className="block font-semibold text-foreground">{u.title}</span>
+                    <span className="mt-1 block text-[15px] leading-relaxed text-ink-600">{u.body}</span>
                   </Reveal>
                 ))}
               </ul>
               <Reveal delay={0.2} className="mt-6">
-                <Link href="/pricing" className="group flex items-center justify-between gap-4 rounded-2xl bg-white px-5 py-4 text-forest">
+                <Link href="/pricing" className="group flex items-center justify-between gap-4 rounded-2xl border border-brand-100 bg-card px-5 py-4">
                   <span className="flex items-center gap-3">
                     <Tag className="h-5 w-5 text-brand-700" />
                     <span>

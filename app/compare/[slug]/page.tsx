@@ -303,8 +303,8 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
         {/* who it's for */}
         <Section kicker="Which one is right for you" title="An honest take">
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <Reveal className="rounded-3xl bg-forest p-7 text-white">
-              <p className="font-mono text-[11.5px] uppercase tracking-[0.18em] text-lime-300">Choose BigBrosAI if</p>
+            <Reveal className="rounded-3xl mint-panel p-7 text-foreground">
+              <p className="font-mono text-[11.5px] uppercase tracking-[0.18em] text-brand-700">Choose BigBrosAI if</p>
               <p className="mt-3 text-lg leading-relaxed">{c.bestFor.us}</p>
             </Reveal>
             <Reveal delay={0.06} className="rounded-3xl border border-border bg-card p-7">

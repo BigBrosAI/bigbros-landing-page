@@ -2,27 +2,27 @@
 
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
-import { Link2, PenLine, Rocket } from 'lucide-react';
 import { Container } from '@/components/site/primitives';
 import { Reveal } from '@/components/site/reveal';
+import { Scene, type SceneName } from '@/components/site/scene';
 import { Kicker } from '@/components/landing/kicker';
 import { BrandTile, type BrandSlug } from '@/components/landing/brand-icon';
 
 const steps = [
   {
-    icon: Link2,
+    scene: 'connected' as SceneName,
     brands: ['meta', 'whatsapp'] as BrandSlug[],
     title: 'Connect your number',
     body: 'Sign up, link your Meta business account and register a WhatsApp number on the official Business API — guided, from your browser.',
   },
   {
-    icon: PenLine,
+    scene: 'day2' as SceneName,
     brands: ['whatsapp'] as BrandSlug[],
     title: 'Set up templates & flows',
     body: 'Write message templates and submit them for approval, invite your team, and build chatbot flows for the questions you get every day.',
   },
   {
-    icon: Rocket,
+    scene: 'results' as SceneName,
     brands: ['shopify', 'woocommerce', 'googlesheets'] as BrandSlug[],
     title: 'Launch and reply',
     body: 'Send your first broadcast, connect your store, and answer every chat from the shared inbox — with AI covering the routine ones.',
@@ -63,20 +63,24 @@ export function HowItWorks() {
           />
           {steps.map((s, i) => (
             <Reveal as="li" key={s.title} delay={i * 0.08} className="relative">
-              <span className="absolute -left-14 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-brand-200 bg-background text-brand-700 sm:-left-16 sm:h-12 sm:w-12">
-                <s.icon className="h-4 w-4 sm:h-5 sm:w-5" />
+              <span className="absolute -left-14 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-brand-100 font-display text-base font-extrabold text-brand-800 ring-4 ring-background sm:-left-16 sm:h-12 sm:w-12">
+                {i + 1}
               </span>
-              <div className="rounded-3xl border border-border bg-card p-6 transition-shadow duration-500 hover:shadow-lift sm:p-7">
-                <div className="flex items-center justify-between">
-                  <p className="font-mono text-xs text-muted-foreground">Step {String(i + 1).padStart(2, '0')}</p>
-                  <span className="flex -space-x-1.5">
+              <div className="overflow-hidden rounded-3xl border border-border bg-card">
+                <div className="mint-panel px-4 py-3">
+                  <Scene name={s.scene} className="mx-auto max-w-[26rem]" />
+                </div>
+                <div className="p-6 sm:p-7">
+                <div className="flex items-start justify-between gap-4">
+                  <h3 className="text-xl font-bold tracking-tight">{s.title}</h3>
+                  <span className="flex shrink-0 -space-x-1.5">
                     {s.brands.map((b) => (
                       <BrandTile key={b} slug={b} size={26} className="ring-2 ring-card" />
                     ))}
                   </span>
                 </div>
-                <h3 className="mt-2 text-xl font-semibold tracking-tight">{s.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-ink-600">{s.body}</p>
+                </div>
               </div>
             </Reveal>
           ))}

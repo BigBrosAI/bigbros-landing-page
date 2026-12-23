@@ -1,4 +1,5 @@
 import './globals.css';
+import './christmas.css';
 import type { Metadata, Viewport } from 'next';
 import { Inter, Outfit, Plus_Jakarta_Sans } from 'next/font/google';
 import { GeistMono } from 'geist/font/mono';
@@ -7,6 +8,7 @@ import { Toaster } from '@/components/ui/sonner';
 import { JsonLd } from '@/components/site/primitives';
 import { RevealObserver } from '@/components/site/reveal-observer';
 import { WhatsAppFab } from '@/components/site/whatsapp-fab';
+import { ChristmasToggle, christmasScript } from '@/components/site/christmas';
 import { UtmTracker } from '@/components/site/utm-tracker';
 import { MetaPixel } from '@/components/site/meta-pixel';
 import { absoluteUrl, activeAffiliations, siteConfig } from '@/lib/site';
@@ -80,6 +82,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "document.documentElement.classList.add('js-motion');setTimeout(function(){if(!window.__bbReveal)document.documentElement.classList.remove('js-motion')},2500)",
           }}
         />
+        {/* Marks <html> while the festive theme is in season; see app/christmas.css. */}
+        <script dangerouslySetInnerHTML={{ __html: christmasScript }} />
         <JsonLd
           data={[
             {
@@ -144,6 +148,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <RevealObserver />
           <WhatsAppFab />
+          <ChristmasToggle className="fixed bottom-5 left-5 z-40 shadow-float sm:bottom-6 sm:left-6" />
           <UtmTracker />
           <MetaPixel />
           <Toaster />

@@ -53,14 +53,14 @@ export default function ContactPage() {
                   href={`https://wa.me/${siteConfig.whatsapp.number}?text=${encodeURIComponent('Hi BigBrosAI, I’d like to know more about the WhatsApp Business API.')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="shine group flex items-center gap-4 rounded-3xl bg-forest p-6 text-white"
+                  className="shine group flex items-center gap-4 rounded-3xl mint-panel p-6 text-foreground"
                 >
                   <BrandTile slug="whatsapp" size={48} />
                   <span className="min-w-0 flex-1">
                     <span className="block text-lg font-bold">Chat on WhatsApp</span>
-                    <span className="block text-sm text-white/70">{siteConfig.whatsapp.display} · fastest reply</span>
+                    <span className="block text-sm text-ink-600">{siteConfig.whatsapp.display} · fastest reply</span>
                   </span>
-                  <ArrowUpRight className="h-5 w-5 text-lime-300 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <ArrowUpRight className="h-5 w-5 text-brand-700 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
               </Reveal>
               <Reveal delay={0.1} className="rounded-3xl border border-border bg-card p-6">

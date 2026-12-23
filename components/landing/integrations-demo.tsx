@@ -65,8 +65,8 @@ export function IntegrationHub() {
       {/* hub */}
       <div className="relative mx-auto hidden aspect-square w-full max-w-[30rem] sm:block">
         <svg aria-hidden viewBox="0 0 100 100" className="absolute inset-0 h-full w-full overflow-visible">
-          <circle cx="50" cy="50" r={R} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="0.3" />
-          <circle cx="50" cy="50" r={R * 0.55} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="0.3" />
+          <circle cx="50" cy="50" r={R} fill="none" stroke="rgba(11,46,35,0.12)" strokeWidth="0.3" />
+          <circle cx="50" cy="50" r={R * 0.55} fill="none" stroke="rgba(11,46,35,0.1)" strokeWidth="0.3" />
           {integrationList.map((_, i) => {
             const { x, y } = polar(i);
             const on = i === cur.src;
@@ -77,7 +77,7 @@ export function IntegrationHub() {
                 y1="50"
                 x2={x}
                 y2={y}
-                stroke={on ? '#4ade80' : 'rgba(255,255,255,0.14)'}
+                stroke={on ? '#16a34a' : 'rgba(11,46,35,0.22)'}
                 strokeWidth={on ? 0.45 : 0.3}
                 strokeDasharray="1.2 1.6"
                 className="animate-dash"
@@ -87,13 +87,13 @@ export function IntegrationHub() {
           })}
           {!arrived && (
             <g>
-              <circle cx={dot.x} cy={dot.y} r="2.2" fill="#4ade80" opacity="0.25" />
-              <circle cx={dot.x} cy={dot.y} r="1.1" fill="#bbf7d0" />
+              <circle cx={dot.x} cy={dot.y} r="2.2" fill="#16a34a" opacity="0.25" />
+              <circle cx={dot.x} cy={dot.y} r="1.1" fill="#15803d" />
             </g>
           )}
         </svg>
 
-        <div className="absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[1.75rem] border border-white/15 bg-white/5 backdrop-blur">
+        <div className="absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[1.75rem] border border-brand-100 bg-card shadow-float">
           <AnimatePresence>
             {arrived && (
               <motion.span
@@ -117,12 +117,12 @@ export function IntegrationHub() {
                 <span
                   className={cn(
                     'flex h-12 w-12 items-center justify-center rounded-2xl bg-white transition-shadow duration-500',
-                    on ? 'shadow-[0_0_0_3px_rgba(74,222,128,0.8),0_0_36px_rgba(74,222,128,0.45)]' : 'shadow-[0_6px_20px_rgba(0,0,0,0.25)]'
+                    on ? 'shadow-[0_0_0_3px_rgba(74,222,128,0.8),0_0_36px_rgba(74,222,128,0.45)]' : 'shadow-[0_1px_2px_rgba(11,46,35,0.08),0_10px_24px_-10px_rgba(11,46,35,0.3)]'
                   )}
                 >
                   <IntegrationGlyph it={it} className="h-6 w-6" tile={48} />
                 </span>
-                <span className={cn('whitespace-nowrap text-[11.5px] font-medium transition-colors', on ? 'text-white' : 'text-white/60')}>
+                <span className={cn('whitespace-nowrap text-[11.5px] font-medium transition-colors', on ? 'text-foreground' : 'text-ink-600')}>
                   {it.name}
                 </span>
               </div>
@@ -138,25 +138,25 @@ export function IntegrationHub() {
             key={it.name}
             className={cn(
               'flex items-center gap-2.5 rounded-2xl border p-3 transition-colors duration-500',
-              i === cur.src ? 'border-brand-400/60 bg-brand-500/15' : 'border-white/10 bg-white/[0.04]'
+              i === cur.src ? 'border-brand-400 bg-brand-50' : 'border-brand-100 bg-card'
             )}
           >
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white">
               <IntegrationGlyph it={it} className="h-4 w-4" tile={32} />
             </span>
             <span className="min-w-0 leading-tight">
-              <span className="block truncate text-[13px] font-semibold text-white">{it.name}</span>
-              <span className="block truncate text-[11px] text-white/55">{it.note}</span>
+              <span className="block truncate text-[13px] font-semibold text-foreground">{it.name}</span>
+              <span className="block truncate text-[11px] text-ink-600">{it.note}</span>
             </span>
           </li>
         ))}
       </ul>
 
       {/* event feed */}
-      <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur sm:p-5">
+      <div className="rounded-3xl border border-brand-100 bg-card p-4 shadow-float sm:p-5">
         <div className="mb-3 flex items-center justify-between">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-300">Event stream</p>
-          <span className="flex items-center gap-1.5 text-[11px] text-white/60">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-700">Event stream</p>
+          <span className="flex items-center gap-1.5 text-[11px] text-ink-600">
             <span className="relative flex h-1.5 w-1.5">
               <span className="animate-soft-ping absolute inset-0 rounded-full bg-brand-400" />
               <span className="relative h-1.5 w-1.5 rounded-full bg-brand-400" />
@@ -179,17 +179,17 @@ export function IntegrationHub() {
                   transition={{ type: 'spring', stiffness: 320, damping: 32 }}
                   className={cn(
                     'flex items-center gap-3 rounded-2xl border px-3 py-2.5 transition-colors duration-700',
-                    i === 0 ? 'border-brand-400/40 bg-[#0F3328]' : 'border-white/10 bg-[#0B231C]'
+                    i === 0 ? 'border-brand-200 bg-brand-50' : 'border-border bg-card'
                   )}
                 >
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white">
                     <IntegrationGlyph it={it} className="h-4 w-4" tile={32} />
                   </span>
                   <span className="min-w-0 flex-1 leading-tight">
-                    <span className="block text-[11px] font-medium text-white/50">{it.name}</span>
-                    <span className="block truncate text-[13px] text-white">{e.text}</span>
+                    <span className="block text-[11px] font-medium text-ink-600">{it.name}</span>
+                    <span className="block truncate text-[13px] text-foreground">{e.text}</span>
                   </span>
-                  <span className="shrink-0 font-mono text-[10px] text-white/40">{i === 0 ? 'now' : `${i * 2}s`}</span>
+                  <span className="shrink-0 font-mono text-[10px] text-ink-600">{i === 0 ? 'now' : `${i * 2}s`}</span>
                 </motion.li>
               );
             })}

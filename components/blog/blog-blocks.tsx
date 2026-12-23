@@ -9,28 +9,28 @@ export function CtaCard({ cta, variant = 'inline' }: { cta: BlogCta; variant?: '
   return (
     <aside
       className={cn(
-        'not-prose relative overflow-hidden rounded-[1.75rem] bg-forest text-white',
+        'not-prose relative overflow-hidden rounded-[1.75rem] mint-panel',
         variant === 'end' ? 'p-8 sm:p-10' : 'my-10 p-7 sm:p-8'
       )}
     >
-      <div aria-hidden className="bg-grain-light absolute inset-0 opacity-60" />
-      <svg aria-hidden viewBox="0 0 200 200" className="absolute -right-16 -top-16 h-64 w-64 text-lime-300/15">
+      <div aria-hidden className="bg-lines absolute inset-0 opacity-60" />
+      <svg aria-hidden viewBox="0 0 200 200" className="absolute -right-16 -top-16 h-64 w-64 text-brand-600/15">
         <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" strokeDasharray="2 6" />
         <circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" strokeDasharray="2 8" />
       </svg>
       <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="max-w-lg">
-          <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-lime-300">
-            <BrandIcon slug="whatsapp" color="#BEF264" className="h-3.5 w-3.5" /> BigBrosAI
+          <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-brand-700">
+            <BrandIcon slug="whatsapp" color="#15803d" className="h-3.5 w-3.5" /> BigBrosAI
           </p>
           <p className={cn('mt-2 font-display font-bold leading-tight tracking-tight', variant === 'end' ? 'text-3xl' : 'text-2xl')}>{cta.title}</p>
-          {cta.body && <p className="mt-2 text-[15.5px] leading-relaxed text-white/75">{cta.body}</p>}
+          {cta.body && <p className="mt-2 text-[15.5px] leading-relaxed text-ink-600">{cta.body}</p>}
         </div>
         <SmartLink
           href={cta.href}
-          className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-lime-300 px-6 py-3 text-[15px] font-semibold text-forest transition-colors hover:bg-lime-200 sm:self-center"
+          className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-primary px-6 py-3 text-[15px] font-semibold !text-white !no-underline transition-colors hover:bg-brand-800 sm:self-center"
         >
-          {cta.href.startsWith('https://wa.me') && <BrandIcon slug="whatsapp" color="#0B2E23" className="h-4 w-4" />}
+          {cta.href.startsWith('https://wa.me') && <BrandIcon slug="whatsapp" color="#ffffff" className="h-4 w-4" />}
           {cta.button} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
         </SmartLink>
       </div>

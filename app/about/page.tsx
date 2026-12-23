@@ -209,14 +209,14 @@ export default function AboutPage() {
             </ul>
 
             {/* weekly rhythm */}
-            <Reveal className="mt-10 overflow-hidden rounded-[2rem] bg-forest p-7 text-white sm:p-10">
-              <p className="font-mono text-[11.5px] uppercase tracking-[0.2em] text-lime-300">Our weekly rhythm</p>
+            <Reveal className="mt-10 overflow-hidden rounded-[2rem] mint-panel p-7 text-foreground sm:p-10">
+              <p className="font-mono text-[11.5px] uppercase tracking-[0.2em] text-brand-700">Our weekly rhythm</p>
               <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {rhythm.map((r) => (
-                  <li key={r.day} className="rounded-2xl border border-white/10 bg-white/[0.05] p-5">
-                    <r.icon className="h-5 w-5 text-lime-300" />
+                  <li key={r.day} className="rounded-2xl border border-brand-100 bg-card p-5">
+                    <r.icon className="h-5 w-5 text-brand-700" />
                     <p className="mt-3 font-display text-lg font-bold">{r.day}</p>
-                    <p className="mt-1 text-[14.5px] text-white/70">{r.text}</p>
+                    <p className="mt-1 text-[14.5px] text-ink-600">{r.text}</p>
                   </li>
                 ))}
               </ul>

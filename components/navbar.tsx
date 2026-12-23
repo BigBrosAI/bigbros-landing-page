@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import { Logo } from '@/components/logo';
+import { ChristmasLights } from '@/components/site/christmas';
 import { BrandIcon } from '@/components/landing/brand-icon';
 import { ButtonLink, Container, SmartLink } from '@/components/site/primitives';
 import { productGroups, products } from '@/lib/catalog';
@@ -70,7 +71,7 @@ export function Navbar() {
           scrolled || mobileOpen || menu ? 'border-border/80 bg-background/85 backdrop-blur-xl backdrop-saturate-150' : 'border-transparent bg-background/0'
         )}
       >
-        <Container className="flex h-16 items-center justify-between gap-6">
+        <Container className="flex h-16 items-center justify-between gap-3 xl:gap-6">
           <Link href="/" aria-label="BigBrosAI home" className="shrink-0" onClick={close}>
             <Logo width={130} priority />
           </Link>
@@ -86,7 +87,7 @@ export function Navbar() {
                       aria-haspopup="true"
                       onClick={() => setMenu(menu === item.menu ? null : item.menu!)}
                       className={cn(
-                        'flex items-center gap-1 rounded-full px-3.5 py-2 text-[14.5px] font-medium transition-colors',
+                        'flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[14.5px] xl:px-3.5 font-medium transition-colors',
                         menu === item.menu || isActive(item.href) ? 'text-foreground' : 'text-ink-600 hover:text-foreground'
                       )}
                     >
@@ -97,12 +98,12 @@ export function Navbar() {
                     <SmartLink
                       href={item.href}
                       className={cn(
-                        'relative block rounded-full px-3.5 py-2 text-[14.5px] font-medium transition-colors',
+                        'relative block whitespace-nowrap rounded-full px-2.5 py-2 text-[14.5px] xl:px-3.5 font-medium transition-colors',
                         isActive(item.href) ? 'text-foreground' : 'text-ink-600 hover:text-foreground'
                       )}
                     >
                       {item.label}
-                      {isActive(item.href) && <span className="absolute inset-x-3.5 -bottom-px h-0.5 rounded-full bg-brand-600" />}
+                      {isActive(item.href) && <span className="absolute inset-x-2.5 -bottom-px xl:inset-x-3.5 h-0.5 rounded-full bg-brand-600" />}
                     </SmartLink>
                   )}
                 </li>
@@ -111,7 +112,7 @@ export function Navbar() {
           </nav>
 
           <div className="hidden items-center gap-1.5 lg:flex" onMouseEnter={scheduleClose}>
-            <SmartLink href={siteConfig.links.login} className="rounded-full px-3.5 py-2 text-[14.5px] font-medium text-ink-600 transition-colors hover:text-foreground">
+            <SmartLink href={siteConfig.links.login} className="whitespace-nowrap rounded-full px-2.5 py-2 text-[14.5px] xl:px-3.5 font-medium text-ink-600 transition-colors hover:text-foreground">
               Log in
             </SmartLink>
             <ButtonLink href={siteConfig.links.signup} size="sm" arrow className="h-10 rounded-full px-5">
@@ -132,6 +133,9 @@ export function Navbar() {
       </div>
 
       <div aria-hidden className="scroll-progress absolute inset-x-0 bottom-0 h-[2px] bg-brand-600" />
+
+      {/* Only at the top of the page, so the lights never hang over text being read. */}
+      <ChristmasLights className={cn('!top-full transition-opacity duration-300', (scrolled || mobileOpen || menu) && 'opacity-0')} />
 
       {/* desktop mega menus */}
       <AnimatePresence>
@@ -224,14 +228,13 @@ function ProductsMenu({ onNavigate }: { onNavigate: () => void }) {
           </ul>
         </div>
       ))}
-      <Link href="/pricing" onClick={onNavigate} className="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-forest p-6 text-white">
-        <div aria-hidden className="bg-grain-light absolute inset-0 opacity-60" />
-        <div aria-hidden className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand-500/30 blur-2xl" />
+      <Link href="/pricing" onClick={onNavigate} className="group relative flex flex-col justify-between overflow-hidden rounded-2xl mint-panel p-6">
+        <div aria-hidden className="bg-lines absolute inset-0 opacity-60" />
         <div className="relative">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-lime-300">Start free</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-brand-700">Start free</p>
           <p className="mt-2 font-display text-lg font-semibold leading-snug">Free WhatsApp API, ₹50 bonus and 300 emails a day.</p>
         </div>
-        <span className="relative mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-300">
+        <span className="relative mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">
           See plans & pricing <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
         </span>
       </Link>

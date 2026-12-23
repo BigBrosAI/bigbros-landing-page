@@ -68,22 +68,22 @@ export default function PricingPage() {
         </section>
 
         {/* Meta rates */}
-        <section className="forest relative overflow-hidden py-16 sm:py-20">
-          <div aria-hidden className="bg-grain-light absolute inset-0" />
+        <section className="mint-band relative overflow-hidden py-16 sm:py-20">
+          <div aria-hidden className="bg-lines absolute inset-0" />
           <Container className="relative">
             <Reveal>
-              <Kicker light>WhatsApp message rates · India</Kicker>
+              <Kicker>WhatsApp message rates · India</Kicker>
             </Reveal>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {metaRates.map((r, i) => (
-                <Reveal as="li" key={r.label} delay={i * 0.06} className="rounded-2xl border border-white/10 bg-white/[0.05] p-5">
-                  <p className="text-sm font-medium text-white/60">{r.label}</p>
-                  <p className="mt-1 font-display text-3xl font-bold text-white">{r.value}</p>
-                  <p className="mt-1 text-[13px] text-white/55">{r.note}</p>
+                <Reveal as="li" key={r.label} delay={i * 0.06} className="rounded-2xl border border-brand-100 bg-card p-5">
+                  <p className="text-sm font-medium text-ink-600">{r.label}</p>
+                  <p className="mt-1 font-display text-3xl font-bold text-foreground">{r.value}</p>
+                  <p className="mt-1 text-[13px] text-ink-600">{r.note}</p>
                 </Reveal>
               ))}
             </ul>
-            <p className="mt-4 text-[13px] text-white/50">Per delivered message. Charged by Meta, passed through without markup.</p>
+            <p className="mt-4 text-[13px] text-ink-600">Per delivered message. Charged by Meta, passed through without markup.</p>
           </Container>
         </section>
 

@@ -204,25 +204,25 @@ export default function EmailPage() {
         </section>
 
         {/* developers */}
-        <section className="forest relative overflow-hidden py-20 sm:py-28">
-          <div aria-hidden className="bg-grain-light absolute inset-0" />
+        <section className="mint-band relative overflow-hidden py-20 sm:py-28">
+          <div aria-hidden className="bg-lines absolute inset-0" />
           <Container className="relative grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
               <Reveal>
-                <Kicker light>For developers</Kicker>
+                <Kicker>For developers</Kicker>
               </Reveal>
               <Reveal delay={0.05}>
-                <h2 className="mt-5 text-3xl font-bold tracking-tight text-white sm:text-[2.6rem] sm:leading-[1.08]">One request. Delivered.</h2>
+                <h2 className="mt-5 text-3xl font-bold tracking-tight text-foreground sm:text-[2.6rem] sm:leading-[1.08]">One request. Delivered.</h2>
               </Reveal>
               <Reveal delay={0.1}>
-                <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-white/65">A simple REST API with an API key from your dashboard. Send from any language or framework.</p>
+                <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-ink-600">A simple REST API with an API key from your dashboard. Send from any language or framework.</p>
               </Reveal>
               <ul className="mt-8 grid gap-3 sm:grid-cols-2">
                 {developer.map((f, i) => (
-                  <Reveal as="li" key={f.title} delay={i * 0.06} className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-                    <f.icon className="h-5 w-5 text-lime-300" />
-                    <p className="mt-3 font-semibold text-white">{f.title}</p>
-                    <p className="mt-1 text-[14px] leading-relaxed text-white/60">{f.body}</p>
+                  <Reveal as="li" key={f.title} delay={i * 0.06} className="rounded-2xl border border-brand-100 bg-card p-4">
+                    <f.icon className="h-5 w-5 text-brand-700" />
+                    <p className="mt-3 font-semibold text-foreground">{f.title}</p>
+                    <p className="mt-1 text-[14px] leading-relaxed text-ink-600">{f.body}</p>
                   </Reveal>
                 ))}
               </ul>
