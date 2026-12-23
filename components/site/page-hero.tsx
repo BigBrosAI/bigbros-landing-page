@@ -1,7 +1,7 @@
 import { Container } from '@/components/site/primitives';
 import { Reveal } from '@/components/site/reveal';
 import { Kicker } from '@/components/landing/kicker';
-import { ChristmasPanel } from '@/components/site/christmas';
+import { Baubles, ChristmasPanel } from '@/components/site/christmas';
 import { cn } from '@/lib/utils';
 import { HeroGraphicRow, HeroGraphicSides, type HeroScene } from '@/components/site/hero-graphic';
 
@@ -30,6 +30,7 @@ export function PageHero({
       <div aria-hidden className="bg-mesh absolute inset-0" />
       <div aria-hidden className="bg-grain absolute inset-0 [mask-image:linear-gradient(to_bottom,#000,transparent_80%)]" />
       <ChristmasPanel lights={false} drift={false} />
+      {!scene && <Baubles />}
       {scene && <HeroGraphicSides scene={scene} />}
       <Container className={cn('relative pt-14 text-center sm:pt-20', tight ? 'pb-8 sm:pb-10' : 'pb-16 sm:pb-20')}>
         <Reveal>
