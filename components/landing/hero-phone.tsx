@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from 'react';
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Bot, Camera, Check, CheckCheck, ChevronLeft, Loader2, Mic, Phone, Plus, Sparkles, Sticker, Video } from 'lucide-react';
 import { BrandIcon, BrandTile } from '@/components/landing/brand-icon';
@@ -11,14 +12,15 @@ import { cn } from '@/lib/utils';
  * side. A scripted, time-driven scene (demo data only) — every visual derives from `t`.
  */
 const QUESTION = 'Hi! Is the linen kurta available in M?';
-const T = {
+/** Story beats in ms. The hero stage keys its own timeline off the same numbers. */
+export const T = {
   typeStart: 700,
   charMs: 45,
   send: 700 + QUESTION.length * 45 + 250,
   reply1: 5000,
-  product: 5900,
-  me2: 7300,
-  order: 8600,
+  product: 6200,
+  me2: 7500,
+  order: 8900,
   tapPay: 9900,
   sheetOpen: 10200,
   tapConfirm: 11500,
@@ -29,18 +31,30 @@ const T = {
   reply2: 14900,
   loop: 19000,
 };
+// Each window opens after the previous bubble settles and closes just before the next one, so they never overlap.
 const typingWindows: [number, number][] = [
-  [3800, T.reply1],
-  [5150, T.product],
-  [7900, T.order],
-  [14100, T.reply2],
+  [3800, T.reply1 - 120],
+  [5450, T.product - 120],
+  [8200, T.order - 120],
+  [14300, T.reply2 - 120],
 ];
 const between = (t: number, a: number, b: number) => t >= a && t < b;
 const ACCENT = '#1DAA61'; // iOS WhatsApp accent
 export type Tick = 'sent' | 'delivered' | 'read';
 
-export function HeroPhone({ showEvents = true }: { showEvents?: boolean }) {
+export function HeroPhone({
+  showEvents = true,
+  onTick,
+}: {
+  showEvents?: boolean;
+  /** Called with the scene time (ms) whenever it changes; `still` means reduced motion, where time is frozen. Must be stable. */
+  onTick?: (t: number, still: boolean) => void;
+}) {
   const { ref, t, reduce } = useClock(T.loop, T.loop - 800);
+
+  useEffect(() => {
+    onTick?.(t, reduce);
+  }, [onTick, t, reduce]);
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -143,7 +157,7 @@ export function HeroPhone({ showEvents = true }: { showEvents?: boolean }) {
                       initial={{ opacity: 0, y: 18, scale: 0.92 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, transition: { duration: 0.2 } }}
-                      transition={{ type: 'spring', stiffness: 430, damping: 32 }}
+                      transition={{ type: 'spring', stiffness: 430, damping: 32, opacity: { delay: 0.08, duration: 0.18 } }}
                       style={{ transformOrigin: m.me ? '100% 100%' : '0% 100%' }}
                       className={cn('flex', m.me ? 'justify-end' : 'justify-start')}
                     >

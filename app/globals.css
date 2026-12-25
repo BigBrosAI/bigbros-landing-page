@@ -259,8 +259,14 @@
 .marquee-pause:hover .animate-marquee-left,
 .marquee-pause:hover .animate-marquee-right { animation-play-state: paused; }
 
-@keyframes bb-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-.animate-float { animation: bb-float 6s ease-in-out infinite; }
+/* page-hero flow graphics: a node lights up, then a pulse runs down its edge (6s lap) */
+@keyframes bb-flow-node {
+  0%, 26%, 100% { border-color: #dce4df; box-shadow: 0 1px 2px rgba(11, 31, 23, 0.05), 0 10px 26px -14px rgba(11, 31, 23, 0.25); }
+  5%, 18% { border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15), 0 10px 28px rgba(11, 31, 23, 0.12); }
+}
+.flow-node { box-shadow: 0 1px 2px rgba(11, 31, 23, 0.05), 0 10px 26px -14px rgba(11, 31, 23, 0.25); animation: bb-flow-node 6s ease-in-out infinite backwards; }
+@keyframes bb-flow-pulse { 0% { stroke-dashoffset: 30; opacity: 1; } 16% { stroke-dashoffset: -100; opacity: 1; } 16.1%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+.flow-pulse { stroke-dasharray: 30 200; stroke-dashoffset: 30; opacity: 0; animation: bb-flow-pulse 6s cubic-bezier(0.4, 0, 0.4, 1) infinite; }
 
 @keyframes bb-ping { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(2.6); opacity: 0; } }
 .animate-soft-ping { animation: bb-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite; }
@@ -367,7 +373,7 @@
 @media (prefers-reduced-motion: reduce) {
   .js-motion [data-reveal] { opacity: 1; transform: none; filter: none; transition: none; }
   .draw-in { stroke-dashoffset: 0; }
-  .animate-marquee, .animate-marquee-left, .animate-marquee-right, .animate-drift-up, .animate-drift-down, .animate-float, .animate-soft-ping, .animate-dash, .typing-dot, .ring-sweep::before, .shine::after, .frame-shine::before, .rule-shine::after, .text-shine { animation: none !important; }
+  .animate-marquee, .animate-marquee-left, .animate-marquee-right, .animate-drift-up, .animate-drift-down, .animate-soft-ping, .animate-dash, .flow-node, .flow-pulse, .typing-dot, .ring-sweep::before, .shine::after, .frame-shine::before, .rule-shine::after, .text-shine { animation: none !important; }
   .travel { display: none; }
 }
 

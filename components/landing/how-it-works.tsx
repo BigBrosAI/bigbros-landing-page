@@ -1,28 +1,28 @@
 "use client";
 
 import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { Container } from '@/components/site/primitives';
 import { Reveal } from '@/components/site/reveal';
-import { Scene, type SceneName } from '@/components/site/scene';
 import { Kicker } from '@/components/landing/kicker';
+import { ConnectDemo, LaunchDemo, TemplatesDemo } from '@/components/landing/step-demos';
 import { BrandTile, type BrandSlug } from '@/components/landing/brand-icon';
 
 const steps = [
   {
-    scene: 'connected' as SceneName,
+    Demo: ConnectDemo,
     brands: ['meta', 'whatsapp'] as BrandSlug[],
     title: 'Connect your number',
     body: 'Sign up, link your Meta business account and register a WhatsApp number on the official Business API — guided, from your browser.',
   },
   {
-    scene: 'day2' as SceneName,
+    Demo: TemplatesDemo,
     brands: ['whatsapp'] as BrandSlug[],
     title: 'Set up templates & flows',
     body: 'Write message templates and submit them for approval, invite your team, and build chatbot flows for the questions you get every day.',
   },
   {
-    scene: 'results' as SceneName,
+    Demo: LaunchDemo,
     brands: ['shopify', 'woocommerce', 'googlesheets'] as BrandSlug[],
     title: 'Launch and reply',
     body: 'Send your first broadcast, connect your store, and answer every chat from the shared inbox — with AI covering the routine ones.',
@@ -31,7 +31,6 @@ const steps = [
 
 export function HowItWorks() {
   const ref = useRef<HTMLOListElement>(null);
-  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 55%'] });
   const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
 
@@ -58,8 +57,8 @@ export function HowItWorks() {
           <span aria-hidden className="absolute bottom-6 left-[1.2rem] top-6 w-px bg-border sm:left-[1.45rem]" />
           <motion.span
             aria-hidden
-            className="absolute bottom-6 left-[1.2rem] top-6 w-px origin-top bg-brand-600 sm:left-[1.45rem]"
-            style={reduce ? { scaleY: 1 } : { scaleY }}
+            className="absolute bottom-6 left-[1.2rem] top-6 w-px origin-top bg-brand-600 motion-reduce:!transform-none sm:left-[1.45rem]"
+            style={{ scaleY }}
           />
           {steps.map((s, i) => (
             <Reveal as="li" key={s.title} delay={i * 0.08} className="relative">
@@ -67,8 +66,8 @@ export function HowItWorks() {
                 {i + 1}
               </span>
               <div className="overflow-hidden rounded-3xl border border-border bg-card">
-                <div className="mint-panel px-4 py-3">
-                  <Scene name={s.scene} className="mx-auto max-w-[26rem]" />
+                <div className="mint-panel px-4 py-5 sm:px-6">
+                  <s.Demo />
                 </div>
                 <div className="p-6 sm:p-7">
                 <div className="flex items-start justify-between gap-4">

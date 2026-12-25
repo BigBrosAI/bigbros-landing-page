@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
 import { useReducedMotion } from 'framer-motion';
 
 /**
@@ -41,6 +41,8 @@ function useOnScreen(ref: RefObject<Element | null>) {
   return on;
 }
 
+const noSubscribe = () => () => {};
+
 /**
  * A looping timeline clock (ms). Demos derive their whole UI from `t`, which
  * keeps scenes deterministic and in sync. The clock pauses off-screen, and with
@@ -49,7 +51,9 @@ function useOnScreen(ref: RefObject<Element | null>) {
 export function useClock<T extends Element = HTMLDivElement>(loopMs: number, finalT = loopMs - 1, stepMs = 50) {
   const ref = useRef<T>(null);
   const inView = useOnScreen(ref);
-  const reduce = useReducedMotion();
+  // The server can't know the setting, so the first client render must ignore it too.
+  const hydrated = useSyncExternalStore(noSubscribe, () => true, () => false);
+  const reduce = useReducedMotion() && hydrated;
   const [t, setT] = useState(0);
   const elapsed = useRef(0);
 

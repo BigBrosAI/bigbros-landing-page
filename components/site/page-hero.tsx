@@ -22,7 +22,7 @@ export function PageHero({
   className?: string;
   /** Less bottom padding, for pages where content follows immediately. */
   tight?: boolean;
-  /** Floating on-brand graphic cards around the title. */
+  /** Flow-canvas nodes around the title. */
   scene?: HeroScene;
 }) {
   return (

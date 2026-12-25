@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowUpRight, Check, Lightbulb } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Check, Lightbulb, Workflow } from 'lucide-react';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { ButtonLink, Container, JsonLd } from '@/components/site/primitives';
 import { Reveal } from '@/components/site/reveal';
 import { Kicker } from '@/components/landing/kicker';
+import { FlowStack } from '@/components/site/flow-graphic';
 import { BrandTile } from '@/components/landing/brand-icon';
 import { ProductCard } from '@/components/landing/product-card';
 import { ItemIcon } from '@/components/site/item-icon';
@@ -70,22 +71,14 @@ export default async function IntegrationDetail({ params }: { params: Promise<{ 
         <section className="relative -mt-16 overflow-hidden pt-16">
           <div aria-hidden className="bg-mesh absolute inset-0" />
           <div aria-hidden className="bg-grain absolute inset-0 [mask-image:linear-gradient(to_bottom,#000,transparent_85%)]" />
-          <div aria-hidden className="pointer-events-none absolute right-[8%] top-1/2 hidden h-72 w-72 -translate-y-[40%] lg:block">
-            <svg className="absolute inset-0 h-full w-full text-brand-600/20" viewBox="0 0 200 200" fill="none">
-              <circle cx="100" cy="100" r="58" stroke="currentColor" strokeDasharray="2 5" />
-              <circle cx="100" cy="100" r="92" stroke="currentColor" strokeDasharray="2 7" />
-            </svg>
-            <div className="animate-float absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-              <span className="block rotate-[-6deg] rounded-[2rem] bg-card p-5 shadow-lift">
-                <BrandTile slug={it.brand} size={72} />
-              </span>
-            </div>
-            <div className="animate-float absolute bottom-6 left-0" style={{ animationDelay: '-2.5s' }}>
-              <span className="block rounded-2xl bg-card p-2.5 shadow-float">
-                <BrandTile slug="whatsapp" size={36} />
-              </span>
-            </div>
-          </div>
+          <FlowStack
+            className="!absolute right-[8%] top-1/2 hidden -translate-y-[40%] lg:block"
+            nodes={[
+              { title: it.name, sub: 'Something happens', brand: it.brand },
+              { title: 'BigBrosAI flow', sub: 'Picks the right message', icon: Workflow, dark: true },
+              { title: 'WhatsApp', sub: 'Your customer gets it', brand: 'whatsapp', live: true },
+            ]}
+          />
           <Container className="relative pb-16 pt-12 sm:pt-16">
             <Reveal>
               <Link href="/integrations" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-600 hover:text-foreground">

@@ -31,6 +31,8 @@ const config: Config = {
         ink: { DEFAULT: '#0B1F17', 600: '#41524A', 500: '#5E6E66', 400: '#94A39B' },
         forest: { DEFAULT: '#0B2E23', 800: '#0F3A2C', 700: '#134A38' },
         lime: { 200: '#D9F99D', 300: '#BEF264' },
+        /* Neutrals of the product dashboard (frontend-main-v2 globals.css), for the UI replicas. */
+        dash: { 50: '#F4F8F5', 100: '#ECF2EE', 200: '#DCE4DF', 300: '#C5D0C9', 400: '#94A39B', 500: '#5E6E66', 600: '#41524A', 700: '#2D3D35', 800: '#1A2B23', 900: '#0B1F17' },
         brand: {
           DEFAULT: '#16A34A',
           50: '#F0FDF4',

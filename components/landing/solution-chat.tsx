@@ -1,8 +1,10 @@
 "use client";
 
+import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BellRing, CalendarCheck, ChevronLeft, FileText, IndianRupee, MessageCircle, Phone, Plus, Reply, Sparkles, Tag, UserCheck } from 'lucide-react';
 import { DateChip, IPhone, Meta, StatusBar, Tail, Wallpaper, type Tick } from '@/components/landing/hero-phone';
+import { ChatAvatar } from '@/components/landing/live-chat-ui';
 import { useClock } from '@/components/landing/use-clock';
 import { renderWhatsApp } from '@/lib/whatsapp-format';
 import type { ChatEventIcon, ChatLine, Solution } from '@/lib/solutions';
@@ -10,7 +12,7 @@ import { cn } from '@/lib/utils';
 
 /*
  * Animated industry demo: the sample conversation from lib/solutions.ts plays out on a
- * phone, one message at a time, with dashboard events appearing alongside. Every visual
+ * phone, one message at a time, while the dashboard's contact panel fills in alongside. Every visual
  * derives from the looping clock `t`, so the scene stays in sync and pauses off-screen.
  */
 
@@ -74,38 +76,52 @@ export function SolutionChat({ chat }: { chat: Solution['chat'] }) {
       return { ...e, at: steps[e.after].at + 400 + k * 550 };
     })
     .filter((e) => t >= e.at);
+  const latest = events.at(-1);
 
   return (
-    <div ref={ref} className="relative flex items-center justify-center gap-6">
-      {/* dashboard events, synced to the chat */}
-      <div className="hidden w-[13.5rem] shrink-0 xl:block" aria-hidden>
-        <p className="mb-2.5 pl-1 font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted-foreground">Meanwhile, in BigBrosAI</p>
-        <ul className="min-h-[15rem] space-y-2">
-          <AnimatePresence initial={false}>
-            {events.map((e) => {
-              const Icon = icons[e.icon];
-              return (
-                <motion.li
-                  key={e.title}
-                  layout
-                  initial={{ opacity: 0, x: 18, scale: 0.94 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
-                  transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-                  className="flex items-center gap-2.5 rounded-2xl border border-border/80 bg-card/95 px-3 py-2.5 shadow-lift backdrop-blur"
-                >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-100 dark:bg-brand-900/40 dark:ring-brand-800">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <span className="min-w-0 leading-tight">
-                    <span className="block truncate text-[12.5px] font-semibold text-foreground">{e.title}</span>
-                    <span className="block truncate text-[11.5px] text-muted-foreground">{e.detail}</span>
-                  </span>
-                </motion.li>
-              );
-            })}
-          </AnimatePresence>
-        </ul>
+    <div ref={ref} className="relative flex flex-col items-center justify-center gap-5 xl:flex-row xl:gap-6">
+      {/* what the team sees, synced to the chat: the contact panel of the dashboard */}
+      <div className="hidden w-[15.5rem] shrink-0 xl:block" aria-hidden>
+        <div className="overflow-hidden rounded-[1.25rem] border border-dash-200 bg-white text-dash-900 shadow-lift">
+          <div className="flex items-center gap-2.5 bg-forest px-4 py-3 text-white">
+            <Image src="/favicon.png" alt="" width={24} height={24} className="rounded-md" />
+            <span className="font-display text-[13.5px] font-bold">Live chat</span>
+            <span className="ml-auto flex items-center gap-1.5 text-[11.5px] font-medium text-lime-300">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-lime-300 motion-reduce:animate-none" /> Live
+            </span>
+          </div>
+          <div className="flex items-center gap-3 border-b border-dash-200 px-4 py-3.5">
+            <ChatAvatar name="New customer" tint={1} size={38} />
+            <span className="min-w-0 leading-tight">
+              <span className="block text-[13.5px] font-semibold">New customer</span>
+              <span className="mt-0.5 block truncate text-[12px] text-dash-500">{typing ? 'Reply on its way' : composing >= 0 || tapping >= 0 ? 'Typing a message' : `${shown.length} ${shown.length === 1 ? 'message' : 'messages'}`}</span>
+            </span>
+          </div>
+          <div className="px-4 pb-2 pt-3">
+            <p className="font-display text-[13.5px] font-bold">Activity</p>
+            <ul className="relative mt-2" style={{ height: chat.events.length * 58 }}>
+              <span className="absolute left-[15px] top-4 w-px origin-top bg-dash-200 transition-transform duration-500 ease-out-expo" style={{ height: (chat.events.length - 1) * 58, transform: `scaleY(${Math.max(0, events.length - 1) / Math.max(1, chat.events.length - 1)})` }} />
+              <AnimatePresence initial={false}>
+                {events.map((e, n) => (
+                  <motion.li
+                    key={e.title}
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, transition: { duration: 0.2 } }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                    className="relative flex h-[58px] items-start gap-2.5"
+                  >
+                    <EventIcon icon={e.icon} fresh={n === events.length - 1} />
+                    <span className="min-w-0 pt-0.5 leading-tight">
+                      <span className="block truncate text-[12.5px] font-semibold">{e.title}</span>
+                      <span className="mt-0.5 block truncate text-[11.5px] text-dash-500">{e.detail}</span>
+                    </span>
+                  </motion.li>
+                ))}
+              </AnimatePresence>
+            </ul>
+          </div>
+        </div>
       </div>
 
       <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="relative shrink-0">
@@ -200,7 +216,31 @@ export function SolutionChat({ chat }: { chat: Solution['chat'] }) {
           </div>
         </IPhone>
       </motion.div>
+
+      {/* narrower screens: just the latest event */}
+      <div className="relative h-14 w-[17.5rem] xl:hidden" aria-hidden>
+        <AnimatePresence initial={false}>
+          {latest && (
+            <motion.div key={latest.title} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8, transition: { duration: 0.15 } }} transition={{ type: 'spring', stiffness: 340, damping: 30 }} className="absolute inset-0 flex items-center gap-2.5 rounded-2xl border border-dash-200 bg-white px-3 text-dash-900 shadow-lift">
+              <EventIcon icon={latest.icon} fresh />
+              <span className="min-w-0 leading-tight">
+                <span className="block truncate text-[13px] font-semibold">{latest.title}</span>
+                <span className="mt-0.5 block truncate text-[12px] text-dash-500">{latest.detail}</span>
+              </span>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
+  );
+}
+
+function EventIcon({ icon, fresh }: { icon: ChatEventIcon; fresh?: boolean }) {
+  const Icon = icons[icon];
+  return (
+    <span className={cn('relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-colors duration-500', fresh ? 'bg-lime-300 text-forest' : 'bg-brand-50 text-brand-700')}>
+      <Icon className="h-4 w-4" />
+    </span>
   );
 }
 

@@ -1,11 +1,12 @@
 import Link from 'next/link';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Check, PencilLine } from 'lucide-react';
 import { ProductGlyph } from '@/components/landing/product-card';
 import { getProduct } from '@/lib/catalog';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { ButtonLink, Container, JsonLd } from '@/components/site/primitives';
 import { Reveal } from '@/components/site/reveal';
+import { FlowStack } from '@/components/site/flow-graphic';
 import { Kicker } from '@/components/landing/kicker';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { tools, type Tool } from '@/lib/tools';
@@ -40,26 +41,14 @@ export function ToolShell({ tool, children }: { tool: Tool; children: React.Reac
         <section className="relative -mt-16 overflow-hidden pt-16">
           <div aria-hidden className="bg-mesh absolute inset-0" />
           <div aria-hidden className="bg-grain absolute inset-0 [mask-image:linear-gradient(to_bottom,#000,transparent_85%)]" />
-          {/* graphic: the tool's icon on a forest tile inside orbit rings */}
-          <div aria-hidden className="pointer-events-none absolute right-[6%] top-1/2 hidden h-72 w-72 -translate-y-[40%] lg:block">
-            <svg className="absolute inset-0 h-full w-full text-brand-600/20" viewBox="0 0 200 200" fill="none">
-              <circle cx="100" cy="100" r="58" stroke="currentColor" strokeDasharray="2 5" />
-              <circle cx="100" cy="100" r="92" stroke="currentColor" strokeDasharray="2 7" />
-            </svg>
-            <div className="absolute left-1/2 top-1/2 flex h-28 w-28 -translate-x-1/2 -translate-y-1/2 rotate-[-6deg] items-center justify-center rounded-[2rem] bg-forest text-lime-300 shadow-lift">
-              <tool.icon className="h-12 w-12" />
-            </div>
-            <div className="animate-float absolute left-0 top-10">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-[12px] font-semibold shadow-float">
-                <span className="h-1.5 w-1.5 rounded-full bg-brand-600" /> 100% free
-              </span>
-            </div>
-            <div className="animate-float absolute bottom-10 right-0" style={{ animationDelay: '-2.5s' }}>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-[12px] font-semibold shadow-float">
-                <span className="h-1.5 w-1.5 rounded-full bg-lime-300 ring-1 ring-forest/20" /> No signup
-              </span>
-            </div>
-          </div>
+          <FlowStack
+            className="!absolute right-[6%] top-1/2 hidden -translate-y-[35%] lg:block"
+            nodes={[
+              { title: 'Free tool', sub: 'No sign-up needed', icon: tool.icon, dark: true },
+              { title: 'Add your details', sub: 'One short form', icon: PencilLine },
+              { title: 'Get the result', sub: 'Ready to use right away', icon: Check, live: true },
+            ]}
+          />
           <Container className="relative pb-10 pt-12 sm:pt-16">
             <Reveal>
               <Link href="/tools" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-600 hover:text-foreground">

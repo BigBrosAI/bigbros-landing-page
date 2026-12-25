@@ -12,6 +12,7 @@ import { ClosingCta } from '@/components/landing/sections';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { getProduct } from '@/lib/catalog';
 import { SolutionChat } from '@/components/landing/solution-chat';
+import { flowDots } from '@/components/site/flow-graphic';
 import { ItemIcon } from '@/components/site/item-icon';
 import { solutionBySlug, solutions } from '@/lib/solutions';
 import { absoluteUrl, siteConfig } from '@/lib/site';
@@ -66,12 +67,9 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
         <section className="relative -mt-16 overflow-hidden pt-16">
           <div aria-hidden className="bg-mesh absolute inset-0" />
           <div aria-hidden className="bg-grain absolute inset-0 [mask-image:linear-gradient(to_bottom,#000,transparent_85%)]" />
-          {/* soft glow and orbit rings behind the phone */}
+          {/* soft glow and the flow canvas's dots behind the phone */}
           <div aria-hidden className="pointer-events-none absolute right-[-10%] top-[8%] h-[42rem] w-[42rem] rounded-full bg-[radial-gradient(closest-side,rgba(34,197,94,0.22),transparent)] lg:right-[2%]" />
-          <svg aria-hidden className="pointer-events-none absolute right-[-6%] top-[14%] hidden h-[36rem] w-[36rem] text-brand-600/15 lg:right-[6%] lg:block" viewBox="0 0 200 200" fill="none">
-            <circle cx="100" cy="100" r="62" stroke="currentColor" strokeDasharray="2 5" />
-            <circle cx="100" cy="100" r="96" stroke="currentColor" strokeDasharray="2 7" />
-          </svg>
+          <div aria-hidden className="pointer-events-none absolute right-[-4%] top-[6%] hidden h-[40rem] w-[44rem] lg:block" style={flowDots} />
 
           <Container className="relative grid grid-cols-1 items-center gap-14 pb-20 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10 lg:pb-24">
             <div className="max-w-xl">
