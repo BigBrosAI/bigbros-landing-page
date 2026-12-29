@@ -6,7 +6,7 @@ import { ButtonLink, Container } from '@/components/site/primitives';
 import { Reveal } from '@/components/site/reveal';
 import { ProductCard } from '@/components/landing/product-card';
 import { ClosingCta } from '@/components/landing/sections';
-import { PromoMarquee } from '@/components/landing/promo-marquee';
+import { PhotoFrame } from '@/components/landing/photo-card';
 import { productGroups, products } from '@/lib/catalog';
 import { siteConfig } from '@/lib/site';
 import { pageMetadata } from '@/lib/seo';
@@ -41,7 +41,6 @@ export default function ProductsPage() {
             </ButtonLink>
           </div>
         </PageHero>
-        <PromoMarquee />
 
         {productGroups.map((g) => (
           <section key={g.name} className="py-16 sm:py-20">
@@ -63,6 +62,12 @@ export default function ProductsPage() {
                       <ProductCard p={p} />
                     </Reveal>
                   ))}
+                {/* four cards leave two empty cells in a three-column row */}
+                {products.filter((p) => p.group === g.name).length % 3 === 1 && (
+                  <Reveal as="li" delay={0.06} className="sm:col-span-2">
+                    <PhotoFrame photo="street" chip={false} className="h-64 lg:h-full" />
+                  </Reveal>
+                )}
               </ul>
             </Container>
           </section>

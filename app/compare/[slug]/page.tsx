@@ -380,7 +380,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
           </Container>
         </section>
 
-        <ClosingCta />
+        <ClosingCta look="street" />
       </main>
       <Footer />
     </>

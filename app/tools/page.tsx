@@ -41,7 +41,7 @@ export default function ToolsPage() {
             </ul>
           </Container>
         </section>
-        <ClosingCta />
+        <ClosingCta look="solo" />
       </main>
       <Footer />
     </>

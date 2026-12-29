@@ -104,7 +104,7 @@ export default function ChannelsPage() {
             ))}
           </Container>
         </section>
-        <ClosingCta />
+        <ClosingCta look="street" />
       </main>
       <Footer />
     </>

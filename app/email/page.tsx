@@ -24,6 +24,7 @@ import { Reveal } from '@/components/site/reveal';
 import { Kicker } from '@/components/landing/kicker';
 import { ProductVisual } from '@/components/landing/product-visual';
 import { BrandTile } from '@/components/landing/brand-icon';
+import { PhotoFrame } from '@/components/landing/photo-card';
 import { ClosingCta } from '@/components/landing/sections';
 import { ByCurrency, CurrencyToggle, Price } from '@/components/site/price';
 import { emailPlans } from '@/lib/plans';
@@ -323,16 +324,17 @@ export default function EmailPage() {
         {/* better together */}
         <section className="py-20 sm:py-24">
           <Container>
-            <Reveal className="grid items-center gap-8 rounded-[2rem] border border-border bg-card p-8 shadow-card sm:p-12 lg:grid-cols-[1fr_auto]">
-              <div>
+            <Reveal className="grid items-center gap-8 rounded-[2rem] border border-border bg-card p-4 shadow-card lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+              <PhotoFrame photo="ecommerce" chip={false} className="h-64 sm:h-80 lg:h-[24rem] [&>div]:rounded-3xl" />
+              <div className="px-3 pb-5 sm:px-6 lg:py-8 lg:pl-0 lg:pr-10">
                 <Kicker>Better together</Kicker>
                 <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">Pair a WhatsApp message with a detailed email.</h2>
                 <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-600">Confirm the order on WhatsApp, send the invoice by email — from one workspace, one contact list and one bill.</p>
-              </div>
-              <div className="flex items-center gap-3">
+              <div className="mt-7 flex items-center gap-3">
                 <BrandTile slug="whatsapp" size={56} />
                 <span className="text-2xl font-bold text-ink-400">+</span>
                 <BrandTile slug="gmail" size={56} />
+              </div>
               </div>
             </Reveal>
           </Container>
@@ -362,7 +364,7 @@ export default function EmailPage() {
           </Container>
         </section>
 
-        <ClosingCta />
+        <ClosingCta look="street" />
       </main>
       <Footer />
     </>

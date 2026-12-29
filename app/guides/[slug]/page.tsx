@@ -200,7 +200,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </Container>
         </section>
 
-        <ClosingCta />
+        <ClosingCta look="solo" />
       </main>
       <Footer />
     </>

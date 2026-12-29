@@ -228,7 +228,7 @@ export default async function IntegrationDetail({ params }: { params: Promise<{ 
           </Container>
         </section>
 
-        <ClosingCta />
+        <ClosingCta look="street" />
       </main>
       <Footer />
     </>

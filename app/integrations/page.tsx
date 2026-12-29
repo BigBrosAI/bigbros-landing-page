@@ -6,7 +6,7 @@ import { ButtonLink, Container, SmartLink } from '@/components/site/primitives';
 import { ArrowRight } from 'lucide-react';
 import { Reveal } from '@/components/site/reveal';
 import { BrandTile } from '@/components/landing/brand-icon';
-import { IntegrationsSection, ClosingCta } from '@/components/landing/sections';
+import { ClosingCta } from '@/components/landing/sections';
 import { integrations } from '@/lib/catalog';
 import { siteConfig } from '@/lib/site';
 import { pageMetadata } from '@/lib/seo';
@@ -77,7 +77,6 @@ export default function IntegrationsPage() {
             </ul>
           </Container>
         </section>
-        <IntegrationsSection />
         <ClosingCta />
       </main>
       <Footer />

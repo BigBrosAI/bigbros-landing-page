@@ -9,9 +9,11 @@ import { Reveal } from '@/components/site/reveal';
 import { Kicker } from '@/components/landing/kicker';
 import { ProductCard, ProductGlyph } from '@/components/landing/product-card';
 import { ProductVisual } from '@/components/landing/product-visual';
+import { PhotoFrame } from '@/components/landing/photo-card';
 import { ClosingCta } from '@/components/landing/sections';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { getProduct, products } from '@/lib/catalog';
+import { productPhotos } from '@/lib/photos';
 import { absoluteUrl, siteConfig } from '@/lib/site';
 import { pageMetadata } from '@/lib/seo';
 
@@ -33,6 +35,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const p = getProduct(slug);
   if (!p) notFound();
   const related = p.related.map(getProduct).filter(Boolean);
+  const photo = productPhotos[p.slug];
 
   return (
     <>
@@ -138,7 +141,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         {/* how it works + use cases */}
         <section className="mint-band relative overflow-hidden py-20 sm:py-28">
           <div aria-hidden className="bg-lines absolute inset-0" />
-          <Container className="relative grid gap-14 lg:grid-cols-2 lg:gap-20">
+          <Container className="relative">
+            <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+            {photo && (
+              <Reveal className="max-lg:order-last">
+                <PhotoFrame photo={photo} className="h-80 sm:h-[32rem]" />
+              </Reveal>
+            )}
             <div>
               <Reveal>
                 <Kicker>How it works</Kicker>
@@ -158,14 +167,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 ))}
               </ol>
             </div>
-            <div>
+            </div>
+            <div className="mt-20 sm:mt-24">
               <Reveal>
                 <Kicker>Use cases</Kicker>
               </Reveal>
               <Reveal delay={0.05}>
                 <h2 className="mt-5 text-3xl font-bold tracking-tight text-foreground sm:text-[2.6rem] sm:leading-[1.08]">Built for real workflows.</h2>
               </Reveal>
-              <ul className="mt-10 grid gap-4">
+              <ul className="mt-10 grid gap-4 lg:grid-cols-3">
                 {p.useCases.map((u, i) => (
                   <Reveal as="li" key={u.title} delay={i * 0.08} className="rounded-2xl border border-brand-100 bg-card p-5">
                     <span className="block font-semibold text-foreground">{u.title}</span>
@@ -236,7 +246,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </Container>
         </section>
 
-        <ClosingCta />
+        <ClosingCta look="solo" />
       </main>
       <Footer />
     </>

@@ -1,25 +1,10 @@
-import { Check, ArrowUpRight } from 'lucide-react';
-import {
-  BarChart3,
-  Bot,
-  CreditCard,
-  FileCheck2,
-  Inbox,
-  KeyRound,
-  LayoutTemplate,
-  Mail,
-  Megaphone,
-  Radio,
-  ShieldCheck,
-  Users,
-  Workflow,
-} from 'lucide-react';
+import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
 import { ButtonLink, Container, SmartLink } from '@/components/site/primitives';
 import { Reveal } from '@/components/site/reveal';
 import { ChristmasPanel } from '@/components/site/christmas';
-import { Scene } from '@/components/site/scene';
-import { InboxDemo } from '@/components/landing/inbox-demo';
-import { CampaignDemo } from '@/components/landing/campaign-demo';
+import { SoloPhoto, TeamPhoto } from '@/components/landing/people';
+import { photos, photoSrc } from '@/lib/photos';
 import { IntegrationHub } from '@/components/landing/integrations-demo';
 import { siteConfig } from '@/lib/site';
 import { products } from '@/lib/catalog';
@@ -27,8 +12,7 @@ import { ProductCard } from '@/components/landing/product-card';
 import { PlanCards } from '@/components/pricing/plan-cards';
 import { cn } from '@/lib/utils';
 import { Kicker } from '@/components/landing/kicker';
-import { DashboardShowcase, FlowEditorDemo } from '@/components/landing/dashboard-showcase';
-import { BrandIcon, BrandTile, type BrandSlug } from '@/components/landing/brand-icon';
+import { DashboardShowcase } from '@/components/landing/dashboard-showcase';
 
 /* ---------- shared bits ---------- */
 
@@ -76,147 +60,6 @@ export function DashboardSection() {
   );
 }
 
-/* ---------- product chapters ---------- */
-
-function Chapter({
-  id,
-  index,
-  kicker,
-  title,
-  body,
-  points,
-  demo,
-  flip,
-  stacked,
-  href,
-}: {
-  id: string;
-  index: string;
-  kicker: string;
-  title: React.ReactNode;
-  body: string;
-  points: string[];
-  demo: React.ReactNode;
-  flip?: boolean;
-  /** Copy on top, demo full-width below. */
-  stacked?: boolean;
-  href: string;
-}) {
-  return (
-    <div id={id} className="scroll-mt-24 py-16 sm:py-24">
-      <div
-        className={cn(
-          'grid items-center gap-12',
-          stacked
-            ? 'lg:grid-cols-[0.8fr_1.2fr] lg:items-end lg:gap-x-16 lg:gap-y-12'
-            : flip
-              ? 'lg:grid-cols-[1.18fr_0.82fr] lg:gap-16'
-              : 'lg:grid-cols-[0.82fr_1.18fr] lg:gap-16',
-          flip && 'lg:[&>*:first-child]:order-2'
-        )}
-      >
-        <div>
-          <Reveal className="flex items-center gap-4">
-            <span className="font-mono text-sm text-muted-foreground">{index}</span>
-            <Kicker>{kicker}</Kicker>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <Heading>{title}</Heading>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink-600">{body}</p>
-          </Reveal>
-          <ul className="mt-8 space-y-3">
-            {points.map((p, i) => (
-              <Reveal as="li" key={p} delay={0.14 + i * 0.05} className="flex gap-3 text-[15px] text-foreground">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-800">
-                  <Check className="h-3 w-3" strokeWidth={3} />
-                </span>
-                {p}
-              </Reveal>
-            ))}
-          </ul>
-          <Reveal delay={0.3} className="mt-8">
-            <SmartLink href={href} className="group inline-flex items-center gap-1.5 text-sm font-semibold text-brand-800">
-              Explore {kicker.toLowerCase()} <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </SmartLink>
-          </Reveal>
-        </div>
-        <Reveal delay={0.1} y={40} className={cn(stacked && 'lg:col-span-2')}>
-          {demo}
-        </Reveal>
-      </div>
-    </div>
-  );
-}
-
-export function ProductChapters() {
-  return (
-    <section aria-labelledby="platform-heading" className="relative">
-      <Container>
-        <div className="mx-auto max-w-3xl pt-16 text-center sm:pt-24">
-          <Reveal>
-            <Kicker className="justify-center">The platform</Kicker>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <Heading>
-              <span id="platform-heading">Built for how teams actually sell on WhatsApp.</span>
-            </Heading>
-          </Reveal>
-        </div>
-
-        <Chapter
-          id="inbox"
-          href="/products/live-chat"
-          index="01"
-          kicker="Live chat"
-          title="A shared inbox your whole team can reply from."
-          body="Every WhatsApp chat lands in one live inbox. Conversations are routed to the right agent automatically, with the full history, tags and private notes beside them."
-          points={[
-            'Many agents on one business number',
-            'Auto-assignment and manual hand-offs between teams',
-            'Quick replies, notes, tags and contact profiles',
-          ]}
-          demo={<InboxDemo />}
-        />
-
-        <Chapter
-          id="campaigns"
-          href="/products/whatsapp-broadcast"
-          index="02"
-          kicker="Campaigns"
-          title="Broadcasts that go out only when they’re ready."
-          body="Send to a saved audience, upload a CSV, or trigger messages from your own systems through the API. An approval step keeps every campaign on-brand before it reaches a customer."
-          points={[
-            'Broadcast, CSV upload and API campaigns',
-            'Template library with Meta approval status',
-            'Approval workflow before anything is sent',
-            'Delivered, read and click reporting per campaign',
-          ]}
-          demo={<CampaignDemo />}
-          flip
-        />
-
-        <Chapter
-          id="flows"
-          href="/products/chatbot-builder"
-          index="03"
-          kicker="AI chatbot flows"
-          title="Automate the repetitive chats. Keep the human ones."
-          body="Build chatbot flows on a visual canvas — triggers, AI replies, conditions and actions — and hand off to a live agent the moment a customer needs one."
-          points={[
-            'Drag-and-drop flow builder',
-            'AI replies grounded in your own content',
-            'Save answers to contacts or Google Sheets',
-          ]}
-          demo={<FlowEditorDemo />}
-          stacked
-        />
-      </Container>
-    </section>
-  );
-}
-
 /* ---------- integrations ---------- */
 
 export function IntegrationsSection() {
@@ -243,84 +86,6 @@ export function IntegrationsSection() {
         <Reveal delay={0.12} y={40} className="mt-14">
           <IntegrationHub />
         </Reveal>
-      </Container>
-    </section>
-  );
-}
-
-/* ---------- bento of supporting features ---------- */
-
-const extras: { icon: React.ComponentType<{ className?: string }>; title: string; body: string; span: string; brands?: BrandSlug[] }[] = [
-  {
-    icon: LayoutTemplate,
-    title: 'Template studio',
-    brands: ['whatsapp', 'meta'],
-    body: 'Create marketing, utility and authentication templates with media and buttons, then track their review status.',
-    span: 'lg:col-span-2',
-  },
-  { icon: ShieldCheck, title: 'Roles & approvals', body: 'Decide who can create, approve and send — per workspace.', span: '' },
-  { icon: Megaphone, title: 'Meta ads', body: 'Run click-to-WhatsApp ads and route every lead straight into the inbox.', span: '', brands: ['meta', 'facebook', 'instagram'] },
-  { icon: Mail, title: 'Email', body: 'Follow a WhatsApp message with a detailed email from the same contact list.', span: '', brands: ['gmail'] },
-  {
-    icon: BarChart3,
-    title: 'Analytics',
-    brands: ['googlesheets'],
-    body: 'Delivery, read and reply rates for every campaign, plus response times for every agent.',
-    span: 'lg:col-span-2',
-  },
-  { icon: Workflow, title: 'Developer API & webhooks', body: 'Send messages from your backend and receive events in real time.', span: '' },
-];
-
-export function FeatureBento() {
-  return (
-    <section className="py-24 sm:py-32">
-      <Container>
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <Reveal>
-              <Kicker>And everything around it</Kicker>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <Heading>The details that make WhatsApp work at scale.</Heading>
-            </Reveal>
-          </div>
-          <Reveal delay={0.1}>
-            <ButtonLink href={siteConfig.links.docs} variant="outline" arrow className="rounded-full">
-              Read the docs
-            </ButtonLink>
-          </Reveal>
-        </div>
-
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {extras.map((f, i) => (
-            <Reveal
-              as="li"
-              key={f.title}
-              delay={(i % 4) * 0.06}
-              className={cn(
-                'shine shine-soft shine-hover group relative overflow-hidden rounded-3xl border border-border bg-card p-6 transition-[transform,box-shadow,border-color] duration-500 ease-out-expo hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift',
-                f.span
-              )}
-            >
-              <span
-                aria-hidden
-                className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-brand-100 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
-              />
-              <span className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-100 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
-                <f.icon className="h-5 w-5" />
-              </span>
-              {f.brands && (
-                <span className="absolute right-6 top-6 flex -space-x-1.5">
-                  {f.brands.map((b) => (
-                    <BrandTile key={b} slug={b} size={30} className="ring-2 ring-card" />
-                  ))}
-                </span>
-              )}
-              <h3 className="relative mt-6 text-lg font-semibold tracking-tight">{f.title}</h3>
-              <p className="relative mt-2 text-[15px] leading-relaxed text-ink-600">{f.body}</p>
-            </Reveal>
-          ))}
-        </ul>
       </Container>
     </section>
   );
@@ -388,32 +153,72 @@ export function PricingPreview() {
 
 /* ---------- closing CTA ---------- */
 
-export function ClosingCta() {
+/**
+ * Closing banner in three looks, so neighbouring pages don't all end on the same picture.
+ * team: cut-out group on mint. street: full photo. solo: one person on dark green.
+ */
+export function ClosingCta({ look = 'team' }: { look?: 'team' | 'street' | 'solo' }) {
+  const dark = look !== 'team';
+  const copy = (
+    <>
+      <h2 className={cn('text-[2.1rem] font-bold leading-[1.05] tracking-[-0.04em] sm:text-5xl', dark && 'text-white')}>
+        Your customers are already on WhatsApp. <span className={dark ? 'text-lime-300' : 'text-brand-700'}>Meet them there.</span>
+      </h2>
+      <p className={cn('mx-auto mt-5 max-w-lg text-lg leading-relaxed lg:mx-0', dark ? 'text-white/85' : 'text-ink-600')}>
+        Create a free workspace, connect your number and send your first approved campaign today.
+      </p>
+      <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
+        <ButtonLink href={siteConfig.links.signup} size="xl" arrow className={cn('w-full rounded-full px-8 sm:w-auto', dark && 'bg-lime-300 text-forest hover:bg-lime-200')}>
+          Start free
+        </ButtonLink>
+        <ButtonLink
+          href={siteConfig.links.bookDemo}
+          size="xl"
+          variant="outline"
+          className={cn('w-full rounded-full px-8 sm:w-auto', dark && 'border-transparent bg-white text-forest hover:bg-brand-50')}
+        >
+          Talk to us
+        </ButtonLink>
+      </div>
+    </>
+  );
   return (
     <section className="py-24 sm:py-32">
       <Container>
         <Reveal y={30}>
-          <div className="mint-panel relative overflow-hidden rounded-[2rem] px-6 pb-16 pt-8 text-center sm:px-12 sm:pb-20 sm:pt-10">
-            <div aria-hidden className="bg-lines absolute inset-0 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_30%,#000_10%,transparent_100%)]" />
-            <ChristmasPanel />
-            <div className="relative mx-auto max-w-2xl">
-              <Scene name="welcome" className="mx-auto max-w-[36rem]" />
-              <h2 className="mt-6 text-[2.1rem] font-bold leading-[1.05] tracking-[-0.04em] sm:text-5xl">
-                Your customers are already on WhatsApp. <span className="text-brand-700">Meet them there.</span>
-              </h2>
-              <p className="mx-auto mt-5 max-w-lg text-lg leading-relaxed text-ink-600">
-                Create a free workspace, connect your number and send your first approved campaign today.
-              </p>
-              <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <ButtonLink href={siteConfig.links.signup} size="xl" arrow className="w-full rounded-full px-8 sm:w-auto">
-                  Start free
-                </ButtonLink>
-                <ButtonLink href={siteConfig.links.bookDemo} size="xl" variant="outline" className="w-full rounded-full px-8 sm:w-auto">
-                  Talk to us
-                </ButtonLink>
+          {look === 'team' && (
+            <div className="mint-panel relative overflow-hidden rounded-[2rem]">
+              <div aria-hidden className="bg-lines absolute inset-0 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_30%,#000_10%,transparent_100%)]" />
+              <ChristmasPanel />
+              <div className="relative grid gap-12 px-6 pt-16 sm:gap-24 sm:px-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-10 lg:pl-16 lg:pr-12 lg:pt-32">
+                <div className="text-center lg:self-center lg:pb-28 lg:text-left">{copy}</div>
+                <TeamPhoto className="mx-auto w-full max-w-[34rem]" />
               </div>
             </div>
-          </div>
+          )}
+          {look === 'street' && (
+            <div className="relative overflow-hidden rounded-[2rem] bg-forest">
+              <Image
+                src={photoSrc('street')}
+                alt=""
+                width={photos.street.width}
+                height={photos.street.height}
+                unoptimized
+                className="h-64 w-full object-cover sm:h-96 lg:absolute lg:inset-0 lg:h-full"
+                style={{ objectPosition: photos.street.focus }}
+              />
+              <div aria-hidden className="absolute inset-0 hidden bg-gradient-to-r from-forest from-25% via-forest/80 via-50% to-transparent to-75% lg:block" />
+              <div className="relative px-6 py-12 text-center sm:px-12 lg:max-w-[40rem] lg:py-28 lg:pl-16 lg:text-left">{copy}</div>
+            </div>
+          )}
+          {look === 'solo' && (
+            <div className="relative overflow-hidden rounded-[2rem] bg-forest">
+              <div className="relative grid px-6 pt-14 sm:px-12 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-10 lg:pl-16 lg:pr-12 lg:pt-20">
+                <div className="text-center lg:self-center lg:pb-20 lg:text-left">{copy}</div>
+                <SoloPhoto className="mx-auto mt-14 h-72 w-full max-w-sm lg:mt-0 lg:h-[25rem]" />
+              </div>
+            </div>
+          )}
         </Reveal>
       </Container>
     </section>

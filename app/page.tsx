@@ -7,18 +7,17 @@ import { Footer } from '@/components/footer';
 import { Hero } from '@/components/landing/hero';
 import {
   ClosingCta,
-  FeatureBento,
   IntegrationsSection,
   PricingPreview,
   DashboardSection,
-  ProductChapters,
   ProductShowcase,
 } from '@/components/landing/sections';
 import { HowItWorks } from '@/components/landing/how-it-works';
 import { Faq } from '@/components/landing/faq';
+import { PeopleSection } from '@/components/landing/people';
 import { PromoMarquee } from '@/components/landing/promo-marquee';
 import { Testimonials } from '@/components/landing/testimonials';
-import { EmailSection } from '@/components/landing/email-section';
+import { IndustriesSection } from '@/components/landing/photo-card';
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -39,12 +38,11 @@ export default function HomePage() {
         <JsonLd data={softwareApplicationLd()} />
         <Hero />
         <PromoMarquee />
+        <PeopleSection />
         <DashboardSection />
-        <ProductChapters />
         <IntegrationsSection />
-        <EmailSection />
         <ProductShowcase />
-        <FeatureBento />
+        <IndustriesSection />
         <HowItWorks />
         <Testimonials />
         <PricingPreview />

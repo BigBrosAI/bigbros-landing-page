@@ -48,7 +48,7 @@ export default function CompareIndex() {
             </ul>
           </Container>
         </section>
-        <ClosingCta />
+        <ClosingCta look="solo" />
       </main>
       <Footer />
     </>

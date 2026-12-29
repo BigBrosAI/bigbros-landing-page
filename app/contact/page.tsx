@@ -6,6 +6,7 @@ import { PageHero } from '@/components/site/page-hero';
 import { Container, JsonLd } from '@/components/site/primitives';
 import { Reveal } from '@/components/site/reveal';
 import { BrandTile } from '@/components/landing/brand-icon';
+import { PhotoFrame } from '@/components/landing/photo-card';
 import { ContactForm } from '@/components/contact/contact-form';
 import { absoluteUrl, siteConfig } from '@/lib/site';
 
@@ -37,6 +38,7 @@ export default function ContactPage() {
 
         <section className="pb-24">
           <Container className="grid grid-cols-1 gap-6 lg:grid-cols-[1.25fr_0.75fr] [&>*]:min-w-0">
+            <div className="space-y-4">
             <Reveal className="rounded-[2rem] border border-border bg-card p-6 shadow-card sm:p-9">
               <h2 className="text-2xl font-bold tracking-tight">Send us a message</h2>
               <p className="mt-1 text-[15px] text-ink-600">Fields marked * are required.</p>
@@ -46,8 +48,24 @@ export default function ContactPage() {
                 </Suspense>
               </div>
             </Reveal>
+              <Reveal delay={0.15}>
+                <a href={siteConfig.links.docs} className="group flex items-center gap-3.5 rounded-3xl border border-border bg-card p-5 transition-shadow hover:shadow-lift">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
+                    <BookOpen className="h-5 w-5" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold">Developer docs</span>
+                    <span className="block text-sm text-ink-600">API reference and setup guides</span>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
+                </a>
+              </Reveal>
+            </div>
 
             <div className="space-y-4">
+              <Reveal>
+                <PhotoFrame photo="street" chip={false} size="sm" className="h-60" />
+              </Reveal>
               <Reveal delay={0.05}>
                 <a
                   href={`https://wa.me/${siteConfig.whatsapp.number}?text=${encodeURIComponent('Hi BigBrosAI, I’d like to know more about the WhatsApp Business API.')}`}
@@ -105,18 +123,6 @@ export default function ContactPage() {
                     </li>
                   ))}
                 </ul>
-              </Reveal>
-              <Reveal delay={0.15}>
-                <a href={siteConfig.links.docs} className="group flex items-center gap-3.5 rounded-3xl border border-border bg-card p-5 transition-shadow hover:shadow-lift">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
-                    <BookOpen className="h-5 w-5" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-semibold">Developer docs</span>
-                    <span className="block text-sm text-ink-600">API reference and setup guides</span>
-                  </span>
-                  <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
-                </a>
               </Reveal>
             </div>
           </Container>

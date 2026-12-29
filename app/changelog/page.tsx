@@ -94,7 +94,7 @@ export default function ChangelogPage() {
             </ol>
           </Container>
         </section>
-        <ClosingCta />
+        <ClosingCta look="solo" />
       </main>
       <Footer />
     </>

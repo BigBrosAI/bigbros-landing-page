@@ -8,6 +8,7 @@ import { ButtonLink, Container, JsonLd } from '@/components/site/primitives';
 import { Reveal } from '@/components/site/reveal';
 import { Kicker } from '@/components/landing/kicker';
 import { ProductCard } from '@/components/landing/product-card';
+import { PhotoFrame } from '@/components/landing/photo-card';
 import { ClosingCta } from '@/components/landing/sections';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { getProduct } from '@/lib/catalog';
@@ -15,6 +16,7 @@ import { SolutionChat } from '@/components/landing/solution-chat';
 import { flowDots } from '@/components/site/flow-graphic';
 import { ItemIcon } from '@/components/site/item-icon';
 import { solutionBySlug, solutions } from '@/lib/solutions';
+import { solutionPhotos } from '@/lib/photos';
 import { absoluteUrl, siteConfig } from '@/lib/site';
 import { breadcrumbLd, pageMetadata } from '@/lib/seo';
 
@@ -36,6 +38,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
   const s = solutionBySlug[slug];
   if (!s) notFound();
   const products = s.products.map(getProduct).filter(Boolean);
+  const photo = solutionPhotos[s.slug];
   const others = solutions.filter((o) => o.slug !== s.slug);
 
   return (
@@ -130,13 +133,18 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
         </section>
 
         <section className="border-t border-border py-16 sm:py-20">
-          <Container>
-            <Reveal className="max-w-3xl space-y-5 text-[17px] leading-[1.75] text-ink-600">
+          <Container className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+            <Reveal className="space-y-5 text-[17px] leading-[1.75] text-ink-600">
               <h2 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">How WhatsApp helps {s.name.toLowerCase()}</h2>
               {s.overview.map((p) => (
                 <p key={p.slice(0, 32)}>{p}</p>
               ))}
             </Reveal>
+            {photo && (
+              <Reveal delay={0.08}>
+                <PhotoFrame photo={photo} className="h-80 sm:h-[28rem]" />
+              </Reveal>
+            )}
           </Container>
         </section>
 
@@ -223,7 +231,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
           </Container>
         </section>
 
-        <ClosingCta />
+        <ClosingCta look="street" />
       </main>
       <Footer />
     </>

@@ -56,7 +56,7 @@ export default function GuidesIndex() {
             </ul>
           </Container>
         </section>
-        <ClosingCta />
+        <ClosingCta look="solo" />
       </main>
       <Footer />
     </>

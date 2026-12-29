@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowUpRight,
@@ -13,7 +14,6 @@ import {
   Rocket,
   ShieldCheck,
   Sparkles,
-  Sun,
   Target,
   Users,
 } from 'lucide-react';
@@ -26,15 +26,14 @@ import { BrandIcon, BrandTile } from '@/components/landing/brand-icon';
 import { ClosingCta } from '@/components/landing/sections';
 import { products } from '@/lib/catalog';
 import { activeAffiliations, siteConfig } from '@/lib/site';
+import { photos, photoSrc, type PhotoKey } from '@/lib/photos';
 import { cn } from '@/lib/utils';
 
-const mosaic = [
-  { icon: Home, label: 'Remote-first', tone: 'bg-brand-600 text-white', span: 'row-span-2' },
-  { icon: Sun, label: 'Flexible hours', tone: 'bg-lime-200 text-forest', span: '' },
-  { icon: MessageCircle, label: 'Close to customers', tone: 'bg-white text-forest ring-1 ring-border', span: '' },
-  { icon: Rocket, label: 'Ship every week', tone: 'bg-forest text-white', span: 'col-span-2' },
-  { icon: GraduationCap, label: 'Learn by doing', tone: 'bg-sky-100 text-sky-900', span: '' },
-  { icon: PartyPopper, label: 'Celebrate wins', tone: 'bg-amber-100 text-amber-900', span: '' },
+const industries: { photo: PhotoKey; label: string; href: string; tall?: boolean }[] = [
+  { photo: 'cafe', label: 'Restaurants', href: '/solutions/restaurants', tall: true },
+  { photo: 'clinic', label: 'Clinics', href: '/solutions/clinics' },
+  { photo: 'ecommerce', label: 'D2C brands', href: '/solutions/ecommerce', tall: true },
+  { photo: 'coaching', label: 'Coaching centres', href: '/solutions/coaching-institutes' },
 ];
 
 const milestones = [
@@ -110,15 +109,27 @@ export default function AboutPage() {
               </Reveal>
             </div>
             <Reveal delay={0.15} y={30}>
-              <ul className="grid auto-rows-[7.5rem] grid-cols-2 gap-3 sm:auto-rows-[8.5rem] sm:grid-cols-3">
-                {mosaic.map((m, i) => (
-                  <li
-                    key={m.label}
-                    className={cn('shine shine-soft group flex flex-col justify-between rounded-3xl p-5 shadow-card transition-transform duration-500 hover:-translate-y-1', m.tone, m.span, i === 0 && 'sm:row-span-2')}
-                    style={{ animationDelay: `${i * 0.8}s` }}
-                  >
-                    <m.icon className="h-6 w-6" />
-                    <span className="font-display text-lg font-bold leading-tight">{m.label}</span>
+              <ul className="grid grid-cols-2 gap-3 sm:gap-4">
+                {[industries.slice(0, 2), industries.slice(2).reverse()].map((column, c) => (
+                  <li key={c}>
+                    <ul className="space-y-3 sm:space-y-4">
+                      {column.map((m) => (
+                        <li key={m.label}>
+                          <Link href={m.href} className={cn('group relative block overflow-hidden rounded-[1.75rem] bg-brand-100', m.tall ? 'h-56 sm:h-72' : 'h-40 sm:h-48')}>
+                            <Image
+                              src={photoSrc(m.photo, 'sm')}
+                              alt=""
+                              width={photos[m.photo].width}
+                              height={photos[m.photo].height}
+                              unoptimized
+                              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
+                              style={{ objectPosition: photos[m.photo].focus }}
+                            />
+                            <span className="absolute bottom-3 left-3 rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold text-forest">{m.label}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
                   </li>
                 ))}
               </ul>
@@ -167,7 +178,7 @@ export default function AboutPage() {
               <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">Shipping, one release at a time.</h2>
             </Reveal>
             <ol className="relative mt-12 grid grid-cols-1 gap-6 md:grid-cols-5 md:gap-4">
-              <span aria-hidden className="rule-shine rule-shine-dark absolute left-0 right-0 top-[11px] hidden md:block" />
+              <span aria-hidden className="rule-shine rule-shine-dark !absolute left-0 right-0 top-[11px] hidden md:block" />
               {milestones.map((m, i) => (
                 <Reveal as="li" key={m.when} delay={i * 0.06} className="relative pl-8 md:pl-0 md:pt-10">
                   <span className={cn('absolute left-0 top-1 h-[22px] w-[22px] rounded-full border-4 border-background md:top-0', i === milestones.length - 1 ? 'bg-brand-600' : 'bg-brand-300')} />
@@ -274,7 +285,7 @@ export default function AboutPage() {
             </Reveal>
           </Container>
         </section>
-        <ClosingCta />
+        <ClosingCta look="street" />
       </main>
       <Footer />
     </>
