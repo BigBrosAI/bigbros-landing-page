@@ -1,13 +1,19 @@
 "use client";
 
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { BrandIcon } from '@/components/landing/brand-icon';
 import { siteConfig } from '@/lib/site';
 
-/** Floating "Chat on WhatsApp" button — appears after a little scroll. */
+/**
+ * Floating "Chat on WhatsApp" button — appears after a little scroll. The icon keeps a
+ * fixed 56px square at the right edge, so the button rests as a true circle and the
+ * label opens to its left on hover or keyboard focus.
+ */
 export function WhatsAppFab() {
   const [show, setShow] = useState(false);
+  const reduce = useReducedMotion();
+  const hidden = reduce ? { opacity: 0 } : { opacity: 0, scale: 0.8, y: 12 };
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 320);
     onScroll();
@@ -23,15 +29,20 @@ export function WhatsAppFab() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat with BigBrosAI on WhatsApp"
-          initial={{ opacity: 0, scale: 0.6, y: 20 }}
+          initial={hidden}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.6, y: 20 }}
-          transition={{ type: 'spring', stiffness: 380, damping: 24 }}
-          className="group fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-[#25D366] p-3.5 text-white shadow-[0_12px_30px_-8px_rgba(37,211,102,0.65)] sm:bottom-6 sm:right-6"
+          exit={{ ...hidden, transition: { duration: 0.15 } }}
+          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+          className="group fixed bottom-5 right-5 z-40 flex h-14 items-center rounded-full bg-brand-700 text-white shadow-[0_0_0_2px_#fff,0_10px_24px_-8px_rgba(11,46,35,0.5)] transition-colors duration-200 hover:bg-brand-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-700 sm:bottom-6 sm:right-6"
         >
-          <span className="animate-soft-ping absolute inset-0 rounded-full bg-[#25D366]/40" aria-hidden />
-          <BrandIcon slug="whatsapp" color="#fff" className="relative h-6 w-6" />
-          <span className="relative hidden max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold transition-all duration-300 group-hover:max-w-[9rem] group-hover:pr-1 sm:inline">Chat with us</span>
+          <span className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-300 ease-out-expo group-focus-visible:grid-cols-[1fr] motion-reduce:transition-none [@media(hover:hover)]:group-hover:grid-cols-[1fr]">
+            <span className="overflow-hidden whitespace-nowrap text-[15px] font-semibold">
+              <span className="block pl-5">Chat with us</span>
+            </span>
+          </span>
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center">
+            <BrandIcon slug="whatsapp" color="#fff" className="h-7 w-7" />
+          </span>
         </motion.a>
       )}
     </AnimatePresence>

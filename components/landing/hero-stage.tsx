@@ -3,9 +3,11 @@
 import { useCallback, useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { Bot, Check, Megaphone, MessageCircle, Sparkles } from 'lucide-react';
-import { BrandTile } from '@/components/landing/brand-icon';
+import Image from 'next/image';
+import { BrandIcon } from '@/components/landing/brand-icon';
+import { inr } from '@/components/landing/dash-ui';
 import { HeroPhone, T } from '@/components/landing/hero-phone';
+import { ChatAvatar } from '@/components/landing/live-chat-ui';
 import { cn } from '@/lib/utils';
 
 gsap.registerPlugin(useGSAP);
@@ -13,171 +15,220 @@ gsap.registerPlugin(useGSAP);
 /*
  * Illustrative stage around the hero phone — demo data only.
  *
- * One GSAP timeline tells the whole story, and its playhead follows the phone's
- * clock: a campaign goes out, the customer writes in, AI answers, the payment
- * lands and the order syncs. Every card reacts to what happens in the chat.
+ * The phone is the customer's side; the dashboard window behind it is the business's
+ * side of the same conversation. One GSAP timeline drives the window, and its playhead
+ * follows the phone's clock: a campaign goes out, the customer writes in, AI answers,
+ * the payment lands and the order syncs.
  * React renders this markup once; the timeline owns everything marked `js-*`.
  */
 
 const s = (ms: number) => ms / 1000;
-const ROW = 56; // height of a live-chat row plus its gap
+const ROW = 56; // height of a live-chat row
 const OUTRO = s(T.loop) - 0.75;
 
-const totals = { sent: 4812, delivered: 4668, read: 3917, ctr: 24.1, open: 14, paid: 1299 };
-const inr = (n: number) => Math.round(n).toLocaleString('en-IN');
+const totals = { sent: 4812, delivered: 4668, read: 3917, ctr: 24.1, open: 14 };
 
-const card = 'w-[17rem] rounded-3xl border border-border/80 bg-card/95 p-4 shadow-lift';
+/** Children share one grid cell, so states can swap in place without moving the layout. */
+const stack = 'grid [&>*]:col-start-1 [&>*]:row-start-1';
 
-function CampaignCard() {
-  const rows = [
-    { key: 'sent', label: 'Sent', color: 'bg-brand-500' },
-    { key: 'delivered', label: 'Delivered', color: 'bg-sky-500' },
-    { key: 'read', label: 'Read', color: 'bg-amber-400' },
-  ];
+function Status({ tone, className, children }: { tone: 'blue' | 'green' | 'amber'; className?: string; children: string }) {
+  const tones = { blue: 'text-sky-700', green: 'text-brand-700', amber: 'text-amber-700' };
   return (
-    <div className={cn('js-campaign', card)}>
-      <div className="flex items-center justify-between">
-        <span className="flex items-center gap-2 text-[13px] font-semibold">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-            <Megaphone className="h-4 w-4" />
-          </span>
-          Diwali sale
-        </span>
-        <span className="grid justify-items-end text-[10.5px] font-semibold [&>*]:col-start-1 [&>*]:row-start-1">
-          <span className="js-sending rounded-full bg-sky-50 px-2 py-0.5 text-sky-700">● Sending</span>
-          <span className="js-completed invisible rounded-full bg-brand-50 px-2 py-0.5 text-brand-800">Completed</span>
-        </span>
-      </div>
-      <div className="mt-4 space-y-3">
-        {rows.map((r) => (
-          <div key={r.key}>
-            <div className="flex justify-between text-[12px]">
-              <span className="text-muted-foreground">{r.label}</span>
-              <span className={`js-n-${r.key} font-semibold tabular-nums`}>0</span>
-            </div>
-            <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-muted">
-              <div className={cn(`js-bar js-bar-${r.key} h-full -translate-x-full rounded-full`, r.color)} />
-            </div>
-          </div>
-        ))}
-      </div>
-      <p className="mt-4 flex items-center justify-between border-t border-border pt-3 text-[12px]">
-        <span className="text-muted-foreground">Click-through</span>
-        <span className="js-n-ctr font-semibold tabular-nums text-brand-700">0.0%</span>
-      </p>
-    </div>
-  );
-}
-
-const waiting = [
-  { name: 'Sana M.', text: 'Ship to Pune?', who: 'AI agent', ai: true },
-  { name: 'Imran S.', text: 'Payment failed, help!', who: 'Priya', ai: false },
-  { name: 'Neha P.', text: 'Is COD available?', who: 'AI agent', ai: true },
-];
-const badge = 'flex shrink-0 items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold';
-const row = 'absolute inset-x-0 top-0 flex h-12 items-center gap-2.5 rounded-2xl px-2.5';
-const avatar = 'flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold';
-/** Avatar tints used by the dashboard's chat list. */
-const tones = ['bg-[#FEF3C7] text-[#92400E]', 'bg-[#CCFBF1] text-[#115E59]', 'bg-[#FFEDD5] text-[#9A3412]'];
-
-function AgentBadge({ who, ai, className }: { who: string; ai: boolean; className?: string }) {
-  return (
-    <span className={cn(badge, ai ? 'bg-violet-50 text-violet-700' : 'bg-white text-ink-600 ring-1 ring-border', className)}>
-      {ai && <Bot className="h-3 w-3" />}
-      {who}
+    <span className={cn('inline-flex items-center gap-1.5 whitespace-nowrap text-[12px] font-medium', tones[tone], className)}>
+      <span className="h-1.5 w-1.5 rounded-full bg-current" />
+      {children}
     </span>
   );
 }
 
-function InboxCard() {
+function PaneHeading({ title, sub, children }: { title: string; sub: string; children: React.ReactNode }) {
   return (
-    <div className={cn('js-inbox', card)}>
-      <div className="flex items-center justify-between">
-        <span className="flex items-center gap-2 text-[13px] font-semibold">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-            <MessageCircle className="h-4 w-4" />
-          </span>
-          Live chat
+    <div className="flex items-baseline justify-between gap-3">
+      <div className="min-w-0">
+        <p className="font-display text-[17px] font-bold leading-6 tracking-tight">{title}</p>
+        <p className="truncate text-[12px] text-dash-500">{sub}</p>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/** Delivered sits inside sent, and read inside delivered, so one bar in one hue shows the drop-off. */
+const metrics = [
+  { key: 'sent', label: 'Sent', color: 'bg-brand-200', at: 0.2, duration: 2.6 },
+  { key: 'delivered', label: 'Delivered', color: 'bg-brand-500', at: 0.6, duration: 3.4 },
+  { key: 'read', label: 'Read', color: 'bg-brand-800', at: 1.2, duration: 5.2 },
+] as const;
+
+function CampaignPane() {
+  return (
+    <>
+      <PaneHeading title="Diwali sale" sub="Broadcast campaign">
+        <span className={cn(stack, 'justify-items-end')}>
+          <Status tone="blue" className="js-sending">Sending</Status>
+          <Status tone="green" className="js-completed invisible">Completed</Status>
         </span>
-        <span className="text-[11px] tabular-nums text-muted-foreground">
+      </PaneHeading>
+      <div className="relative mt-4 h-3 overflow-hidden rounded-full bg-dash-100">
+        {metrics.map((m) => (
+          <span key={m.key} className={cn(`js-bar js-bar-${m.key} absolute inset-0 -translate-x-full rounded-full`, m.color)} />
+        ))}
+      </div>
+      <dl className="mt-2 divide-y divide-dash-100 text-[13px]">
+        {metrics.map((m) => (
+          <div key={m.key} className="flex h-9 items-center gap-2">
+            <span aria-hidden className={cn('h-2 w-2 rounded-[2px]', m.color)} />
+            <dt className="text-dash-600">{m.label}</dt>
+            <dd className={`js-n-${m.key} ml-auto font-semibold tabular-nums`}>0</dd>
+          </div>
+        ))}
+        <div className="flex h-9 items-center">
+          <dt className="text-dash-600">Click-through</dt>
+          <dd className="js-n-ctr ml-auto font-semibold tabular-nums">0.0%</dd>
+        </div>
+      </dl>
+    </>
+  );
+}
+
+const waiting = [
+  { name: 'Sana M.', text: 'Ship to Pune?', who: 'AI agent', time: '10:21', tint: 2 },
+  { name: 'Imran S.', text: 'Payment failed, help!', who: 'Priya', time: '10:18', tint: 4 },
+  { name: 'Neha P.', text: 'Is COD available?', who: 'AI agent', time: '10:09', tint: 5 },
+];
+
+function ChatItem({ name, time, tint, text, who, className, style }: { name: string; time: string; tint: number; text: React.ReactNode; who: React.ReactNode; className?: string; style?: React.CSSProperties }) {
+  return (
+    <li className={cn('absolute inset-x-0 top-0 flex items-center gap-2.5 rounded-xl px-2.5', className)} style={{ height: ROW, ...style }}>
+      <ChatAvatar name={name} tint={tint} size={36} />
+      <span className="min-w-0 flex-1 leading-[18px]">
+        <span className="flex items-baseline justify-between gap-2">
+          <span className="truncate text-[13px] font-semibold">{name}</span>
+          <span className="text-[11px] tabular-nums text-dash-500">{time}</span>
+        </span>
+        <span className="flex items-baseline justify-between gap-2 text-[12px] text-dash-500">
+          <span className="min-w-0 truncate">{text}</span>
+          <span className="shrink-0 text-[11.5px] font-medium text-dash-700">{who}</span>
+        </span>
+      </span>
+    </li>
+  );
+}
+
+function InboxPane() {
+  return (
+    <>
+      <PaneHeading title="Live chat" sub="AI resolved 82% of chats today">
+        <span className="shrink-0 text-[12px] font-medium tabular-nums text-dash-600">
           <span className="js-open">{totals.open}</span> open
         </span>
-      </div>
-      <ul className="relative mt-3 h-40 overflow-hidden">
+      </PaneHeading>
+      {/* rows are inset, so their avatars line up with the heading */}
+      <ul className="relative -mx-2.5 mt-2.5 overflow-hidden" style={{ height: ROW * 3 }}>
         {/* the customer on the phone */}
-        <li className={cn('js-rahul invisible bg-brand-50', row)}>
-          <span className={cn(avatar, 'bg-brand-100 text-brand-800')}>R</span>
-          <span className="min-w-0 flex-1 leading-tight">
-            <span className="block truncate text-[12.5px] font-semibold">Rahul K.</span>
-            <span className="grid text-[11.5px] text-muted-foreground [&>*]:col-start-1 [&>*]:row-start-1 [&>*]:truncate">
+        <ChatItem
+          name="Rahul K."
+          time="10:24"
+          tint={0}
+          className="js-rahul invisible bg-brand-50"
+          text={
+            <span className={stack}>
               <span className="js-line">Linen kurta in M?</span>
               <span className="js-line invisible">Olive please 😍</span>
               <span className="js-line invisible">Order #1042</span>
             </span>
-          </span>
-          <span className="grid items-center justify-items-end [&>*]:col-start-1 [&>*]:row-start-1">
-            <AgentBadge who="AI agent" ai className="js-agent invisible" />
-            <span className={cn(badge, 'js-paid invisible bg-brand-700 text-white')}>
-              <Check className="h-3 w-3" strokeWidth={3} /> Paid
+          }
+          who={
+            <span className={cn(stack, 'justify-items-end')}>
+              <span className="js-agent invisible">AI agent</span>
+              <span className="js-paid invisible font-semibold text-brand-700">Paid</span>
             </span>
-          </span>
-        </li>
+          }
+        />
         {waiting.map((c, i) => (
-          <li key={c.name} className={cn('js-row bg-muted/50', row)} style={{ transform: `translateY(${i * ROW}px)` }}>
-            <span className={cn(avatar, tones[i])}>{c.name[0]}</span>
-            <span className="min-w-0 flex-1 leading-tight">
-              <span className="block truncate text-[12.5px] font-semibold">{c.name}</span>
-              <span className="block truncate text-[11.5px] text-muted-foreground">{c.text}</span>
-            </span>
-            <AgentBadge who={c.who} ai={c.ai} />
-          </li>
+          <ChatItem key={c.name} {...c} className="js-row" style={{ transform: `translateY(${i * ROW}px)` }} />
         ))}
       </ul>
-      <p className="mt-3 flex items-center gap-1.5 border-t border-border pt-3 text-[12px] text-muted-foreground">
-        <Sparkles className="js-spark h-3.5 w-3.5 text-violet-600" /> AI resolved <b className="text-foreground">82%</b> of chats today
-      </p>
-    </div>
+    </>
   );
 }
 
-/** A small card that waits quietly, then swaps to its result when the event lands. */
-function Chip({ name, brand, idle, done }: { name: string; brand: 'shopify' | 'whatsapp'; idle: [string, string]; done: [React.ReactNode, string] }) {
+/** A one-line table that is empty until its event in the chat fills it. */
+function Ledger({ id, title, brand, via, empty, name, detail, children }: { id: 'pay' | 'order'; title: string; brand: 'shopify' | 'whatsapp'; via: string; empty: string; name: string; detail: string; children: React.ReactNode }) {
   return (
-    <div className={`js-${name} flex w-[14.5rem] items-center gap-2.5 rounded-2xl border border-border/80 bg-card/95 px-3.5 py-2.5 shadow-lift`}>
-      <span className="relative flex">
-        <span aria-hidden className={`js-${name}-ping absolute inset-0 rounded-[9px] bg-brand-500 opacity-0`} />
-        <BrandTile slug={brand} size={30} />
-      </span>
-      <span className="grid flex-1 leading-tight [&>*]:col-start-1 [&>*]:row-start-1">
-        {[idle, done].map(([title, detail], i) => (
-          <span key={i} className={cn(i ? `js-${name}-done invisible` : `js-${name}-idle`)}>
-            <span className="block text-[12.5px] font-semibold tabular-nums">{title}</span>
-            <span className="block text-[11.5px] text-muted-foreground">{detail}</span>
+    <>
+      <div className="flex items-center justify-between text-[12px]">
+        <span className="font-semibold">{title}</span>
+        <span className="flex items-center gap-1.5 text-dash-600">
+          <BrandIcon slug={brand} className="h-3.5 w-3.5" /> {via}
+        </span>
+      </div>
+      <div className={cn(stack, 'mt-2 h-14 items-center')}>
+        <p className={`js-${id}-empty text-[12.5px] text-dash-500`}>{empty}</p>
+        <div className={`js-${id}-row invisible relative -mx-2.5 flex h-14 items-center justify-between gap-3 rounded-xl bg-white px-2.5 ring-1 ring-inset ring-dash-200`}>
+          <span aria-hidden className={`js-${id}-flash absolute inset-0 rounded-xl bg-brand-200 opacity-0`} />
+          <span className="relative min-w-0 leading-[18px]">
+            <span className="block truncate text-[13px] font-semibold">{name}</span>
+            <span className="block truncate text-[12px] text-dash-500">{detail}</span>
           </span>
-        ))}
-      </span>
-      <span className={`js-${name}-check invisible flex h-5 w-5 items-center justify-center rounded-full bg-brand-700 text-white`}>
-        <Check className="h-3 w-3" strokeWidth={3.5} />
-      </span>
+          <span className="relative flex shrink-0 flex-col items-end leading-[18px]">
+            <span className="text-[13px] font-semibold tabular-nums">₹1,299.00</span>
+            {children}
+          </span>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/**
+ * The dashboard, open behind the phone. The phone covers the middle, so everything
+ * lives in the two bays beside it: 19rem is the phone, 1.25rem the gap next to it.
+ */
+function DashboardWindow() {
+  const bay = 'w-[calc(50%-9.5rem)]';
+  const left = cn(bay, 'js-bay pl-5 pr-6 xl:pl-7 xl:pr-9');
+  const right = cn(bay, 'js-bay ml-auto pl-6 pr-5 xl:pl-9 xl:pr-7');
+  return (
+    <div className="js-window overflow-hidden rounded-[20px] border border-dash-200 bg-white text-dash-900 shadow-[0_40px_80px_-48px_rgba(11,46,35,0.45)]">
+      <div className="flex h-[52px] items-center justify-between border-b border-dash-200 px-5 xl:px-7">
+        <span className="flex items-center gap-2.5">
+          <Image src="/favicon.png" alt="" width={24} height={24} className="rounded-md" />
+          <span className="font-display text-[14px] font-semibold">Hearth &amp; Loom</span>
+          <span className="rounded bg-forest px-1.5 py-px font-mono text-[10.5px] font-medium tracking-[0.1em] text-lime-300">PRO</span>
+        </span>
+        <Status tone="green">Online</Status>
+      </div>
+      <div className="flex py-5">
+        <div className={left}><CampaignPane /></div>
+        <div className={right}><InboxPane /></div>
+      </div>
+      <div className="flex border-t border-dash-200 bg-dash-50 pb-4 pt-3.5">
+        <div className={left}>
+          <Ledger id="order" title="Orders" brand="shopify" via="Shopify" empty="Waiting for orders" name="#1042 · Rahul K." detail="Linen kurta × 1">
+            <Status tone="green">Synced</Status>
+          </Ledger>
+        </div>
+        <div className={right}>
+          <Ledger id="pay" title="Payments" brand="whatsapp" via="WhatsApp Pay" empty="Ready to collect" name="Rahul K." detail="UPI">
+            <span className={cn(stack, 'justify-items-end')}>
+              <Status tone="amber" className="js-pay-pending">Pending</Status>
+              <Status tone="green" className="js-pay-paid invisible">Paid</Status>
+            </span>
+          </Ledger>
+        </div>
+      </div>
     </div>
   );
 }
 
-/** Which side of the phone each connector leaves from, and how far down the phone it lands (0–1). */
-const links = [
-  { id: 'campaign', side: 'left', at: 0.3 },
-  { id: 'inbox', side: 'right', at: 0.36 },
-  { id: 'order', side: 'left', at: 0.7 },
-  { id: 'pay', side: 'right', at: 0.74 },
-] as const;
-
-/** On small screens the cards are hidden, so one line under the phone carries the same story. */
+/** On small screens the window is hidden, so one line under the phone carries the same story. */
 const captions = [
-  { at: 0.3, icon: <Megaphone className="h-4 w-4 text-brand-700" />, text: `Campaign sent to ${inr(totals.sent)} customers` },
-  { at: s(T.send) + 0.3, icon: <Bot className="h-4 w-4 text-violet-700" />, text: 'New chat, assigned to AI agent' },
-  { at: s(T.reply1), icon: <Sparkles className="h-4 w-4 text-violet-600" />, text: 'AI answered from your catalogue' },
-  { at: s(T.success), icon: <BrandTile slug="whatsapp" size={20} />, text: '₹1,299 received on WhatsApp Pay' },
-  { at: s(T.reply2), icon: <BrandTile slug="shopify" size={20} />, text: 'Order #1042 synced to Shopify' },
+  { at: 0.3, from: 'Campaigns', text: `Sent to ${inr(totals.sent)} customers` },
+  { at: s(T.send) + 0.3, from: 'Live chat', text: 'New chat, assigned to AI agent' },
+  { at: s(T.reply1), from: 'Live chat', text: 'AI answered from your catalogue' },
+  { at: s(T.success), from: 'Payments', text: '₹1,299 received by UPI' },
+  { at: s(T.reply2), from: 'Orders', text: '#1042 synced to Shopify' },
 ];
 
 function buildStory(q: gsap.utils.SelectorFunc) {
@@ -193,17 +244,9 @@ function buildStory(q: gsap.utils.SelectorFunc) {
     tl.to(n, { v: to, duration, ease: 'power2.out', onUpdate: () => text(sel, format(n.v)) }, at);
     return n;
   };
-  /** A pulse of light along a connector; `out` runs from the phone to the card. */
-  const beam = (id: string, at: number, out = true) => {
-    tl.fromTo(
-      q(`.js-beam-${id}`),
-      { strokeDashoffset: out ? 30 : -105 },
-      { strokeDashoffset: out ? -105 : 30, duration: 0.75, ease: 'power2.inOut', immediateRender: false },
-      at
-    );
-  };
-  const nudge = (sel: string, at: number) => {
-    tl.to(q(sel), { scale: 1.035, duration: 0.16, ease: 'power2.out' }, at).to(q(sel), { scale: 1, duration: 0.55, ease: 'back.out(2.5)' }, at + 0.16);
+  /** Tint a row for a moment, to show that it just changed. */
+  const flash = (sel: string, at: number) => {
+    tl.fromTo(q(sel), { opacity: 0.7 }, { opacity: 0, duration: 1.1, ease: 'power1.out', immediateRender: false }, at);
   };
   const swap = (from: Element | Element[], to: Element | Element[], at: number) => {
     tl.to(from, { autoAlpha: 0, y: -6, duration: 0.2, ease: 'power2.in' }, at).fromTo(to, { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.35 }, at + 0.18);
@@ -220,20 +263,10 @@ function buildStory(q: gsap.utils.SelectorFunc) {
       at
     );
   };
-  const pop = (sel: string, at: number) => {
-    tl.fromTo(q(sel), { autoAlpha: 0, scale: 0.5 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'back.out(2.2)' }, at);
-  };
-
   gsap.set(q('.js-bar'), { x: 0, xPercent: -100 }); // take over from the CSS starting offset
 
   // 1. The campaign goes out and reaches the phone.
-  beam('campaign', 0.15, false);
-  const metrics: ['sent' | 'delivered' | 'read', number, number][] = [
-    ['sent', 0.2, 2.6],
-    ['delivered', 0.6, 3.4],
-    ['read', 1.2, 5.2],
-  ];
-  const counters: { sel: string; n: { v: number }; format: (n: number) => string }[] = metrics.map(([key, at, duration]) => {
+  const counters: { sel: string; n: { v: number }; format: (n: number) => string }[] = metrics.map(({ key, at, duration }) => {
     tl.fromTo(q(`.js-bar-${key}`), { xPercent: -100 }, { xPercent: (totals[key] / totals.sent - 1) * 100, duration, ease: 'power2.out' }, at);
     return { sel: `.js-n-${key}`, n: count(`.js-n-${key}`, totals[key], at, duration), format: inr };
   });
@@ -245,41 +278,29 @@ function buildStory(q: gsap.utils.SelectorFunc) {
   const send = s(T.send);
   const arrive = send + 0.55;
   const open = { v: totals.open };
-  beam('inbox', send);
-  nudge('.js-inbox', arrive);
   tl.to(q('.js-row'), { y: `+=${ROW}`, duration: 0.6, ease: 'power3.inOut', stagger: { each: 0.04, from: 'end' } }, arrive - 0.12)
     .to(q('.js-row')[2], { autoAlpha: 0, duration: 0.25 }, arrive - 0.12)
-    .fromTo(q('.js-rahul'), { autoAlpha: 0, y: -ROW * 0.6, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, ease: 'back.out(1.5)' }, arrive + 0.12)
+    .fromTo(q('.js-rahul'), { autoAlpha: 0, y: -ROW * 0.6 }, { autoAlpha: 1, y: 0 }, arrive + 0.12)
     .to(open, { v: totals.open + 1, duration: 0.01, onUpdate: () => text('.js-open', String(Math.round(open.v))) }, arrive + 0.12);
-  pop('.js-agent', arrive + 0.6);
+  tl.fromTo(q('.js-agent'), { autoAlpha: 0 }, { autoAlpha: 1 }, arrive + 0.6);
 
-  // 3. AI answers.
-  beam('inbox', s(T.reply1) - 0.65, false);
-  tl.fromTo(q('.js-spark'), { rotation: 0, scale: 1 }, { rotation: 180, scale: 1.45, duration: 0.35, repeat: 1, yoyo: true, ease: 'power2.inOut' }, s(T.reply1) - 0.7);
+  // 3. AI answers, and the customer picks a colour.
   const lines = q('.js-line');
-  beam('inbox', s(T.me2));
   swap(lines[0], lines[1], s(T.me2) + 0.5);
 
-  // 4. The payment lands. This is the high point, so it gets the ripple.
+  // 4. The order goes out unpaid, then the payment lands. This is the high point, so it gets the ripple.
+  swap(q('.js-pay-empty'), q('.js-pay-row'), s(T.order) + 0.4);
   const paid = s(T.success);
   ripple(paid);
-  beam('pay', paid + 0.05);
-  nudge('.js-pay', paid + 0.6);
-  swap(q('.js-pay-idle'), q('.js-pay-done'), paid + 0.6);
-  count('.js-amount', totals.paid, paid + 0.75, 0.8);
-  pop('.js-pay-check', paid + 0.95);
-  tl.fromTo(q('.js-pay-ping'), { scale: 1, opacity: 0.6 }, { scale: 2.4, opacity: 0, duration: 0.9, immediateRender: false }, paid + 0.65);
-  tl.to(q('.js-agent'), { autoAlpha: 0, scale: 0.7, duration: 0.2 }, paid + 0.8);
-  pop('.js-paid', paid + 0.95);
+  flash('.js-pay-flash', paid + 0.3);
+  swap(q('.js-pay-pending'), q('.js-pay-paid'), paid + 0.3);
+  swap(q('.js-agent'), q('.js-paid'), paid + 0.5);
 
   // 5. The order reaches the store.
-  const synced = s(T.reply2);
-  beam('order', synced);
-  nudge('.js-order', synced + 0.55);
-  swap(q('.js-order-idle'), q('.js-order-done'), synced + 0.55);
-  swap(lines[1], lines[2], synced + 0.55);
-  pop('.js-order-check', synced + 0.9);
-  tl.fromTo(q('.js-order-ping'), { scale: 1, opacity: 0.6 }, { scale: 2.4, opacity: 0, duration: 0.9, immediateRender: false }, synced + 0.6);
+  const synced = s(T.reply2) + 0.4;
+  swap(q('.js-order-empty'), q('.js-order-row'), synced);
+  flash('.js-order-flash', synced + 0.2);
+  swap(lines[1], lines[2], synced);
 
   // Captions for small screens.
   const caps = q('.js-caption');
@@ -295,11 +316,10 @@ function buildStory(q: gsap.utils.SelectorFunc) {
     .to(q('.js-row')[2], { autoAlpha: 1, duration: 0.3 }, 'outro+=0.35')
     .to(open, { v: totals.open, duration: 0.01, onUpdate: () => text('.js-open', String(Math.round(open.v))) }, 'outro+=0.12')
     .to(q('.js-bar'), { xPercent: -100, duration: 0.6, ease: 'power3.inOut' }, 'outro')
-    .to(q('.js-pay-check, .js-order-check'), { autoAlpha: 0, scale: 0.5, duration: 0.25, ease: 'power2.in' }, 'outro')
     .to(caps[caps.length - 1], { autoAlpha: 0, y: -6, duration: 0.25, ease: 'power2.in' }, 'outro');
   restore(q('.js-completed'), q('.js-sending'));
-  restore(q('.js-pay-done'), q('.js-pay-idle'));
-  restore(q('.js-order-done'), q('.js-order-idle'));
+  restore(q('.js-pay-row'), q('.js-pay-empty'));
+  restore(q('.js-order-row'), q('.js-order-empty'));
   counters.forEach(({ sel, n, format }) => {
     tl.to(n, { v: 0, duration: 0.6, ease: 'power3.inOut', onUpdate: () => text(sel, format(n.v)) }, 'outro');
   });
@@ -318,39 +338,24 @@ export function HeroStage() {
       const q = gsap.utils.selector(stage);
       story.current = buildStory(q);
 
-      // Connectors are measured, so they always meet the cards. offset* ignores transforms.
-      const draw = () => {
-        const phone = q('.js-phone')[0] as HTMLElement;
-        const phoneX = { left: phone.offsetLeft + 8, right: phone.offsetLeft + phone.offsetWidth - 8 };
-        links.forEach(({ id, side, at }) => {
-          const el = q(`.js-at-${id}`)[0] as HTMLElement;
-          const x = side === 'left' ? el.offsetLeft + el.offsetWidth - 10 : el.offsetLeft + 10;
-          const y = el.offsetTop + el.offsetHeight / 2;
-          const px = phoneX[side];
-          const py = phone.offsetTop + phone.offsetHeight * at;
-          const mid = (px + x) / 2;
-          q(`.js-link-${id}`).forEach((p: Element) => p.setAttribute('d', `M${px} ${py}C${mid} ${py} ${mid} ${y} ${x} ${y}`));
-        });
-      };
-      draw();
-      const ro = new ResizeObserver(draw);
-      ro.observe(stage);
-
       const mm = gsap.matchMedia();
       mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
-        // Cards slide out from behind the phone the first time the stage is seen.
+        // The window opens out from behind the phone the first time the stage is seen.
+        // The clip reaches past the edges at the end, to leave room for the shadow.
         intro.current = gsap
-          .timeline({ paused: true, defaults: { duration: 1.1, ease: 'expo.out' } })
-          .from(q('.js-enter'), { x: (_i: number, el: HTMLElement) => (el.dataset.side === 'left' ? 150 : -150), scale: 0.86, autoAlpha: 0, stagger: 0.09 }, 0.25)
-          .from(q('.js-links'), { autoAlpha: 0, duration: 0.8, ease: 'none' }, 0.95);
+          .timeline({ paused: true })
+          .fromTo(
+            q('.js-window'),
+            { autoAlpha: 0, clipPath: 'inset(-10% 38% -30% 38%)' },
+            { autoAlpha: 1, clipPath: 'inset(-10% -10% -30% -10%)', duration: 1.1, ease: 'expo.out', clearProps: 'clipPath' },
+            0.25
+          )
+          .from(q('.js-bay'), { autoAlpha: 0, duration: 0.5, stagger: 0.06, ease: 'none' }, 0.5);
 
-        // Nearer cards follow the pointer further, which gives the stage depth.
-        const layers = q('.js-depth').map((el: Element) => ({
-          depth: Number((el as HTMLElement).dataset.depth),
-          x: gsap.quickTo(el, 'x', { duration: 0.8, ease: 'power3' }),
-          y: gsap.quickTo(el, 'y', { duration: 0.8, ease: 'power3' }),
-        }));
-        const move = (dx: number, dy: number) => layers.forEach((l) => { l.x(dx * l.depth); l.y(dy * l.depth); });
+        // The window drifts a little with the pointer, so the phone reads as being in front.
+        const x = gsap.quickTo(q('.js-depth'), 'x', { duration: 0.8, ease: 'power3' });
+        const y = gsap.quickTo(q('.js-depth'), 'y', { duration: 0.8, ease: 'power3' });
+        const move = (dx: number, dy: number) => { x(dx * 12); y(dy * 12); };
         const onMove = (e: PointerEvent) => {
           if (e.pointerType !== 'mouse') return;
           const r = stage.getBoundingClientRect();
@@ -367,7 +372,6 @@ export function HeroStage() {
       });
 
       return () => {
-        ro.disconnect();
         mm.revert();
         story.current = null;
       };
@@ -404,60 +408,21 @@ export function HeroStage() {
         ))}
       </div>
 
-      <svg aria-hidden className="js-links pointer-events-none absolute inset-0 hidden h-full w-full overflow-visible lg:block">
-        {links.map(({ id }) => (
-          <g key={id} fill="none" strokeLinecap="round">
-            <path className={`js-link-${id}`} stroke="#16a34a" strokeOpacity="0.22" strokeWidth="1.5" />
-            {/* parked just before the start of the path: invisible until the timeline sends it */}
-            <path className={`js-link-${id} js-beam-${id}`} pathLength={100} stroke="#16a34a" strokeWidth="3" strokeDasharray="28 200" strokeDashoffset="30" />
-          </g>
-        ))}
-      </svg>
-
-      <div className="flex justify-center">
-        <div className="js-phone relative">
-          <HeroPhone showEvents={false} onTick={follow} />
-        </div>
+      <div className="js-depth absolute inset-x-0 top-[5.75rem] hidden lg:block">
+        <DashboardWindow />
       </div>
 
-      <div className="relative mx-auto mt-6 h-11 max-w-[19rem] lg:hidden" aria-hidden>
+      <div className="relative flex justify-center">
+        <HeroPhone showEvents={false} onTick={follow} />
+      </div>
+
+      <div className="relative mx-auto mt-6 h-11 max-w-[20rem] lg:hidden" aria-hidden>
         {captions.map((c) => (
-          <p key={c.text} className="js-caption invisible absolute inset-0 flex items-center justify-center gap-2 rounded-full border border-border/80 bg-card px-3 text-[12.5px] font-semibold shadow-card">
-            {c.icon}
-            {c.text}
+          <p key={c.text} className="js-caption invisible absolute inset-0 flex items-center gap-2 whitespace-nowrap rounded-xl border border-dash-200 bg-white px-3.5 text-[12.5px]">
+            <span className="text-dash-500">{c.from}</span>
+            <span className="ml-auto font-semibold text-dash-900">{c.text}</span>
           </p>
         ))}
-      </div>
-
-      <Placed id="campaign" side="left" depth={14} className="left-0 top-16 xl:left-6">
-        <CampaignCard />
-      </Placed>
-      <Placed id="inbox" side="right" depth={18} className="right-0 top-28 xl:right-6">
-        <InboxCard />
-      </Placed>
-      <Placed id="order" side="left" depth={30} className="bottom-24 left-4 xl:left-24">
-        <Chip name="order" brand="shopify" idle={['Shopify connected', 'Waiting for orders']} done={['Order #1042 synced', 'From WhatsApp chat']} />
-      </Placed>
-      <Placed id="pay" side="right" depth={36} className="bottom-10 right-4 xl:right-28">
-        <Chip
-          name="pay"
-          brand="whatsapp"
-          idle={['WhatsApp Pay', 'Ready to collect']}
-          done={[<>₹<span className="js-amount">{inr(totals.paid)}</span> received</>, 'WhatsApp Pay · UPI']}
-        />
-      </Placed>
-    </div>
-  );
-}
-
-/** Position, pointer depth and entrance each get their own element, so their transforms never fight. */
-function Placed({ id, side, depth, className, children }: { id: string; side: 'left' | 'right'; depth: number; className: string; children: React.ReactNode }) {
-  return (
-    <div className={cn(`js-at-${id} absolute hidden lg:block`, className)}>
-      <div className="js-depth" data-depth={depth}>
-        <div className="js-enter" data-side={side}>
-          {children}
-        </div>
       </div>
     </div>
   );
