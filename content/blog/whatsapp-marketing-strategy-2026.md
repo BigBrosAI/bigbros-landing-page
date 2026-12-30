@@ -2,7 +2,7 @@
 title: "WhatsApp marketing in 2026: a complete strategy for Indian businesses"
 description: "A step-by-step WhatsApp marketing strategy for 2026: how to grow an opted-in audience, engage with chatbots, sell inside the chat and bring customers back, with costs explained."
 date: 2026-11-27
-author: riya-kapoor
+author: bigbrosai-team
 category: WhatsApp marketing
 tags: [whatsapp marketing, strategy, broadcasts, automation]
 cover: /images/blog/whatsapp-marketing-strategy-2026/cover.jpg

@@ -2,7 +2,7 @@
 title: "Home businesses and Instagram sellers: handle the wedding-season rush on WhatsApp"
 description: "Wedding season brings a flood of orders and DMs. Here's how home-run fashion, jewellery, bakery and gifting businesses can use WhatsApp to keep up without burning out."
 date: 2026-11-08
-author: ananya-rao
+author: bigbrosai-team
 category: Playbooks
 tags: [home business, instagram sellers, wedding season, d2c]
 cover: /images/blog/wedding-season-whatsapp-for-home-businesses/cover.jpg

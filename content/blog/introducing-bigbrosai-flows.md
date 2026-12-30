@@ -2,7 +2,7 @@
 title: "Introducing Flows: build WhatsApp chatbots without writing code"
 description: "Flows is the new way to automate WhatsApp on BigBrosAI. Drag blocks onto a canvas, or describe your business and let AI build the chatbot for you, then test it and go live in minutes."
 date: 2026-11-25
-author: kunal-verma
+author: bigbrosai-team
 category: Product updates
 tags: [chatbots, flows, ai, product]
 cover: /images/blog/introducing-bigbrosai-flows/cover.jpg

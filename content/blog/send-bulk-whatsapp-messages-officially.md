@@ -2,7 +2,7 @@
 title: "How to send bulk WhatsApp messages the official way (without getting blocked)"
 description: "Unofficial bulk WhatsApp senders get numbers banned. Here's how to send bulk messages properly on the WhatsApp Business API: opt-in, templates, segments, costs and reports."
 date: 2026-11-24
-author: kabir-sethi
+author: bigbrosai-team
 category: WhatsApp marketing
 tags: [bulk messaging, broadcasts, templates, compliance]
 cover: /images/blog/send-bulk-whatsapp-messages-officially/cover.jpg

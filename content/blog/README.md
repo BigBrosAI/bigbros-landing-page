@@ -5,7 +5,7 @@ Every `.md` file in this folder is a blog post at `/blog/<file-name>`. Files sta
 ## 1. Create the post
 
 1. Copy `_template.md` and rename it. The file name becomes the URL, so use lowercase words and dashes: `whatsapp-tips-for-restaurants.md` → `/blog/whatsapp-tips-for-restaurants`.
-2. Fill in the details at the top (the part between the `---` lines). For `author`, use an id from `lib/blog-authors.ts`: `riya-kapoor`, `kunal-verma`, `ananya-rao` or `kabir-sethi`. Add new authors in that file.
+2. Fill in the details at the top (the part between the `---` lines). For `author`, use `bigbrosai-team`. To credit a real team member, add them in `lib/blog-authors.ts` first.
 3. Write the post below it in Markdown.
 
 ## 2. Add images

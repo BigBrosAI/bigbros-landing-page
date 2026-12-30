@@ -2,7 +2,7 @@
 title: "How to make your WhatsApp chatbot sound like your brand, not a robot"
 description: "Practical ways to give your WhatsApp chatbot a warm, on-brand voice: a simple voice card, better wording, smart use of AI, and knowing when to hand over to a person."
 date: 2026-11-18
-author: kunal-verma
+author: bigbrosai-team
 category: AI & automation
 tags: [ai, chatbots, brand voice, copywriting]
 cover: /images/blog/make-your-whatsapp-chatbot-sound-human/cover.jpg

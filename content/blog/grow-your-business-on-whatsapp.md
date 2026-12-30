@@ -2,7 +2,7 @@
 title: "How small businesses in India get more customers on WhatsApp in 2026"
 description: "A practical, low-budget playbook: get found on WhatsApp, reply instantly, close the sale in chat and bring customers back, with free tools to start today."
 date: 2026-11-15
-author: riya-kapoor
+author: bigbrosai-team
 category: Growth
 tags: [growth, small business, marketing, whatsapp]
 cover: /images/blog/grow-your-business-on-whatsapp/cover.jpg

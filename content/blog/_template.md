@@ -2,7 +2,7 @@
 title: "Your post title, written the way people search for it"
 description: "One or two sentences shown on Google, on the blog card and in link previews."
 date: 2026-12-01
-author: riya-kapoor
+author: bigbrosai-team
 category: Playbooks
 tags: [whatsapp, marketing]
 cover: /images/blog/your-post-name/cover.jpg

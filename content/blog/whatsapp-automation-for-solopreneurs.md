@@ -2,7 +2,7 @@
 title: "Running a one-person business? Make WhatsApp automation your first hire"
 description: "A practical playbook for solopreneurs, freelancers and home businesses: automate replies, bookings, payments and follow-ups on WhatsApp so you never miss a customer."
 date: 2026-11-12
-author: riya-kapoor
+author: bigbrosai-team
 category: Growth
 tags: [solopreneurs, small business, automation, productivity]
 cover: /images/blog/whatsapp-automation-for-solopreneurs/cover.jpg

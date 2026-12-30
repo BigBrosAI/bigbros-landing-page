@@ -134,7 +134,7 @@ function load(file: string): Post | null {
   const slug = file.replace(/\.md$/, '');
   const { data, content } = matter(fs.readFileSync(path.join(DIR, file), 'utf8'));
   if (data.draft && process.env.NODE_ENV === 'production') return null;
-  const a = getAuthor(String(data.author ?? 'riya-kapoor'));
+  const a = getAuthor(String(data.author ?? 'bigbrosai-team'));
   const words = content.split(/\s+/).filter(Boolean).length;
   const { blocks, headings } = parseBody(content, slug);
   return {

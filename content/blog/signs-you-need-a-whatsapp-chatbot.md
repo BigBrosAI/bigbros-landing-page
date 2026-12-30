@@ -2,7 +2,7 @@
 title: "7 signs your business is ready for an AI chatbot on WhatsApp"
 description: "Not every business needs a chatbot on day one. These seven signs tell you it's time, and how to add one without losing the personal touch your customers like."
 date: 2026-11-22
-author: kabir-sethi
+author: bigbrosai-team
 category: AI & automation
 tags: [ai, chatbots, automation, customer support]
 cover: /images/blog/signs-you-need-a-whatsapp-chatbot/cover.jpg

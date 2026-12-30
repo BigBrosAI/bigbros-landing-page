@@ -2,7 +2,7 @@
 title: "8 WhatsApp messages every clinic should be sending"
 description: "From appointment reminders to recall messages, these eight WhatsApp messages help clinics cut no-shows, save front-desk time and bring patients back."
 date: 2026-11-20
-author: ananya-rao
+author: bigbrosai-team
 category: Playbooks
 tags: [clinics, healthcare, reminders, templates]
 cover: /images/blog/whatsapp-messages-for-clinics/cover.jpg

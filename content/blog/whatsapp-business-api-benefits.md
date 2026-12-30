@@ -2,7 +2,7 @@
 title: "10 benefits of the WhatsApp Business API, explained simply"
 description: "What the WhatsApp Business API actually gives you over the free WhatsApp Business app: team inbox, broadcasts, chatbots, integrations, payments, reports and more."
 date: 2026-11-26
-author: kunal-verma
+author: bigbrosai-team
 category: WhatsApp marketing
 tags: [whatsapp business api, basics, features]
 cover: /images/blog/whatsapp-business-api-benefits/cover.jpg
