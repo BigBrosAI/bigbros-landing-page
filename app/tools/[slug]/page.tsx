@@ -11,6 +11,12 @@ import { BulkLinkGenerator } from '@/components/tools/bulk-link-generator';
 import { NumberCleaner } from '@/components/tools/number-cleaner';
 import { RoiCalculator } from '@/components/tools/roi-calculator';
 import { MessageTemplates } from '@/components/tools/message-templates';
+import { UpiQrGenerator } from '@/components/tools/upi-qr-generator';
+import { QrPosterMaker } from '@/components/tools/qr-poster-maker';
+import { CharacterCounter } from '@/components/tools/character-counter';
+import { UtmLinkBuilder } from '@/components/tools/utm-link-builder';
+import { OptInGenerator } from '@/components/tools/opt-in-generator';
+import { CodRtoCalculator } from '@/components/tools/cod-rto-calculator';
 import { pageMetadata } from '@/lib/seo';
 import { toolBySlug, tools } from '@/lib/tools';
 
@@ -25,6 +31,12 @@ const components: Record<string, React.ComponentType> = {
   'whatsapp-number-formatter': NumberCleaner,
   'whatsapp-broadcast-roi-calculator': RoiCalculator,
   'whatsapp-business-message-templates': MessageTemplates,
+  'upi-qr-code-generator': UpiQrGenerator,
+  'whatsapp-qr-poster-maker': QrPosterMaker,
+  'whatsapp-character-counter': CharacterCounter,
+  'utm-link-builder': UtmLinkBuilder,
+  'whatsapp-opt-in-generator': OptInGenerator,
+  'cod-rto-calculator': CodRtoCalculator,
 };
 
 export const dynamicParams = false;

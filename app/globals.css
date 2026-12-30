@@ -394,7 +394,9 @@
 .blog-prose ol { list-style: decimal; }
 .blog-prose ol > li::marker { color: #15803D; font-weight: 700; }
 .blog-prose li { margin: 0.45em 0; }
-.blog-prose blockquote { margin: 1.8em 0; padding: 0.4em 0 0.4em 1.3em; border-left: 4px solid #BEF264; font-size: 1.15em; font-style: italic; color: hsl(var(--foreground)); }
+/* Quotes in posts are sample messages, so they look like chat bubbles. */
+.blog-prose blockquote { width: fit-content; max-width: 34rem; margin: 1.4em 0; padding: 0.9em 1.2em; border-radius: 1.25rem 1.25rem 1.25rem 0.35rem; background: #D9FDD3; color: #111B21; }
+.blog-prose blockquote p { margin: 0; color: inherit; }
 .blog-prose figure { margin: 2.2em 0; }
 .blog-prose img { display: block; width: 100%; height: auto; border-radius: 1.25rem; border: 1px solid hsl(var(--border)); }
 .blog-prose figcaption { margin-top: 0.75em; text-align: center; font-size: 14px; color: hsl(var(--muted-foreground)); }

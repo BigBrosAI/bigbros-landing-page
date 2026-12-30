@@ -1,4 +1,4 @@
-import { Check, Code2, QrCode, X } from 'lucide-react';
+import { Check, Code2, IndianRupee, QrCode, X } from 'lucide-react';
 import { BrandIcon } from '@/components/landing/brand-icon';
 
 /* A glimpse of what each free tool makes. Decorative, example data only. */
@@ -87,6 +87,52 @@ const previews: Record<string, React.ReactNode> = {
     <div className="flex w-full max-w-lg flex-col gap-2 text-[14px] leading-snug sm:flex-row sm:items-start">
       <p className="flex-1 rounded-2xl rounded-bl-md bg-white px-4 py-3 shadow-card">Welcome! How can we help you today?</p>
       <p className="flex-1 rounded-2xl rounded-br-md bg-[#D9FDD3] px-4 py-3 text-[#111B21] shadow-card">We’re closed right now and will reply at 9 am.</p>
+    </div>
+  ),
+  'upi-qr-code-generator': (
+    <div className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-card">
+      <QrCode className="h-24 w-24 text-forest" strokeWidth={1.5} />
+      <span className="pr-2">
+        <span className="flex items-center text-2xl font-bold"><IndianRupee className="h-5 w-5" strokeWidth={2.6} />1,299</span>
+        <span className="mt-1 block text-[13px] text-ink-600">Pay by UPI</span>
+      </span>
+    </div>
+  ),
+  'whatsapp-qr-poster-maker': (
+    <div className="flex h-40 w-28 flex-col items-center justify-center gap-2 rounded-lg bg-forest p-3 text-center shadow-lift">
+      <span className="text-[12px] font-bold leading-tight text-white">Order on WhatsApp</span>
+      <span className="rounded-md bg-white p-1.5"><QrCode className="h-14 w-14 text-forest" strokeWidth={1.6} /></span>
+      <span className="text-[11px] font-semibold text-lime-300">Scan to chat</span>
+    </div>
+  ),
+  'whatsapp-character-counter': (
+    <div className={card}>
+      {[['Body', 'w-2/5', '612 left'], ['Header', 'w-4/5', '12 left']].map(([k, w, left]) => (
+        <p key={k} className="py-1.5">
+          <span className="flex justify-between"><span className="font-semibold">{k}</span><span className="text-brand-800">{left}</span></span>
+          <span className="mt-1.5 block h-2 rounded-full bg-muted"><span className={`block h-2 rounded-full bg-brand-600 ${w}`} /></span>
+        </p>
+      ))}
+    </div>
+  ),
+  'utm-link-builder': (
+    <div className={`${card} font-mono text-[13px]`}>
+      <p>yourstore.com/sale</p>
+      <p className="mt-1.5 text-brand-800">?utm_source=whatsapp</p>
+      <p className="text-brand-800">&utm_campaign=holi-sale</p>
+    </div>
+  ),
+  'whatsapp-opt-in-generator': (
+    <div className={`${card} flex items-start gap-3`}>
+      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-brand-700 text-white"><Check className="h-4 w-4" strokeWidth={3.5} /></span>
+      <p>Send me order updates on WhatsApp. I can reply STOP at any time.</p>
+    </div>
+  ),
+  'cod-rto-calculator': (
+    <div className={`${card} !max-w-[24rem]`}>
+      <p className="text-ink-600">Returned COD orders cost you</p>
+      <p className="mt-1 text-3xl font-bold tabular-nums">₹19,375</p>
+      <p className="mt-2.5 border-t border-border pt-2.5 text-ink-600">125 returns × ₹155 each, every month</p>
     </div>
   ),
 };

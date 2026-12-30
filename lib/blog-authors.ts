@@ -7,9 +7,18 @@
  * on the team.
  */
 
-export type Author = { id: string; name: string; role: string; bio: string; color: string };
+/** `team` marks the company itself as the author, so search engines don't read it as a person. */
+export type Author = { id: string; name: string; role: string; bio: string; color: string; team?: boolean };
 
 export const authors: Author[] = [
+  {
+    id: 'bigbrosai-team',
+    name: 'BigBrosAI Team',
+    role: 'WhatsApp Business API platform',
+    bio: 'Written by the team behind BigBrosAI, the WhatsApp Business API platform for Indian businesses.',
+    color: '#0B2E23',
+    team: true,
+  },
   {
     id: 'riya-kapoor',
     name: 'Riya Kapoor',

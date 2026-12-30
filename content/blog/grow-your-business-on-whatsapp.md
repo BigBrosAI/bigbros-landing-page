@@ -5,8 +5,8 @@ date: 2026-11-15
 author: riya-kapoor
 category: Growth
 tags: [growth, small business, marketing, whatsapp]
-cover: /images/blog/grow-your-business-on-whatsapp/cover.svg
-coverAlt: "A WhatsApp QR code, a rising chart of new customers and notifications for a new ad chat, a broadcast and a payment"
+cover: /images/blog/grow-your-business-on-whatsapp/cover.jpg
+coverAlt: "A QR code beside a WhatsApp chat that ends in an order"
 takeaways:
   - "Make it easy to start a chat: QR codes, a website chat button, wa.me links and Click-to-WhatsApp ads."
   - "Reply instantly with a chatbot and shared inbox, and close the sale inside the chat."

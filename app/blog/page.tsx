@@ -4,18 +4,19 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Rss } from 'lucide-react';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { ButtonLink, Container } from '@/components/site/primitives';
+import { Container, JsonLd } from '@/components/site/primitives';
 import { Reveal } from '@/components/site/reveal';
-import { Kicker } from '@/components/landing/kicker';
-import { BrandIcon } from '@/components/landing/brand-icon';
-import { CompactPostCard } from '@/components/blog/post-card';
+import { PostMetaLine } from '@/components/blog/post-card';
 import { BlogExplorer } from '@/components/blog/blog-explorer';
-import { CategoryIcon } from '@/components/blog/category-icon';
-import { formatDate, getAllPosts, resolveHref, toMeta } from '@/lib/blog';
-import { authors, initials } from '@/lib/blog-authors';
+import { ClosingCta } from '@/components/landing/sections';
+import { getAllPosts, toMeta, type PostMeta } from '@/lib/blog';
 import { breadcrumbLd, pageMetadata } from '@/lib/seo';
-import { JsonLd } from '@/components/site/primitives';
 import { absoluteUrl, siteConfig } from '@/lib/site';
+import { toolBySlug, tools } from '@/lib/tools';
+
+/** Posts for someone new to the topic, in reading order. */
+const startHere = ['whatsapp-business-api-benefits', 'whatsapp-marketing-strategy-2026', 'send-bulk-whatsapp-messages-officially', 'signs-you-need-a-whatsapp-chatbot'];
+const toolPicks = ['whatsapp-link-generator', 'whatsapp-qr-poster-maker', 'whatsapp-template-builder', 'whatsapp-pricing-calculator'];
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -28,11 +29,10 @@ export const metadata: Metadata = {
 
 export default function BlogIndex() {
   const posts = getAllPosts().map(toMeta);
-  const featured = posts.find((p) => p.featured) ?? posts[0];
-  const picks = posts.filter((p) => p.slug !== featured?.slug).slice(0, 4);
-  const topics = Array.from(new Set(posts.map((p) => p.category)));
-  const writers = authors.map((a) => ({ ...a, count: posts.filter((p) => p.authorId === a.id).length })).filter((a) => a.count > 0);
-  const waUpdates = `${resolveHref('whatsapp', 'blog-index')}`;
+  const lead = posts.find((p) => p.featured) ?? posts[0];
+  const rest = posts.filter((p) => p !== lead);
+  const starters = startHere.map((slug) => posts.find((p) => p.slug === slug)).filter((p): p is PostMeta => !!p && p !== lead);
+  const freeTools = toolPicks.map((slug) => toolBySlug[slug]).filter(Boolean);
 
   return (
     <>
@@ -52,180 +52,109 @@ export default function BlogIndex() {
                 headline: p.title,
                 url: absoluteUrl(`/blog/${p.slug}`),
                 datePublished: p.date,
-                author: { '@type': 'Person', name: p.author },
+                author: p.byTeam ? { '@id': `${siteConfig.url}/#organization` } : { '@type': 'Person', name: p.author },
               })),
             },
           ]}
         />
-        {/* hero */}
-        <section className="relative -mt-16 overflow-hidden pt-16">
+        <section className="relative -mt-16 pt-16">
           <div aria-hidden className="bg-mesh absolute inset-0" />
-          <div aria-hidden className="bg-grain absolute inset-0 [mask-image:linear-gradient(to_bottom,#000,transparent_85%)]" />
-          <div aria-hidden className="pointer-events-none absolute -right-40 top-10 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(closest-side,rgba(190,242,100,0.35),transparent)]" />
-          <Container className="relative pb-14 pt-14 sm:pt-20">
-            <div className="max-w-3xl">
-              <Reveal>
-                <Kicker>The BigBrosAI blog</Kicker>
-              </Reveal>
-              <Reveal delay={0.05}>
-                <h1 className="mt-5 font-display text-[2.7rem] font-bold leading-[1.02] tracking-[-0.045em] sm:text-[4.2rem]">
-                  Grow your business <span className="text-gradient-brand">on WhatsApp</span>, one idea at a time.
-                </h1>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-600 sm:text-xl">
-                  Practical playbooks, AI and chatbot tips, and product news for Indian businesses that sell and support on WhatsApp.
-                </p>
-              </Reveal>
-              <Reveal delay={0.15} className="mt-8 flex flex-wrap items-center gap-2">
-                {topics.map((t) => (
-                  <span key={t} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/80 px-3.5 py-1.5 text-[13px] font-semibold text-ink-600 backdrop-blur">
-                    <CategoryIcon category={t} /> {t}
-                  </span>
-                ))}
-                <a href="/blog/rss.xml" className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-semibold text-ink-600 hover:text-foreground">
-                  <Rss className="h-3.5 w-3.5 text-brand-600" /> RSS
-                </a>
-              </Reveal>
+          <Container className="relative pb-12 pt-14 sm:pb-14 sm:pt-20">
+            <h1 className="max-w-4xl font-display text-[2.7rem] font-bold leading-[1.02] tracking-[-0.045em] sm:text-[4.2rem]">
+              Grow your business <span className="text-gradient-brand">on WhatsApp</span>
+            </h1>
+            <div className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+              <p className="max-w-2xl text-lg leading-relaxed text-ink-600 sm:text-xl">Practical playbooks, chatbot tips and pricing explained, for Indian businesses that sell and support on WhatsApp.</p>
+              <a href="/blog/rss.xml" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink-600 hover:text-foreground">
+                <Rss className="h-4 w-4 text-brand-700" /> RSS feed
+              </a>
             </div>
           </Container>
         </section>
 
-        {/* featured + picks */}
-        {featured && (
-          <section className="pb-20">
-            <Container className="grid grid-cols-1 gap-8 lg:grid-cols-[1.6fr_1fr] [&>*]:min-w-0">
+        {/* lead story + where to start */}
+        {lead && (
+          <section className="pb-20 pt-10 sm:pb-24">
+            <Container className="grid grid-cols-1 gap-12 lg:grid-cols-[1.7fr_1fr] lg:gap-14 [&>*]:min-w-0">
               <Reveal>
-                <Link
-                  href={`/blog/${featured.slug}`}
-                  className="group relative flex h-full min-h-[30rem] flex-col justify-end overflow-hidden rounded-[2rem] border border-border bg-forest shadow-lift"
-                >
-                  <Image
-                    src={featured.cover}
-                    alt={featured.coverAlt}
-                    fill
-                    priority
-                    unoptimized
-                    sizes="(min-width: 1024px) 760px, 100vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
-                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-forest via-forest/70 to-transparent" />
-                  <div className="relative p-7 text-white sm:p-10">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-lime-300 px-3 py-1 text-[12px] font-bold text-forest">
-                      <CategoryIcon category={featured.category} /> Featured · {featured.category}
-                    </span>
-                    <h2 className="mt-4 max-w-2xl font-display text-[2rem] font-bold leading-[1.08] tracking-[-0.03em] sm:text-[2.6rem]">{featured.title}</h2>
-                    <p className="mt-3 line-clamp-2 max-w-2xl text-[16px] leading-relaxed text-white/75">{featured.description}</p>
-                    <div className="mt-6 flex flex-wrap items-center gap-3 text-[13px] text-white/80">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full text-[11px] font-bold text-white ring-2 ring-white/30" style={{ background: featured.authorColor }}>
-                        {initials(featured.author)}
-                      </span>
-                      <span>
-                        <span className="font-semibold text-white">{featured.author}</span> · {formatDate(featured.date)} · {featured.readMins} min read
-                      </span>
-                      <span className="ml-auto inline-flex items-center gap-1.5 font-semibold text-lime-300">
-                        Read article <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                      </span>
-                    </div>
-                  </div>
+                <Link href={`/blog/${lead.slug}`} className="group block">
+                  <span className="relative block aspect-[2/1] overflow-hidden rounded-[2rem] bg-brand-50">
+                    <Image
+                      src={lead.cover}
+                      alt={lead.coverAlt}
+                      fill
+                      priority
+                      unoptimized
+                      sizes="(min-width: 1024px) 760px, 100vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
+                    />
+                  </span>
+                  <span className="mt-7 block">
+                    <PostMetaLine post={lead} />
+                  </span>
+                  <h2 className="mt-3 max-w-2xl font-display text-[2rem] font-bold leading-[1.08] tracking-[-0.035em] transition-colors group-hover:text-brand-800 sm:text-[2.8rem]">{lead.title}</h2>
+                  <span className="mt-4 block max-w-2xl text-[17px] leading-relaxed text-ink-600">{lead.description}</span>
                 </Link>
               </Reveal>
 
-              <Reveal delay={0.08} className="flex flex-col rounded-[2rem] border border-border bg-card/60 p-5 sm:p-6">
-                <p className="px-2 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-600">Editor’s picks</p>
-                <ul className="mt-3 flex-1 divide-y divide-border">
-                  {picks.map((p, i) => (
-                    <li key={p.slug} className="py-1.5">
-                      <CompactPostCard post={p} index={i + 1} />
+              <Reveal delay={0.08} className="mint-panel self-start rounded-[2rem] p-7 sm:p-9">
+                <h2 className="font-display text-2xl font-bold tracking-tight">New to WhatsApp for business? Start here</h2>
+                <ol className="mt-5 border-t border-brand-200">
+                  {starters.map((p, i) => (
+                    <li key={p.slug} className="border-b border-brand-200">
+                      <Link href={`/blog/${p.slug}`} className="group flex gap-4 py-5">
+                        <span aria-hidden className="font-display text-2xl font-bold leading-none text-brand-700">{i + 1}</span>
+                        <span>
+                          <span className="block text-[17px] font-bold leading-snug tracking-tight transition-colors group-hover:text-brand-800">{p.title}</span>
+                          <span className="mt-1.5 block text-[13.5px] text-ink-600">{p.readMins} min read</span>
+                        </span>
+                      </Link>
                     </li>
                   ))}
-                </ul>
-                <a
-                  href={waUpdates}
-                  target="_blank"
-                  rel="noopener"
-                  className="mt-4 flex items-center gap-3 rounded-2xl bg-[#E7F8EE] p-4 transition-colors hover:bg-[#d8f3e3] dark:bg-brand-900/30"
-                >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#25D366]">
-                    <BrandIcon slug="whatsapp" color="#fff" className="h-5 w-5" />
-                  </span>
-                  <span className="min-w-0 text-[14px] leading-snug">
-                    <span className="block font-bold text-foreground">Questions about a post?</span>
-                    <span className="text-ink-600">Chat with our team on WhatsApp</span>
-                  </span>
-                  <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-ink-600" />
-                </a>
+                </ol>
               </Reveal>
             </Container>
           </section>
         )}
 
-        {/* all posts */}
-        <section className="border-t border-border bg-card/40 py-16 sm:py-20">
+        <section className="border-t border-border py-16 sm:py-20">
           <Container>
-            <div className="mb-8 flex items-end justify-between gap-4">
-              <div>
-                <Kicker>All posts</Kicker>
-                <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">Browse by topic</h2>
-              </div>
-              <p className="hidden text-sm text-ink-600 sm:block">{posts.length} articles</p>
-            </div>
-            <BlogExplorer posts={posts} />
+            <h2 className="mb-8 font-display text-3xl font-bold tracking-[-0.03em] sm:text-[2.6rem]">All articles</h2>
+            <BlogExplorer posts={rest} />
           </Container>
         </section>
 
-        {/* writers */}
-        {writers.length > 0 && (
-          <section className="py-16 sm:py-20">
-            <Container>
-              <Kicker>Meet the writers</Kicker>
-              <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {writers.map((a, i) => (
-                  <Reveal as="li" key={a.id} delay={i * 0.05} className="rounded-3xl border border-border bg-card p-6">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full text-sm font-bold text-white" style={{ background: a.color }}>
-                      {initials(a.name)}
-                    </span>
-                    <p className="mt-4 text-lg font-bold tracking-tight">{a.name}</p>
-                    <p className="text-sm font-medium text-brand-700">{a.role}</p>
-                    <p className="mt-2 text-[14px] leading-relaxed text-ink-600">{a.bio}</p>
-                    <p className="mt-3 text-[12px] font-semibold text-ink-600">
-                      {a.count} {a.count === 1 ? 'article' : 'articles'}
-                    </p>
-                  </Reveal>
+        {/* put the reading to use */}
+        <section className="pb-4">
+          <Container>
+            <Reveal className="grid gap-10 rounded-[2rem] bg-forest px-7 py-10 text-white sm:px-12 sm:py-14 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+              <div>
+                <h2 className="font-display text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-[2.6rem]">Put it to work with free tools</h2>
+                <p className="mt-4 max-w-sm text-lg leading-relaxed text-white/85">No signup and nothing to install.</p>
+                <Link href="/tools" className="mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-lime-300 px-6 text-[15px] font-semibold text-forest transition-colors hover:bg-lime-200">
+                  See all {tools.length} tools <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+              <ul className="border-t border-white/15">
+                {freeTools.map((t) => (
+                  <li key={t.slug} className="border-b border-white/15">
+                    <Link href={`/tools/${t.slug}`} className="group flex items-center gap-4 py-4">
+                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-lime-300 text-forest">
+                        <t.icon className="h-5 w-5" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[17px] font-bold tracking-tight transition-colors group-hover:text-lime-300">{t.name}</span>
+                        <span className="mt-0.5 block text-[14.5px] leading-snug text-white/80">{t.short}</span>
+                      </span>
+                      <ArrowUpRight className="h-5 w-5 shrink-0 text-lime-300" />
+                    </Link>
+                  </li>
                 ))}
               </ul>
-            </Container>
-          </section>
-        )}
-
-        {/* whatsapp banner */}
-        <section className="pb-24">
-          <Container>
-            <div className="relative overflow-hidden rounded-[2rem] mint-panel p-8 text-foreground sm:p-12">
-              <div aria-hidden className="bg-lines absolute inset-0 opacity-60" />
-              <BrandIcon slug="whatsapp" color="rgba(22,163,74,0.10)" className="absolute -right-10 -top-10 h-72 w-72" />
-              <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-                <div className="max-w-xl">
-                  <p className="font-display text-3xl font-bold leading-tight tracking-tight">Try what you just read about.</p>
-                  <p className="mt-2 text-ink-600">Every idea on this blog runs on BigBrosAI. Start free with the official WhatsApp Business API and a ₹50 signup bonus.</p>
-                </div>
-                <div className="flex flex-wrap gap-3">
-                  <ButtonLink href={resolveHref('signup', 'blog-index', 'banner')} size="lg" arrow className="rounded-full">
-                    Start for free
-                  </ButtonLink>
-                  <a
-                    href={waUpdates}
-                    target="_blank"
-                    rel="noopener"
-                    className="inline-flex h-11 items-center gap-2 rounded-full border border-input bg-card px-5 text-sm font-semibold transition-colors hover:bg-muted"
-                  >
-                    <BrandIcon slug="whatsapp" className="h-4 w-4" /> Chat on WhatsApp
-                  </a>
-                </div>
-              </div>
-            </div>
+            </Reveal>
           </Container>
         </section>
+        <ClosingCta look="street" />
       </main>
       <Footer />
     </>

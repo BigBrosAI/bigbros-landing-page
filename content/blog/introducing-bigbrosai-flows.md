@@ -5,8 +5,8 @@ date: 2026-11-25
 author: kunal-verma
 category: Product updates
 tags: [chatbots, flows, ai, product]
-cover: /images/blog/introducing-bigbrosai-flows/cover.svg
-coverAlt: "The BigBrosAI Flows builder connecting a flow start to buttons, a list menu, an AI chatbot, a team notification and human handoff"
+cover: /images/blog/introducing-bigbrosai-flows/cover.jpg
+coverAlt: "A customer question branching into an AI answer, a booking and a handover to the team"
 featured: true
 takeaways:
   - "Flows lets you build WhatsApp chatbots on BigBrosAI without code."

@@ -5,8 +5,8 @@ date: 2026-11-24
 author: kabir-sethi
 category: WhatsApp marketing
 tags: [bulk messaging, broadcasts, templates, compliance]
-cover: /images/blog/send-bulk-whatsapp-messages-officially/cover.svg
-coverAlt: "A WhatsApp broadcast on a phone next to a campaign report showing sent, delivered, read and clicked"
+cover: /images/blog/send-bulk-whatsapp-messages-officially/cover.jpg
+coverAlt: "A WhatsApp campaign report with delivered, read and clicked bars"
 takeaways:
   - "Unofficial bulk senders break WhatsApp’s terms and often get numbers banned."
   - "The official way is the WhatsApp Business API: opted-in contacts, approved templates and segmented broadcasts."

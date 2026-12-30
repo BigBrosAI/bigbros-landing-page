@@ -139,7 +139,7 @@ export function llmsFullTxt() {
       )
       .join('\n\n')}`,
     `## Blog posts\n\n${posts
-      .map((p) => `### ${p.title}\n\nURL: ${absoluteUrl(`/blog/${p.slug}`)} · ${p.author}, ${p.authorRole} · ${p.date}\n\n${p.takeaways.length ? `Key takeaways:\n${p.takeaways.map((t) => `- ${t}`).join('\n')}\n\n` : ''}${postMarkdown(p.slug).replace(/^## /gm, '#### ')}`)
+      .map((p) => `### ${p.title}\n\nURL: ${absoluteUrl(`/blog/${p.slug}`)} · ${p.author}, ${p.authorRole} · ${p.date}\n\n${p.takeaways.length ? `Key takeaways:\n${p.takeaways.map((t) => `- ${t}`).join('\n')}\n\n` : ''}${postMarkdown(p.slug).replace(/^## /gm, '#### ')}${p.faqs.length ? `\n\n${p.faqs.map((f) => `**${f.q}** ${f.a}`).join('\n\n')}` : ''}`)
       .join('\n\n')}`,
   ];
   return parts.join('\n\n') + '\n';

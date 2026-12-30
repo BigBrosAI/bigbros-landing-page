@@ -28,13 +28,12 @@ export function BlogExplorer({ posts }: { posts: PostMeta[] }) {
   return (
     <div>
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div role="tablist" aria-label="Filter by topic" className="flex flex-wrap gap-2">
+        <div role="group" aria-label="Filter by topic" className="flex flex-wrap gap-2">
           {categories.map(([c, n]) => (
             <button
               key={c}
               type="button"
-              role="tab"
-              aria-selected={active === c}
+              aria-pressed={active === c}
               onClick={() => setActive(c)}
               className={cn(
                 'inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-all',
@@ -66,7 +65,7 @@ export function BlogExplorer({ posts }: { posts: PostMeta[] }) {
       </div>
 
       {shown.length > 0 ? (
-        <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {shown.map((p) => (
             <li key={p.slug}>
               <PostCard post={p} />

@@ -60,3 +60,10 @@ Extra information, shown in a green box.
 - Set `draft: true` while you're writing. Drafts show on your computer (`npm run dev`) but not on the live site.
 - When it's ready, remove `draft: true`, commit and deploy. The post appears on `/blog`, in the sitemap and in the RSS feed at `/blog/rss.xml`.
 - Set `featured: true` to show a post as the big card at the top of `/blog`.
+
+## Common questions, team posts and sample messages
+
+- **Common questions:** add a `faqs:` list to the front matter, each with `q:` and `a:`. They show at the end of the post and are shared with search engines.
+- **Posts from the company:** use `author: bigbrosai-team`.
+- **Sample messages:** lines starting with `> ` look like a WhatsApp bubble. End a line with `\` to keep the line break.
+- **After publishing:** run `npm run indexnow` once the site is live to tell Bing about the new pages.

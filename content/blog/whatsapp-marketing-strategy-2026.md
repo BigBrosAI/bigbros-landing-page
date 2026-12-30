@@ -5,8 +5,8 @@ date: 2026-11-27
 author: riya-kapoor
 category: WhatsApp marketing
 tags: [whatsapp marketing, strategy, broadcasts, automation]
-cover: /images/blog/whatsapp-marketing-strategy-2026/cover.svg
-coverAlt: "A four-stage WhatsApp marketing funnel: reach, engage, convert and retain"
+cover: /images/blog/whatsapp-marketing-strategy-2026/cover.jpg
+coverAlt: "A four-stage funnel: reach, engage, sell and bring back"
 takeaways:
   - "A WhatsApp marketing strategy has four stages: reach, engage, convert and retain."
   - "Build an opted-in audience first, then reply instantly with a chatbot and shared inbox."

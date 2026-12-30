@@ -5,8 +5,8 @@ date: 2026-11-22
 author: kabir-sethi
 category: AI & automation
 tags: [ai, chatbots, automation, customer support]
-cover: /images/blog/signs-you-need-a-whatsapp-chatbot/cover.svg
-coverAlt: "A friendly robot surrounded by notifications for unread chats, repeated questions, an AI reply and a human handoff"
+cover: /images/blog/signs-you-need-a-whatsapp-chatbot/cover.jpg
+coverAlt: "Four unanswered customer messages sent late at night"
 takeaways:
   - "Unread chats overnight, repeated questions and cold ad leads are the clearest signs you need a chatbot."
   - "A WhatsApp bot can answer FAQs, book appointments and qualify leads 24/7."

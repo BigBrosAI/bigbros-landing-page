@@ -2,16 +2,14 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, CalendarDays, Clock, Link2 } from 'lucide-react';
+import { ArrowLeft, ChevronDown, Link2 } from 'lucide-react';
 import { BrandIcon, type BrandSlug } from '@/components/landing/brand-icon';
 import { initials } from '@/lib/blog-authors';
-import { CategoryIcon } from '@/components/blog/category-icon';
 import { ReadingProgress } from '@/components/blog/reading-progress';
 import { KeyTakeaways } from '@/components/site/key-takeaways';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { Container, JsonLd } from '@/components/site/primitives';
-import { Reveal } from '@/components/site/reveal';
 import { PostCard } from '@/components/blog/post-card';
 import { CtaCard, PostBody, SideCta } from '@/components/blog/blog-blocks';
 import { formatDate, getAllPosts, getPost, resolveHref, toMeta } from '@/lib/blog';
@@ -43,11 +41,13 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const p = getPost(slug);
   if (!p) notFound();
   const url = absoluteUrl(`/blog/${p.slug}`);
-  const related = getAllPosts()
-    .filter((o) => o.slug !== p.slug)
-    .sort((a, b) => Number(b.category === p.category) - Number(a.category === p.category))
-    .slice(0, 3)
-    .map(toMeta);
+  // Two posts on the same topic plus the next one overall. Counting on from this post
+  // means every article is linked from others, not just the newest few.
+  const all = getAllPosts();
+  const at = all.findIndex((o) => o.slug === p.slug);
+  const after = [...all.slice(at + 1), ...all.slice(0, at)];
+  const sameTopic = after.filter((o) => o.category === p.category).slice(0, 2);
+  const related = [...sameTopic, ...after.filter((o) => !sameTopic.includes(o))].slice(0, 3).map(toMeta);
   const whatsappHref = resolveHref('whatsapp', p.slug);
   const share: { label: string; slug: BrandSlug; href: string }[] = [
     { label: 'Share on WhatsApp', slug: 'whatsapp', href: `https://wa.me/?text=${encodeURIComponent(`${p.title} ${url}`)}` },
@@ -73,78 +73,81 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             image: absoluteUrl(p.cover),
             datePublished: p.date,
             dateModified: p.updated ?? p.date,
-            author: { '@type': 'Person', name: p.author, jobTitle: p.authorRole },
+            author: p.byTeam ? { '@id': `${siteConfig.url}/#organization` } : { '@type': 'Person', name: p.author },
             publisher: { '@id': `${siteConfig.url}/#organization` },
             mainEntityOfPage: url,
             keywords: p.tags.join(', '),
-          }]}
+          }, ...(p.faqs.length ? [{
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: p.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+          }] : [])]}
         />
 
         {/* header */}
-        <section className="relative -mt-16 overflow-hidden pt-16">
+        <section className="relative -mt-16 pt-16">
           <div aria-hidden className="bg-mesh absolute inset-0" />
-          <div aria-hidden className="bg-grain absolute inset-0 [mask-image:linear-gradient(to_bottom,#000,transparent_85%)]" />
-          <Container className="relative max-w-4xl pb-10 pt-12 text-center sm:pt-16">
-            <Reveal>
+          <Container className="relative grid grid-cols-1 items-center gap-10 pb-14 pt-10 sm:pt-14 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:pb-16 [&>*]:min-w-0">
+            <div>
               <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-600 hover:text-foreground">
-                <ArrowLeft className="h-4 w-4" /> All posts
+                <ArrowLeft className="h-4 w-4" /> All articles
               </Link>
-            </Reveal>
-            <Reveal delay={0.04} className="mt-6 flex flex-wrap items-center justify-center gap-3 text-[13px] text-ink-600">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 font-semibold text-brand-800 ring-1 ring-inset ring-brand-100 dark:bg-brand-900/40 dark:text-brand-200 dark:ring-brand-800">
-                <CategoryIcon category={p.category} /> {p.category}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CalendarDays className="h-3.5 w-3.5" /> {formatDate(p.date)}
-              </span>
-              <span aria-hidden>·</span>
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5" /> {p.readMins} min read
-              </span>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <h1 className="mx-auto mt-6 font-display text-[2.3rem] font-bold leading-[1.06] tracking-[-0.035em] sm:text-[3.4rem]">{p.title}</h1>
-            </Reveal>
-            <Reveal delay={0.12}>
-              <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-600 sm:text-xl">{p.description}</p>
-            </Reveal>
-            <Reveal delay={0.16} className="mt-8 flex items-center justify-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full text-sm font-bold text-white ring-4 ring-white/70" style={{ background: p.authorColor }}>
-                {initials(p.author)}
-              </span>
-              <span className="text-left text-sm leading-tight">
-                <span className="block font-semibold">{p.author}</span>
-                <span className="block text-ink-600">{p.authorRole} at BigBrosAI</span>
-              </span>
-            </Reveal>
+              <h1 className="mt-6 font-display text-[2.3rem] font-bold leading-[1.06] tracking-[-0.035em] sm:text-[3.1rem]">{p.title}</h1>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-600">{p.description}</p>
+              <div className="mt-7 flex items-center gap-3">
+                <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white" style={{ background: p.authorColor }}>
+                  {initials(p.author)}
+                </span>
+                <span className="text-sm leading-snug">
+                  <span className="block font-semibold">{p.author}</span>
+                  <span className="block text-ink-600">
+                    <time dateTime={p.updated ?? p.date}>{p.updated ? `Updated ${formatDate(p.updated)}` : formatDate(p.date)}</time> · {p.readMins} min read
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div className="relative aspect-[2/1] overflow-hidden rounded-[2rem] bg-brand-50">
+              <Image src={p.cover} alt={p.coverAlt} fill priority unoptimized sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
+            </div>
           </Container>
         </section>
 
-        {/* cover */}
-        <Container className="max-w-6xl">
-          <Reveal y={30} className="relative aspect-[16/8] overflow-hidden rounded-[2rem] border border-border bg-brand-50 shadow-lift">
-            <Image src={p.cover} alt={p.coverAlt} fill priority unoptimized sizes="(min-width: 1152px) 1152px, 100vw" className="object-cover" />
-          </Reveal>
-        </Container>
-
         {/* body */}
         <section className="py-14 sm:py-16">
-          <Container className="grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
-            <article id="post-body" className="mx-auto w-full max-w-[44rem]">
+          <Container className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
+            <article id="post-body" className="w-full max-w-[46rem]">
               <KeyTakeaways items={p.takeaways} />
+              {p.headings.length > 1 && (
+                <details className="group mb-10 rounded-2xl border border-border bg-card lg:hidden">
+                  <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
+                    In this article <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+                  </summary>
+                  <ol className="space-y-3 border-t border-border px-5 py-4 text-[15px]">
+                    {p.headings.map((h) => (
+                      <li key={h.id}>
+                        <a href={`#${h.id}`} className="text-ink-600 hover:text-foreground">{h.text}</a>
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              )}
               <PostBody blocks={p.blocks} />
 
-              {p.tags.length > 0 && (
-                <ul className="mt-12 flex flex-wrap gap-2">
-                  {p.tags.map((t) => (
-                    <li key={t} className="rounded-full bg-muted px-3 py-1.5 text-[13px] font-medium text-ink-600">
-                      #{t}
-                    </li>
-                  ))}
-                </ul>
+              {p.faqs.length > 0 && (
+                <section aria-labelledby="faq" className="mt-14">
+                  <h2 id="faq" className="scroll-mt-24 font-display text-[1.75rem] font-bold tracking-[-0.025em]">Common questions</h2>
+                  <dl className="mt-5 border-t border-border">
+                    {p.faqs.map((f) => (
+                      <div key={f.q} className="border-b border-border py-5">
+                        <dt className="text-[17px] font-bold leading-snug tracking-tight">{f.q}</dt>
+                        <dd className="mt-2 text-[16.5px] leading-relaxed text-ink-600">{f.a}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
               )}
 
-              <div className="mt-8 flex flex-wrap items-center gap-3 border-y border-border py-5">
+              <div className="mt-12 flex flex-wrap items-center gap-3 border-y border-border py-5">
                 <span className="text-sm font-semibold">Share this post</span>
                 {share.map((s) => (
                   <a
@@ -163,20 +166,6 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                 </a>
               </div>
 
-              {p.authorBio && (
-                <div className="mt-8 flex gap-4 rounded-3xl border border-border bg-card p-6">
-                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-base font-bold text-white" style={{ background: p.authorColor }}>
-                    {initials(p.author)}
-                  </span>
-                  <div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-600">Written by</p>
-                    <p className="mt-1 text-lg font-bold tracking-tight">{p.author}</p>
-                    <p className="text-sm text-ink-600">{p.authorRole} at BigBrosAI</p>
-                    <p className="mt-2 text-[15px] leading-relaxed text-ink-600">{p.authorBio}</p>
-                  </div>
-                </div>
-              )}
-
               <div className="mt-10">
                 <CtaCard cta={p.cta} variant="end" />
               </div>
@@ -186,7 +175,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               <div className="sticky top-24 space-y-6">
                 {p.headings.length > 1 && (
                   <nav aria-label="On this page">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-600">On this page</p>
+                    <p className="text-[15px] font-bold">In this article</p>
                     <ol className="mt-4 space-y-2.5 border-l border-border pl-4 text-[14px]">
                       {p.headings.map((h) => (
                         <li key={h.id}>
@@ -205,10 +194,10 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         </section>
 
         {related.length > 0 && (
-          <section className="border-t border-border bg-card/50 py-16 sm:py-20">
+          <section className="border-t border-border py-16 sm:py-20">
             <Container>
               <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Keep reading</h2>
-              <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <ul className="mt-8 grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
                 {related.map((r) => (
                   <li key={r.slug}>
                     <PostCard post={r} />

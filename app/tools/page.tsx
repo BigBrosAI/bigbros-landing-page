@@ -14,8 +14,8 @@ import { cn } from '@/lib/utils';
 const tints = ['bg-brand-100', 'bg-amber-100', 'bg-lime-200/60', 'bg-rose-100'];
 
 export const metadata = pageMetadata({
-  title: 'Free WhatsApp Tools for Business — 10 Tools, No Signup',
-  description: 'Free WhatsApp tools: link and QR code generators, template builder, bulk links, contact list cleaner, text formatter, pricing and ROI calculators, chat button and message templates.',
+  title: `Free WhatsApp Tools for Business: ${tools.length} Tools, No Signup`,
+  description: 'Free WhatsApp tools: link, QR and UPI code generators, poster maker, template builder, contact cleaner, pricing and COD calculators and more.',
   path: '/tools',
 });
 
@@ -25,7 +25,7 @@ export default function ToolsPage() {
       <Navbar />
       <main className="overflow-x-clip">
         <JsonLd data={hubLd({ name: 'Free WhatsApp tools', description: String(metadata.description), path: '/tools', items: tools.map((t) => [t.name, `/tools/${t.slug}`]) })} />
-        <PageHero scene="tools" kicker="Free tools" title="Free WhatsApp tools for your business." subtitle="No signup, no cost. Create chat links and QR codes, build and check templates, clean contact lists, estimate costs and ROI, and add WhatsApp to your website." tight />
+        <PageHero scene="tools" kicker="Free tools" title="Free WhatsApp tools for your business." subtitle="No signup, no cost. Make chat links, posters and UPI codes, check templates, clean contact lists and work out your costs." tight />
         <section className="pb-24">
           <Container>
             <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">

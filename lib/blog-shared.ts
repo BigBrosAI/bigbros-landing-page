@@ -11,6 +11,8 @@ export type PostMeta = {
   authorRole: string;
   authorBio: string;
   authorColor: string;
+  /** Written as the company, not as a person. */
+  byTeam: boolean;
   category: string;
   tags: string[];
   cover: string;

@@ -5,8 +5,8 @@ date: 2026-11-12
 author: riya-kapoor
 category: Growth
 tags: [solopreneurs, small business, automation, productivity]
-cover: /images/blog/whatsapp-automation-for-solopreneurs/cover.svg
-coverAlt: "A solo business owner surrounded by automated WhatsApp notifications for payments, replies, reminders and leads"
+cover: /images/blog/whatsapp-automation-for-solopreneurs/cover.jpg
+coverAlt: "A checklist of tasks finished automatically overnight"
 takeaways:
   - "Solopreneurs can automate first replies, FAQs, bookings, payments and follow-ups on WhatsApp."
   - "Start with an instant welcome flow and an AI chatbot trained on your FAQs."

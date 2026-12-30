@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { Calculator, Code2, FileCheck2, Link2, ListChecks, MessagesSquare, QrCode, TrendingUp, Type, Users } from 'lucide-react';
+import { Calculator, Code2, FileCheck2, ImageIcon, IndianRupee, LetterText, Link2, ListChecks, MessagesSquare, PackageX, QrCode, ShieldCheck, Tags, TrendingUp, Type, Users } from 'lucide-react';
 
 export type Tool = {
   slug: string;
@@ -195,6 +195,120 @@ export const tools: Tool[] = [
     ],
     upsell: { title: 'Send these automatically.', body: 'Set greeting and away messages to go out on their own, or build them into a chatbot that answers the next question too.', product: 'automation' },
   },
+  {
+    slug: 'upi-qr-code-generator',
+    name: 'UPI QR Code Generator',
+    short: 'Make a UPI payment QR with your UPI ID and an optional amount.',
+    icon: IndianRupee,
+    seo: {
+      title: 'Free UPI QR Code Generator with Amount',
+      description: 'Create a free UPI QR code with your UPI ID, business name and an optional fixed amount. Works with UPI apps. Download it as an image, with no signup.',
+    },
+    intro: 'Enter your UPI ID to make a payment QR code for your counter, invoice or WhatsApp chat. Add an amount if you want it filled in for the customer.',
+    how: ['Enter your UPI ID and the name customers should see.', 'Add an amount and a note, or leave them empty.', 'Download the QR code, test it with a small payment, then share or print it.'],
+    faqs: [
+      { q: 'Which apps can scan this QR code?', a: 'Apps that support UPI payments, such as Google Pay, PhonePe, Paytm and BHIM. The code uses the standard UPI payment link format.' },
+      { q: 'Do you store my UPI ID?', a: 'No. The QR code is made in your browser, and nothing you type is sent to us.' },
+      { q: 'Is there a fee?', a: 'The tool is free. The payment goes straight from the customer to your bank account, and we are not part of it.' },
+      { q: 'Can I set a fixed amount?', a: 'Yes. Enter an amount and it’s filled in when the customer scans. Leave it empty for a shop counter code.' },
+    ],
+    upsell: { title: 'Confirm payments automatically', body: 'A static QR can’t tell you who paid. BigBrosAI sends a payment request in the chat and confirms when it’s paid.', product: 'whatsapp-payments' },
+  },
+  {
+    slug: 'whatsapp-qr-poster-maker',
+    name: 'WhatsApp QR Poster Maker',
+    short: 'Design a printable A4 poster with your WhatsApp QR code.',
+    icon: ImageIcon,
+    seo: {
+      title: 'Free WhatsApp QR Code Poster Maker (A4, Printable)',
+      description: 'Make a printable A4 poster with your WhatsApp QR code, business name and message. Choose a colour and download it at print quality, free with no signup.',
+    },
+    intro: 'Make a poster for your shop counter, clinic desk or stall. Customers scan it and a WhatsApp chat opens with your message already typed.',
+    how: ['Enter your WhatsApp number and business name.', 'Write a headline and pick a colour.', 'Download the A4 poster and print it.'],
+    faqs: [
+      { q: 'What size is the poster?', a: 'A4 at 300 dots per inch, which is good print quality. You can print it smaller for a table stand.' },
+      { q: 'Where should I put it?', a: 'Where people wait: the billing counter, reception, tables, the shop window and delivery boxes.' },
+      { q: 'Does the QR code expire?', a: 'No. It works as long as your number is on WhatsApp.' },
+      { q: 'How do I know which poster worked?', a: 'Make one poster for each place and use a different message on each, such as “Hi, I’m at the Agra store”.' },
+    ],
+    upsell: { title: 'Reply to every scan at once', body: 'When someone scans your poster, a BigBrosAI chatbot can greet them, answer questions and take the order.', product: 'chatbot-builder' },
+  },
+  {
+    slug: 'whatsapp-character-counter',
+    name: 'WhatsApp Character Counter',
+    short: 'Check if your message fits WhatsApp template and chat limits.',
+    icon: LetterText,
+    seo: {
+      title: 'WhatsApp Character Counter & Message Limits',
+      description: 'Count characters in your WhatsApp message and see if it fits the limits for template body, header, footer, buttons, captions and normal messages.',
+    },
+    intro: 'Paste your message to see its length and whether it fits each part of a WhatsApp template or chat.',
+    how: ['Paste or type your message.', 'See which limits it fits and how much room is left.', 'Shorten it if needed, then copy it.'],
+    faqs: [
+      { q: 'What is the character limit for a WhatsApp template?', a: 'The body can have up to 1,024 characters. A text header and a footer can have up to 60 each, and button text up to 25.' },
+      { q: 'How long can a normal WhatsApp Business API message be?', a: 'A text message can have up to 4,096 characters. Shorter messages are easier to read.' },
+      { q: 'Do variables count?', a: 'Yes, and the text that replaces them counts too. Leave some room for long names and addresses.' },
+      { q: 'Do emojis count as one character?', a: 'This tool counts most emojis as one, but some are made of several parts and count as more. Leave a small margin.' },
+    ],
+    upsell: { title: 'Write templates that get approved', body: 'BigBrosAI helps you create templates, preview them and track their approval in one place.', product: 'whatsapp-business-api' },
+  },
+  {
+    slug: 'utm-link-builder',
+    name: 'UTM Link Builder for WhatsApp',
+    short: 'Add tracking to links so you know which campaign brought visitors.',
+    icon: Tags,
+    seo: {
+      title: 'Free UTM Link Builder for WhatsApp Campaigns',
+      description: 'Build UTM links for WhatsApp broadcasts, status, Instagram bio, QR codes and email. See which campaign brings visitors in Google Analytics. Free, no signup.',
+    },
+    intro: 'Add campaign tracking to any link before you share it, so Google Analytics can show which WhatsApp message brought each visitor.',
+    how: ['Paste the link to your page.', 'Choose where you’ll share it and name the campaign.', 'Copy the tracked link and use it in your message.'],
+    faqs: [
+      { q: 'What is a UTM link?', a: 'It’s a normal link with extra words at the end, such as utm_source=whatsapp. Analytics tools read them to tell you where a visitor came from.' },
+      { q: 'Why do I need this for WhatsApp?', a: 'Visits from WhatsApp often show up as “direct” traffic. A UTM link tells you they came from your campaign.' },
+      { q: 'Will the link still work normally?', a: 'Yes. Visitors see the same page.' },
+      { q: 'Can I use it in a WhatsApp template button?', a: 'Yes. Add the full link as the website address of the button when you create the template.' },
+    ],
+    upsell: { title: 'See clicks without the extra work', body: 'BigBrosAI reports show delivered, read, replied and clicked for every campaign.', product: 'analytics' },
+  },
+  {
+    slug: 'whatsapp-opt-in-generator',
+    name: 'WhatsApp Opt-in Generator',
+    short: 'Get clear consent wording for forms, counters, chats and calls.',
+    icon: ShieldCheck,
+    seo: {
+      title: 'WhatsApp Opt-in Message Generator (Free Wording)',
+      description: 'Create clear WhatsApp opt-in wording for website checkboxes, shop QR codes, chats and calls, plus welcome and STOP replies. Free to copy, no signup.',
+    },
+    intro: 'WhatsApp needs customers to agree before you message them. Get wording that names your business, says what you’ll send and explains how to stop.',
+    how: ['Enter your business name.', 'Choose what you’ll send and how often.', 'Copy the wording for your website, counter, chat or call.'],
+    faqs: [
+      { q: 'Is opt-in required on WhatsApp?', a: 'Yes. Meta requires businesses to have a person’s permission before messaging them, and to state the business name clearly when asking.' },
+      { q: 'Can I tick the box for customers?', a: 'Leave it empty. The customer should choose, and a box ticked in advance isn’t a clear yes.' },
+      { q: 'Should updates and offers be separate?', a: 'It’s a good idea. Many people want order updates but not offers, so give each its own checkbox.' },
+      { q: 'Is this legal advice?', a: 'No. It’s practical wording based on WhatsApp’s rules. Ask a lawyer if you handle sensitive data or need advice on privacy law.' },
+    ],
+    upsell: { title: 'Send only to people who said yes', body: 'Tag each opt-in in BigBrosAI and build broadcasts from those tags.', product: 'whatsapp-broadcast' },
+  },
+  {
+    slug: 'cod-rto-calculator',
+    name: 'COD Return Cost Calculator',
+    short: 'See what returned cash on delivery orders cost you each month.',
+    icon: PackageX,
+    seo: {
+      title: 'COD RTO Calculator: Cost of Returned Orders',
+      description: 'Work out what returned cash on delivery (RTO) orders cost your store each month, and what you could save by confirming orders on WhatsApp. Free.',
+    },
+    intro: 'Find out what returned cash on delivery orders cost your store, and what confirming them on WhatsApp first could save.',
+    how: ['Enter your monthly COD orders and how many come back.', 'Add your shipping and packing costs.', 'Choose how many returns you think you could prevent and see the saving.'],
+    faqs: [
+      { q: 'What is RTO in e-commerce?', a: 'RTO means return to origin: the courier couldn’t deliver the order and sent it back to you.' },
+      { q: 'How do I find my return rate?', a: 'Divide returned COD orders by all COD orders shipped in the same month, then multiply by 100. Your courier dashboard usually shows both.' },
+      { q: 'How many returns can WhatsApp confirmation prevent?', a: 'It depends on your products and customers. Start with a low guess, run it for a month and compare confirmed with unconfirmed orders.' },
+      { q: 'What does the calculator leave out?', a: 'Damaged stock, refunds, staff time and money stuck in returned stock. Your real cost may be higher.' },
+    ],
+    upsell: { title: 'Confirm COD orders automatically', body: 'Connect Shopify or WooCommerce and BigBrosAI asks every COD customer to confirm on WhatsApp.', product: 'automation' },
+  },
 ];
 
 export const toolBySlug = Object.fromEntries(tools.map((t) => [t.slug, t])) as Record<string, Tool>;
@@ -236,4 +350,46 @@ export function normalizeNumber(raw: string, cc: string) {
   }
   if (cc === '91' && d.startsWith('91') && !/^91[6-9]\d{9}$/.test(d)) return '';
   return d.length >= 8 && d.length <= 15 ? d : '';
+}
+
+/** Standard `upi://pay` link, or '' when the UPI ID, name or amount isn't usable. */
+export function upiLink({ vpa, name, amount, note }: { vpa: string; name: string; amount: string; note: string }) {
+  const id = vpa.trim();
+  if (!/^[a-zA-Z0-9._-]{2,256}@[a-zA-Z][a-zA-Z0-9.-]{1,63}$/.test(id) || !name.trim()) return '';
+  const params = [`pa=${id}`, `pn=${encodeURIComponent(name.trim())}`];
+  if (amount.trim()) {
+    const n = Number(amount);
+    if (!Number.isFinite(n) || n < 0.01) return '';
+    params.push(`am=${n.toFixed(2)}`);
+  }
+  params.push('cu=INR');
+  if (note.trim()) params.push(`tn=${encodeURIComponent(note.trim())}`);
+  return `upi://pay?${params.join('&')}`;
+}
+
+/** Adds UTM tags to a page address. Returns '' until the address, source, medium and campaign are filled in. */
+export function utmLink({ url, source, medium, campaign, content }: { url: string; source: string; medium: string; campaign: string; content: string }) {
+  const clean = (s: string) => s.trim().toLowerCase().replace(/\s+/g, '-');
+  if (!url.trim() || ![source, medium, campaign].every((s) => s.trim())) return '';
+  try {
+    const u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(url.trim()) ? url.trim() : `https://${url.trim()}`);
+    if (!/^https?:$/.test(u.protocol) || !/\.[a-z0-9-]{2,}$/i.test(u.hostname)) return '';
+    u.searchParams.set('utm_source', clean(source));
+    u.searchParams.set('utm_medium', clean(medium));
+    u.searchParams.set('utm_campaign', clean(campaign));
+    if (content.trim()) u.searchParams.set('utm_content', clean(content));
+    return u.toString();
+  } catch {
+    return '';
+  }
+}
+
+/** Monthly cost of returned COD orders. `rate` and `cut` are percentages; `message` is the cost of one confirmation. */
+export function codReturns({ orders, rate, ship, back, pack, cut, message }: { orders: number; rate: number; ship: number; back: number; pack: number; cut: number; message: number }) {
+  const returned = orders * (rate / 100);
+  const each = ship + back + pack;
+  const loss = returned * each;
+  const saved = loss * (cut / 100);
+  const messages = orders * message;
+  return { returned, each, loss, saved, messages, net: saved - messages };
 }

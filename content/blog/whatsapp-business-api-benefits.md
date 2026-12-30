@@ -5,8 +5,8 @@ date: 2026-11-26
 author: kunal-verma
 category: WhatsApp marketing
 tags: [whatsapp business api, basics, features]
-cover: /images/blog/whatsapp-business-api-benefits/cover.svg
-coverAlt: "A checklist card of WhatsApp Business API benefits next to the number 10"
+cover: /images/blog/whatsapp-business-api-benefits/cover.jpg
+coverAlt: "One business number shared by sales, support and bookings"
 takeaways:
   - "The API puts your whole team on one WhatsApp number with a shared inbox."
   - "It adds opted-in broadcasts, 24/7 chatbots, payments, store integrations and campaign reports."

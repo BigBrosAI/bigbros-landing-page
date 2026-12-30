@@ -5,8 +5,8 @@ date: 2026-11-08
 author: ananya-rao
 category: Playbooks
 tags: [home business, instagram sellers, wedding season, d2c]
-cover: /images/blog/wedding-season-whatsapp-for-home-businesses/cover.svg
-coverAlt: "A WhatsApp chat where a customer orders a lehenga for wedding-season delivery and receives a payment link"
+cover: /images/blog/wedding-season-whatsapp-for-home-businesses/cover.jpg
+coverAlt: "A WhatsApp chat about a lehenga order that ends with a payment"
 takeaways:
   - "Move Instagram enquiries to one WhatsApp number with wa.me links and QR codes."
   - "Use a welcome flow, order forms and payment links to handle peak-season orders."

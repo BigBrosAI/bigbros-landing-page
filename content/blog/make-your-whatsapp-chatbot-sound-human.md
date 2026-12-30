@@ -5,8 +5,8 @@ date: 2026-11-18
 author: kunal-verma
 category: AI & automation
 tags: [ai, chatbots, brand voice, copywriting]
-cover: /images/blog/make-your-whatsapp-chatbot-sound-human/cover.svg
-coverAlt: "A robotic chatbot reply compared with a warm, on-brand reply on WhatsApp"
+cover: /images/blog/make-your-whatsapp-chatbot-sound-human/cover.jpg
+coverAlt: "A robotic chatbot error above a warm, friendly reply"
 takeaways:
   - "Write a one-page voice card: how you sound, what you say, what you avoid and when you hand over."
   - "Short messages, buttons and the customer’s name make a bot feel human."

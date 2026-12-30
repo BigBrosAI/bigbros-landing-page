@@ -21,7 +21,7 @@ const DIR = path.join(process.cwd(), 'content', 'blog');
 export type BlogCta = { title: string; body: string; button: string; href: string };
 export type Block = { type: 'html'; html: string } | ({ type: 'cta' } & BlogCta) | { type: 'callout'; tone: 'tip' | 'note'; html: string };
 
-export type Post = PostMeta & { blocks: Block[]; headings: { id: string; text: string }[]; cta: BlogCta; takeaways: string[] };
+export type Post = PostMeta & { blocks: Block[]; headings: { id: string; text: string }[]; cta: BlogCta; takeaways: string[]; faqs: { q: string; a: string }[] };
 
 const slugify = (s: string) =>
   s
@@ -148,6 +148,7 @@ function load(file: string): Post | null {
     authorRole: data.authorRole ? String(data.authorRole) : a.role,
     authorBio: a.bio,
     authorColor: a.color,
+    byTeam: !!a.team,
     category: String(data.category ?? 'Updates'),
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     cover: String(data.cover ?? '/og-image.png'),
@@ -157,6 +158,7 @@ function load(file: string): Post | null {
     blocks,
     headings,
     takeaways: Array.isArray(data.takeaways) ? data.takeaways.map(String) : [],
+    faqs: Array.isArray(data.faqs) ? data.faqs.map((f: { q: string; a: string }) => ({ q: String(f.q), a: String(f.a) })) : [],
     cta: {
       title: String(data.cta?.title ?? 'Grow your business on WhatsApp'),
       body: String(data.cta?.body ?? 'Official WhatsApp Business API, AI chatbots, campaigns and a shared inbox. Start free with a ₹50 signup bonus.'),
@@ -181,6 +183,6 @@ export function getAllPosts(): Post[] {
 export const getPost = (slug: string) => getAllPosts().find((p) => p.slug === slug);
 
 export function toMeta(p: Post): PostMeta {
-  const { blocks, headings, cta, takeaways, ...meta } = p;
+  const { blocks, headings, cta, takeaways, faqs, ...meta } = p;
   return meta;
 }

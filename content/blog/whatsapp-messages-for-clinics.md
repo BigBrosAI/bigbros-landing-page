@@ -5,8 +5,8 @@ date: 2026-11-20
 author: ananya-rao
 category: Playbooks
 tags: [clinics, healthcare, reminders, templates]
-cover: /images/blog/whatsapp-messages-for-clinics/cover.svg
-coverAlt: "A WhatsApp appointment reminder from a clinic with Confirm and Reschedule buttons"
+cover: /images/blog/whatsapp-messages-for-clinics/cover.jpg
+coverAlt: "A WhatsApp appointment reminder with Confirm and Reschedule buttons"
 takeaways:
   - "Day-before reminders with Confirm and Reschedule buttons are the biggest lever against no-shows."
   - "Most clinic messages are utility messages, which cost ₹0.145 on BigBrosAI in India."
