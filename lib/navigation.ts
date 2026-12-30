@@ -48,7 +48,9 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
   {
     title: 'Solutions',
     items: [
+      { label: 'All industries', href: '/solutions' },
       ...solutions.map((x) => ({ label: x.short, href: `/solutions/${x.slug}` })),
+      { label: 'Compare platforms', href: '/compare' },
       ...competitors.map((c) => ({ label: `vs ${c.name}`, href: `/compare/${c.slug}` })),
     ],
   },
@@ -61,6 +63,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { label: 'Guides', href: '/guides' },
       { label: 'Free WhatsApp tools', href: '/tools' },
       { label: 'Documentation', href: siteConfig.links.docs },
+      { label: 'Changelog', href: '/changelog' },
       { label: 'Security', href: '/security' },
       { label: 'Contact', href: '/contact' },
     ],

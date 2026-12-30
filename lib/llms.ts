@@ -54,6 +54,9 @@ ${products.map((p) => link(p.name, `/products/${p.slug}`, p.short)).join('\n')}
 ${link('Pricing', '/pricing', 'Plans, WhatsApp message rates by country and plan comparison')}
 ${link('Email API & marketing', '/email', '300 free transactional emails a day, then ₹0.125 per email')}
 
+${link('Channels', '/channels', 'WhatsApp and email today; SMS, RCS and Instagram coming soon')}
+${link('All integrations', '/integrations')}
+
 ## Solutions by industry
 
 ${solutions.map((s) => link(s.name, `/solutions/${s.slug}`, s.seo.description)).join('\n')}
@@ -64,6 +67,7 @@ ${integrationPages.map((i) => link(i.name, `/integrations/${i.slug}`, i.seo.desc
 
 ## Comparisons
 
+${link('All platforms compared', '/compare', `Free plans, listed prices and message rates, checked on ${competitors[0].checkedOn}`)}
 ${competitors.map((c) => link(`BigBrosAI vs ${c.name}`, `/compare/${c.slug}`, c.intro)).join('\n')}
 
 ## Guides

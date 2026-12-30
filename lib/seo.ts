@@ -13,7 +13,6 @@ export const ogImage = {
   alt: 'BigBrosAI — Free WhatsApp Business API & AI Chatbot Platform',
 };
 
-/** Per-page metadata with a self-referencing canonical URL and matching Open Graph / Twitter tags. */
 /** Trims text to `max` characters at a word boundary. */
 function clip(text: string, max: number) {
   if (text.length <= max) return text;
@@ -21,6 +20,7 @@ function clip(text: string, max: number) {
   return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.\s—-]+$/, '')}…`;
 }
 
+/** Per-page metadata with a self-referencing canonical URL and matching Open Graph / Twitter tags. */
 export function pageMetadata({
   title,
   description,
@@ -72,4 +72,46 @@ export function breadcrumbLd(items: [string, string][]) {
       item: absoluteUrl(path),
     })),
   };
+}
+
+/**
+ * JSON-LD for a section's index page: its breadcrumb, plus the page itself with an ordered
+ * list of what it links to. `items` are [name, path] pairs that are visible on the page.
+ */
+export function hubLd({
+  name,
+  description,
+  path,
+  items = [],
+  type = 'CollectionPage',
+}: {
+  name: string;
+  description: string;
+  path: string;
+  items?: [string, string][];
+  type?: 'CollectionPage' | 'WebPage' | 'AboutPage';
+}) {
+  return [
+    breadcrumbLd([[name, path]]),
+    {
+      '@context': 'https://schema.org',
+      '@type': type,
+      '@id': `${absoluteUrl(path)}#webpage`,
+      name,
+      description,
+      url: absoluteUrl(path),
+      inLanguage: 'en-IN',
+      isPartOf: { '@id': `${siteConfig.url}/#website` },
+      about: { '@id': `${siteConfig.url}/#organization` },
+      ...(items.length
+        ? {
+            mainEntity: {
+              '@type': 'ItemList',
+              numberOfItems: items.length,
+              itemListElement: items.map(([label, to], i) => ({ '@type': 'ListItem', position: i + 1, name: label, url: absoluteUrl(to) })),
+            },
+          }
+        : null),
+    },
+  ];
 }

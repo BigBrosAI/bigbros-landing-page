@@ -11,6 +11,7 @@ import {
   Link2,
   Lock,
   MapPin,
+  MessageSquareText,
   Phone,
   QrCode,
   Rocket,
@@ -41,9 +42,9 @@ export const heroScenes = {
   ],
   channels: [
     { title: 'WhatsApp', sub: 'Business API', brand: 'whatsapp', live: true },
-    { title: 'Instagram', sub: 'DMs in one inbox', brand: 'instagram' },
-    { title: 'Email', sub: 'Transactional & marketing', brand: 'gmail' },
-    { title: 'Facebook', sub: 'Messenger & ads', brand: 'facebook' },
+    { title: 'Instagram', sub: 'Coming soon', brand: 'instagram' },
+    { title: 'Email', sub: 'From your own domain', brand: 'gmail', live: true },
+    { title: 'SMS', sub: 'Coming soon', icon: MessageSquareText },
   ],
   contact: [
     { title: 'Open weekdays', sub: 'Mon–Fri · 9 AM – 6 PM IST', icon: Clock, dark: true, live: true },

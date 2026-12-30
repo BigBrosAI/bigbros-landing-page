@@ -19,12 +19,16 @@ import {
 } from 'lucide-react';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { ButtonLink, Container } from '@/components/site/primitives';
+import { ButtonLink, Container, JsonLd } from '@/components/site/primitives';
+import { hubLd } from '@/lib/seo';
+import { metadata } from './layout';
 import { Reveal } from '@/components/site/reveal';
 import { Kicker } from '@/components/landing/kicker';
 import { BrandIcon, BrandTile } from '@/components/landing/brand-icon';
 import { ClosingCta } from '@/components/landing/sections';
+import { faqs } from '@/components/landing/faq';
 import { products } from '@/lib/catalog';
+import { plans } from '@/lib/plans';
 import { activeAffiliations, siteConfig } from '@/lib/site';
 import { photos, photoSrc, type PhotoKey } from '@/lib/photos';
 import { cn } from '@/lib/utils';
@@ -67,12 +71,22 @@ const values = [
   { icon: Target, title: 'Outcomes over output', body: 'We measure success in replies, orders and happy customers — not features shipped.' },
 ];
 
+const facts: [string, string][] = [
+  ['Company', siteConfig.legalName],
+  ['Based in', 'Mathura and Agra, Uttar Pradesh, India'],
+  ['Built on', 'The official WhatsApp Business API by Meta'],
+  ['Made for', 'Clinics, retailers, D2C brands, coaching centres and real-estate firms'],
+  ['Plans', plans.map((p) => (p.monthly === null ? `${p.name} custom` : p.monthly === 0 ? `${p.name} free` : `${p.name} ₹${p.monthly.toLocaleString('en-IN')}/month`)).join(', ')],
+  ['Programme', 'Member of NVIDIA Inception'],
+];
+
 export default function AboutPage() {
   const nvidia = activeAffiliations[0];
   return (
     <>
       <Navbar />
       <main className="overflow-x-clip">
+        <JsonLd data={hubLd({ name: 'About', description: String(metadata.description), path: '/about', type: 'AboutPage' })} />
         {/* hero */}
         <section className="relative -mt-16 overflow-hidden pt-16">
           <div aria-hidden className="bg-mesh absolute inset-0" />
@@ -164,6 +178,24 @@ export default function AboutPage() {
                   <p className="mt-1 text-[15px] text-ink-600">{s.v}</p>
                 </div>
               ))}
+            </Reveal>
+          </Container>
+        </section>
+
+        {/* plain company facts, easy to look up and quote */}
+        <section className="pb-20 sm:pb-24">
+          <Container>
+            <Reveal className="mint-panel rounded-[2rem] p-7 sm:p-12">
+              <h2 className="text-3xl font-bold tracking-tight sm:text-[2.4rem]">What is BigBrosAI?</h2>
+              <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink-600">{faqs[0].a}</p>
+              <dl className="mt-8 grid gap-x-12 border-t border-brand-200 lg:grid-cols-2">
+                {facts.map(([k, v]) => (
+                  <div key={k} className="grid gap-1 border-b border-brand-200 py-4 sm:grid-cols-[9rem_1fr]">
+                    <dt className="font-semibold">{k}</dt>
+                    <dd className="text-ink-600">{v}</dd>
+                  </div>
+                ))}
+              </dl>
             </Reveal>
           </Container>
         </section>

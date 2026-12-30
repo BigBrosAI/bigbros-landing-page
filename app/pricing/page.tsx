@@ -73,6 +73,7 @@ export default function PricingPage() {
           <Container className="relative">
             <Reveal>
               <Kicker>WhatsApp message rates · India</Kicker>
+              <h2 className="mt-5 max-w-2xl text-3xl font-bold tracking-tight sm:text-[2.6rem] sm:leading-[1.08]">How much does a WhatsApp message cost in India?</h2>
             </Reveal>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {metaRates.map((r, i) => (

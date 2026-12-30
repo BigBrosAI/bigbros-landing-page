@@ -4,11 +4,14 @@ import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { PageHero } from '@/components/site/page-hero';
 import { Container, JsonLd } from '@/components/site/primitives';
+import { hubLd } from '@/lib/seo';
+import { metadata } from './layout';
 import { Reveal } from '@/components/site/reveal';
 import { Kicker } from '@/components/landing/kicker';
 import { BrandIcon } from '@/components/landing/brand-icon';
 import { absoluteUrl, siteConfig } from '@/lib/site';
 import { applyHref, openJobs } from '@/lib/jobs';
+import { cn } from '@/lib/utils';
 
 const why = [
   { icon: Home, title: 'Remote-first', body: 'Work from wherever you do your best work, with flexible hours.' },
@@ -32,6 +35,7 @@ export default function CareersPage() {
     <>
       <Navbar />
       <main className="overflow-x-clip">
+        <JsonLd data={hubLd({ name: 'Careers', description: String(metadata.description), path: '/careers', type: 'WebPage' })} />
         {hiring && <JsonLd
           data={openJobs.map((j) => ({
             '@context': 'https://schema.org',
@@ -50,19 +54,19 @@ export default function CareersPage() {
 
         <section className="pb-20">
           <Container className="max-w-4xl">
-            <Reveal className="flex items-end justify-between gap-4">
+            {hiring && <Reveal className="flex items-end justify-between gap-4">
               <div>
                 <Kicker>Open positions</Kicker>
-                <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">{hiring ? 'Join the Sales & Marketing team' : 'No open roles right now'}</h2>
+                <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">Join the Sales & Marketing team</h2>
               </div>
-              {hiring && <span className="hidden items-center gap-2 text-sm font-medium text-brand-800 sm:inline-flex">
+              <span className="hidden items-center gap-2 text-sm font-medium text-brand-800 sm:inline-flex">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-500 opacity-60" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-600" />
                 </span>
                 {openJobs.length} {openJobs.length === 1 ? 'role' : 'roles'} open
-              </span>}
-            </Reveal>
+              </span>
+            </Reveal>}
             {hiring && <ul className="mt-8 space-y-3">
               {openJobs.map((j, i) => (
                 <Reveal as="li" key={j.slug} delay={i * 0.06} className="shine shine-soft shine-hover group relative rounded-3xl border border-border bg-card p-6 transition-[transform,box-shadow] duration-500 hover:-translate-y-0.5 hover:shadow-lift">
@@ -95,15 +99,16 @@ export default function CareersPage() {
                 </Reveal>
               ))}
             </ul>}
-            <Reveal className="mt-6 flex flex-col items-start justify-between gap-3 rounded-2xl border border-dashed border-border p-5 sm:flex-row sm:items-center">
-              <p className="text-[15px] text-ink-600">{hiring ? 'Don’t see the right role? We’d still love to hear from you.' : 'Hiring for our recent roles has closed. You can still send us your resume for future openings.'}</p>
-              <div className="flex gap-2">
-                <a href={resumeHref} className="inline-flex h-10 items-center gap-1.5 rounded-full border border-input bg-card px-4 text-sm font-semibold">
+            <Reveal className={cn('rounded-[2rem] bg-forest px-7 py-10 text-white sm:px-12 sm:py-14', hiring && 'mt-6')}>
+              <h2 className="text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-[2.6rem]">{hiring ? 'Don’t see the right role?' : 'No open roles right now'}</h2>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/85">{hiring ? 'We’d still love to hear from you.' : 'Hiring for our recent roles has closed. You can still send us your resume for future openings.'}</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a href={resumeHref} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-lime-300 px-6 text-[15px] font-semibold text-forest transition-colors hover:bg-lime-200">
                   <Mail className="h-4 w-4" /> Send your resume
                 </a>
                 {linkedin && (
-                  <a href={linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-1.5 rounded-full border border-input bg-card px-4 text-sm font-semibold">
-                    <BrandIcon slug="linkedin" className="h-4 w-4" /> LinkedIn
+                  <a href={linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-forest transition-colors hover:bg-brand-50">
+                    <BrandIcon slug="linkedin" className="h-4 w-4" /> Follow on LinkedIn
                   </a>
                 )}
               </div>
@@ -137,23 +142,27 @@ export default function CareersPage() {
 
         <section className="py-20">
           <Container>
-            <Reveal>
-              <Kicker>Why BigBrosAI</Kicker>
-            </Reveal>
-            <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {why.map((w, i) => (
-                <Reveal as="li" key={w.title} delay={i * 0.06} className="rounded-3xl border border-border bg-card p-6">
-                  <w.icon className="h-6 w-6 text-brand-700" />
-                  <h3 className="mt-4 text-lg font-bold">{w.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-ink-600">{w.body}</p>
-                </Reveal>
-              ))}
-            </ul>
-            <Reveal className="mt-8">
-              <Link href="/about" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-800 hover:underline">
-                Read about life at BigBrosAI <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </Reveal>
+            <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+              <Reveal>
+                <h2 className="text-3xl font-bold leading-[1.08] tracking-[-0.03em] sm:text-[2.6rem]">What it’s like to work here</h2>
+                <Link href="/about" className="mt-6 inline-flex items-center gap-1 text-[15px] font-semibold text-brand-800 hover:underline">
+                  Read about life at BigBrosAI <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </Reveal>
+              <ul className="border-t border-border">
+                {why.map((w) => (
+                  <Reveal as="li" key={w.title} className="flex gap-5 border-b border-border py-6">
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-100 text-brand-800">
+                      <w.icon className="h-6 w-6" />
+                    </span>
+                    <div>
+                      <h3 className="text-xl font-bold tracking-tight">{w.title}</h3>
+                      <p className="mt-1 text-[16px] leading-relaxed text-ink-600">{w.body}</p>
+                    </div>
+                  </Reveal>
+                ))}
+              </ul>
+            </div>
           </Container>
         </section>
       </main>

@@ -2,14 +2,12 @@ import type { Metadata } from 'next';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { PageHero } from '@/components/site/page-hero';
-import { ButtonLink, Container } from '@/components/site/primitives';
-import { Reveal } from '@/components/site/reveal';
-import { ProductCard } from '@/components/landing/product-card';
+import { ButtonLink, JsonLd } from '@/components/site/primitives';
+import { ProductGroupPanel } from '@/components/landing/product-group';
 import { ClosingCta } from '@/components/landing/sections';
-import { PhotoFrame } from '@/components/landing/photo-card';
-import { productGroups, products } from '@/lib/catalog';
+import { productGroups, products, type ProductGroup, type ProductVisual } from '@/lib/catalog';
 import { siteConfig } from '@/lib/site';
-import { pageMetadata } from '@/lib/seo';
+import { hubLd, pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Products — WhatsApp API, Inbox, Chatbots, Ads, Payments & Email',
@@ -18,11 +16,15 @@ export const metadata: Metadata = pageMetadata({
   path: '/products',
 });
 
+/** The demo shown beside each group. */
+const groupVisual: Record<ProductGroup, ProductVisual> = { Engage: 'inbox', Automate: 'journey', Grow: 'ads' };
+
 export default function ProductsPage() {
   return (
     <>
       <Navbar />
       <main className="overflow-x-clip">
+        <JsonLd data={hubLd({ name: 'Products', description: String(metadata.description), path: '/products', items: products.map((p) => [p.name, `/products/${p.slug}`]) })} />
         <PageHero scene="products"
           kicker="Products"
           title={
@@ -42,36 +44,11 @@ export default function ProductsPage() {
           </div>
         </PageHero>
 
-        {productGroups.map((g) => (
-          <section key={g.name} className="py-16 sm:py-20">
-            <Container>
-              <Reveal className="flex items-end justify-between gap-6 border-b border-border pb-5">
-                <div>
-                  <p className="font-mono text-[11.5px] uppercase tracking-[0.2em] text-brand-700">{g.name}</p>
-                  <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{g.blurb}</h2>
-                </div>
-                <span className="hidden font-mono text-sm text-muted-foreground sm:block">
-                  {products.filter((p) => p.group === g.name).length} products
-                </span>
-              </Reveal>
-              <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {products
-                  .filter((p) => p.group === g.name)
-                  .map((p, i) => (
-                    <Reveal as="li" key={p.slug} delay={i * 0.06}>
-                      <ProductCard p={p} />
-                    </Reveal>
-                  ))}
-                {/* four cards leave two empty cells in a three-column row */}
-                {products.filter((p) => p.group === g.name).length % 3 === 1 && (
-                  <Reveal as="li" delay={0.06} className="sm:col-span-2">
-                    <PhotoFrame photo="street" chip={false} className="h-64 lg:h-full" />
-                  </Reveal>
-                )}
-              </ul>
-            </Container>
-          </section>
-        ))}
+        <div className="space-y-5 pt-5 sm:space-y-8 sm:pt-8">
+          {productGroups.map((g, i) => (
+            <ProductGroupPanel key={g.name} {...g} visual={groupVisual[g.name]} dark={i === 1} flip={i === 1} />
+          ))}
+        </div>
         <ClosingCta />
       </main>
       <Footer />

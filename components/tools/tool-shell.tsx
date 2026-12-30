@@ -10,21 +10,26 @@ import { FlowStack } from '@/components/site/flow-graphic';
 import { Kicker } from '@/components/landing/kicker';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { tools, type Tool } from '@/lib/tools';
+import { breadcrumbLd } from '@/lib/seo';
 import { absoluteUrl, siteConfig } from '@/lib/site';
 
 /** Page frame for a free tool: header, the tool itself, how-to, FAQ, more tools and a CTA. */
 export function ToolShell({ tool, children }: { tool: Tool; children: React.ReactNode }) {
-  const others = tools.filter((t) => t.slug !== tool.slug).slice(0, 3);
+  // The next three tools in order, so every tool page is linked from three others.
+  const at = tools.findIndex((t) => t.slug === tool.slug);
+  const others = [1, 2, 3].map((n) => tools[(at + n) % tools.length]);
   return (
     <>
       <Navbar />
       <main className="overflow-x-clip">
         <JsonLd
           data={[
+            breadcrumbLd([['Free WhatsApp tools', '/tools'], [tool.name, `/tools/${tool.slug}`]]),
             {
               '@context': 'https://schema.org',
               '@type': 'WebApplication',
               name: tool.name,
+              description: tool.intro,
               url: absoluteUrl(`/tools/${tool.slug}`),
               applicationCategory: 'BusinessApplication',
               operatingSystem: 'Web',
@@ -103,6 +108,7 @@ export function ToolShell({ tool, children }: { tool: Tool; children: React.Reac
           <Container className="grid grid-cols-1 gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 [&>*]:min-w-0">
             <div>
               <Kicker>How it works</Kicker>
+              <h2 className="mt-4 text-2xl font-bold tracking-tight">How to use the {tool.name}</h2>
               <ol className="mt-6 space-y-3">
                 {tool.how.map((s, i) => (
                   <li key={s} className="flex gap-3 rounded-2xl border border-border bg-card p-4 text-[15px]">
@@ -114,6 +120,7 @@ export function ToolShell({ tool, children }: { tool: Tool; children: React.Reac
             </div>
             <div>
               <Kicker>FAQ</Kicker>
+              <h2 className="mt-4 text-2xl font-bold tracking-tight">Common questions</h2>
               <Accordion type="single" collapsible className="mt-4 divide-y divide-border border-y border-border">
                 {tool.faqs.map((f, i) => (
                   <AccordionItem key={f.q} value={`q${i}`} className="border-0">

@@ -43,7 +43,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const { slug } = await params;
   const g = guideBySlug[slug];
   if (!g) notFound();
-  const more = guides.filter((o) => o.slug !== g.slug).slice(0, 3);
+  // The next three guides in order, so every guide is linked from three others.
+  const at = guides.indexOf(g);
+  const more = [1, 2, 3].map((n) => guides[(at + n) % guides.length]);
 
   return (
     <>

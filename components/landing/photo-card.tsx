@@ -22,7 +22,7 @@ export function PhotoFrame({ photo, chip = true, size, className }: { photo: Pho
 }
 
 /** One photo card per industry, linking to its solution page. Two across the top, three below. */
-export function IndustryCards() {
+export function IndustryCards({ heading: Heading = 'h3' }: { heading?: 'h2' | 'h3' }) {
   return (
     <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-6">
       {solutions.map((s, i) => {
@@ -47,7 +47,7 @@ export function IndustryCards() {
               <span aria-hidden className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-forest via-forest/70 to-transparent" />
               <span className="relative flex items-end justify-between gap-4 p-6 text-white sm:p-7">
                 <span>
-                  <span className="block font-display text-xl font-bold tracking-tight sm:text-2xl">{s.name}</span>
+                  <Heading className="font-display text-xl font-bold tracking-tight text-white sm:text-2xl">{s.name}</Heading>
                   <span className="mt-1.5 block text-[15px] leading-snug text-white/85">{s.hero.title}</span>
                 </span>
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-forest transition-colors group-hover:bg-lime-300">

@@ -1,7 +1,9 @@
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { PageHero } from '@/components/site/page-hero';
-import { Container } from '@/components/site/primitives';
+import { Container, JsonLd } from '@/components/site/primitives';
+import { hubLd } from '@/lib/seo';
+import { metadata } from './layout';
 import { Reveal } from '@/components/site/reveal';
 import { ClosingCta } from '@/components/landing/sections';
 import { cn } from '@/lib/utils';
@@ -70,6 +72,7 @@ export default function ChangelogPage() {
     <>
       <Navbar />
       <main className="overflow-x-clip">
+        <JsonLd data={hubLd({ name: 'Changelog', description: String(metadata.description), path: '/changelog', type: 'WebPage' })} />
         <PageHero scene="changelog" kicker="Changelog" title="What’s new in BigBrosAI." subtitle="The features and improvements we’ve shipped, month by month." tight />
         <section className="pb-24">
           <Container className="max-w-4xl">

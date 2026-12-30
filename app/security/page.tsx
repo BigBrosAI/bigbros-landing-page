@@ -1,20 +1,24 @@
 import Link from 'next/link';
-import { ArrowUpRight, BadgeCheck, KeyRound, Lock, Mail, MessageCircleOff, ShieldCheck, UserCog } from 'lucide-react';
+import { ArrowUpRight, Mail, ShieldCheck } from 'lucide-react';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { PageHero } from '@/components/site/page-hero';
-import { Container } from '@/components/site/primitives';
+import { Container, JsonLd } from '@/components/site/primitives';
+import { hubLd } from '@/lib/seo';
+import { metadata } from './layout';
 import { Reveal } from '@/components/site/reveal';
 import { BrandTile } from '@/components/landing/brand-icon';
+import { AccessVisual, ConsentVisual, EmailAuthVisual, HttpsVisual, KeyVisual, OfficialVisual } from '@/components/landing/security-visuals';
 import { siteConfig } from '@/lib/site';
+import { cn } from '@/lib/utils';
 
 const practices = [
-  { icon: BadgeCheck, title: 'Official WhatsApp Business Platform', body: 'Messages are sent through Meta’s official WhatsApp Business API — no unofficial clients or scraped sessions that put your number at risk.' },
-  { icon: Lock, title: 'Encrypted connections', body: 'The website, dashboard and APIs are served only over HTTPS, so data is encrypted in transit.' },
-  { icon: UserCog, title: 'Role-based access', body: 'Owners decide what each teammate can see and do. Agents can be limited to the conversations assigned to them.' },
-  { icon: KeyRound, title: 'Scoped API keys & IP allowlists', body: 'Each project has its own API keys. The Email API can be locked to your server IPs, and idempotency keys prevent duplicate sends.' },
-  { icon: Mail, title: 'Authenticated email', body: 'Email is sent only from domains you verify, with DKIM, SPF and DMARC records for deliverability and anti-spoofing.' },
-  { icon: MessageCircleOff, title: 'Consent and opt-outs', body: 'Marketing on WhatsApp requires opt-in. BigBrosAI keeps opt-in status on each contact and honours opt-outs.' },
+  { visual: OfficialVisual, tone: 'mint-panel lg:col-span-3', title: 'Official WhatsApp Business Platform', body: 'Messages are sent through Meta’s official WhatsApp Business API — no unofficial clients or scraped sessions that put your number at risk.' },
+  { visual: HttpsVisual, tone: 'bg-lime-200/60 lg:col-span-3', title: 'Encrypted connections', body: 'The website, dashboard and APIs are served only over HTTPS, so data is encrypted in transit.' },
+  { visual: AccessVisual, tone: 'bg-forest text-white lg:col-span-6', title: 'Role-based access', body: 'Owners decide what each teammate can see and do. Agents can be limited to the conversations assigned to them.' },
+  { visual: KeyVisual, tone: 'border border-border bg-card lg:col-span-2', title: 'Scoped API keys & IP allowlists', body: 'Each project has its own API keys. The Email API can be locked to your server IPs, and idempotency keys prevent duplicate sends.' },
+  { visual: EmailAuthVisual, tone: 'bg-amber-100 lg:col-span-2', title: 'Authenticated email', body: 'Email is sent only from domains you verify, with DKIM, SPF and DMARC records for deliverability and anti-spoofing.' },
+  { visual: ConsentVisual, tone: 'mint-panel lg:col-span-2', title: 'Consent and opt-outs', body: 'Marketing on WhatsApp requires opt-in. BigBrosAI keeps opt-in status on each contact and honours opt-outs.' },
 ];
 
 export default function SecurityPage() {
@@ -22,6 +26,7 @@ export default function SecurityPage() {
     <>
       <Navbar />
       <main className="overflow-x-clip">
+        <JsonLd data={hubLd({ name: 'Security', description: String(metadata.description), path: '/security', type: 'WebPage' })} />
         <PageHero scene="security"
           kicker="Security"
           title="Your conversations, handled with care."
@@ -34,16 +39,21 @@ export default function SecurityPage() {
 
         <section className="pb-20">
           <Container>
-            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {practices.map((p, i) => (
-                <Reveal as="li" key={p.title} delay={(i % 3) * 0.06} className="rounded-3xl border border-border bg-card p-6">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
-                    <p.icon className="h-5 w-5" />
-                  </span>
-                  <h2 className="mt-5 text-lg font-bold tracking-tight">{p.title}</h2>
-                  <p className="mt-2 text-[15px] leading-relaxed text-ink-600">{p.body}</p>
-                </Reveal>
-              ))}
+            <ul className="grid grid-cols-1 gap-5 lg:grid-cols-6">
+              {practices.map((p) => {
+                const wide = p.visual === AccessVisual;
+                return (
+                  <Reveal as="li" key={p.title} className={cn('flex flex-col gap-8 rounded-[2rem] p-7 sm:p-9', wide && 'lg:grid lg:grid-cols-2 lg:items-center lg:gap-14 lg:p-14', p.tone)}>
+                    <div>
+                      <h2 className={cn('font-bold tracking-[-0.02em]', wide ? 'text-3xl text-white sm:text-[2.4rem]' : 'text-2xl')}>{p.title}</h2>
+                      <p className={cn('mt-3 max-w-md leading-relaxed', wide ? 'text-lg text-white/85' : 'text-[15.5px] text-ink-600')}>{p.body}</p>
+                    </div>
+                    <div className="mt-auto w-full max-w-md lg:max-w-none">
+                      <p.visual />
+                    </div>
+                  </Reveal>
+                );
+              })}
             </ul>
           </Container>
         </section>

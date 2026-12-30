@@ -50,7 +50,7 @@ export function PlanCards({ compact }: { compact?: boolean }) {
               className={cn('relative flex flex-col rounded-3xl border p-7', featured ? 'ring-sweep forest border-transparent shadow-lift' : 'border-border bg-card')}
             >
               <div className="flex items-center justify-between">
-                <h3 className={cn('text-lg font-bold', featured && 'text-white')}>{p.name}</h3>
+                <h2 className={cn('text-lg font-bold', featured && 'text-white')}>{p.name}</h2>
                 {featured && <span className="rounded-full bg-lime-300 px-2.5 py-1 text-[11px] font-bold text-forest">Most popular</span>}
               </div>
               <p className={cn('mt-1.5 min-h-[2.75rem] text-sm leading-snug', featured ? 'text-white/65' : 'text-muted-foreground')}>{p.blurb}</p>

@@ -40,7 +40,6 @@ function meta(route: string): Pick<MetadataRoute.Sitemap[number], 'priority' | '
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
   const routes = ['', ...staticRoutes(APP_DIR), ...products.map((p) => `/products/${p.slug}`), ...tools.map((t) => `/tools/${t.slug}`), ...openJobs.map((j) => `/careers/${j.slug}`), ...solutions.map((x) => `/solutions/${x.slug}`), ...competitors.map((c) => `/compare/${c.slug}`), ...guides.map((g) => `/guides/${g.slug}`), ...integrationPages.map((i) => `/integrations/${i.slug}`), ...getAllPosts().map((p) => `/blog/${p.slug}`)];
   // Real content dates where we have them, so crawlers can tell what changed.
   const dated = new Map<string, Date>(getAllPosts().map((p) => [`/blog/${p.slug}`, new Date(`${p.updated ?? p.date}T00:00:00Z`)]));
@@ -48,9 +47,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const d = new Date(`${g.updated} UTC`);
     if (!Number.isNaN(d.getTime())) dated.set(`/guides/${g.slug}`, d);
   });
+  competitors.forEach((c) => {
+    const d = new Date(`${c.checkedOn} UTC`);
+    if (!Number.isNaN(d.getTime())) dated.set(`/compare/${c.slug}`, d);
+  });
   return Array.from(new Set(routes)).map((route) => ({
     url: `${siteConfig.url}${route || '/'}`,
-    lastModified: dated.get(route) ?? lastModified,
+    // Left out when unknown: search engines stop trusting dates that change on every build.
+    ...(dated.has(route) ? { lastModified: dated.get(route) } : null),
     ...meta(route),
   }));
 }

@@ -71,7 +71,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${jakarta.variable} ${GeistMono.variable}`}>
+    <html lang="en-IN" suppressHydrationWarning className={`${inter.variable} ${jakarta.variable} ${GeistMono.variable}`}>
       <body className="font-sans antialiased">
         {/* Hide reveal targets before first paint; RevealObserver un-hides them on scroll. */}
         <script
@@ -117,7 +117,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 'WhatsApp Pay',
               ],
               memberOf: activeAffiliations.map((a) => ({ '@type': 'Organization', name: a.name, url: a.href })),
-              sameAs: siteConfig.social.filter((s) => s.slug !== 'whatsapp').map((s) => s.href),
+              sameAs: [...siteConfig.social.filter((s) => s.slug !== 'whatsapp').map((s) => s.href), ...siteConfig.listings],
               contactPoint: [
                 {
                   '@type': 'ContactPoint',

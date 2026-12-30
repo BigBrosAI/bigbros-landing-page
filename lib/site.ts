@@ -62,6 +62,9 @@ export const siteConfig = {
     { slug: 'instagram', label: 'Instagram', href: 'https://instagram.com/bigbrosai_official/' },
     { slug: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/918279305027' },
   ] as const,
+
+  /** Company listings elsewhere, used only in structured data to confirm who we are. */
+  listings: ['https://www.g2.com/products/bigbrosai/reviews'],
 } as const;
 
 export type Affiliation = (typeof siteConfig.affiliations)[number];
