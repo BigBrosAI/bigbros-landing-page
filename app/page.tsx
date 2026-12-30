@@ -16,7 +16,6 @@ import { HowItWorks } from '@/components/landing/how-it-works';
 import { Faq } from '@/components/landing/faq';
 import { PeopleSection } from '@/components/landing/people';
 import { PromoMarquee } from '@/components/landing/promo-marquee';
-import { Testimonials } from '@/components/landing/testimonials';
 import { IndustriesSection } from '@/components/landing/photo-card';
 
 export const metadata: Metadata = {
@@ -44,7 +43,6 @@ export default function HomePage() {
         <ProductShowcase />
         <IndustriesSection />
         <HowItWorks />
-        <Testimonials />
         <PricingPreview />
         <Faq />
         <ClosingCta />
